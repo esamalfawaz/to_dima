@@ -20,7 +20,14 @@ let currentEntries = [];
 let currentIndex = 0;
 
 // زخارف ملكية ذهبية بدلاً من الرموز القديمة
-const icons = ["❀", "☾", "✧", "❁", "♕", "❋"];
+const icons = {
+  "حزينة": "🥀",
+  "مخنوقة": "🌧️",
+  "معصبة": "🔥",
+  "خايفة": "🕊️",
+  "ضايعة": "🦋",
+  "رسالة من المستقبل": "🔮"
+};
 
 function showSetup() {
   $("feelings").innerHTML =
@@ -60,7 +67,7 @@ async function init() {
 
     const icon = document.createElement("span");
     icon.className = "feeling-icon";
-    icon.textContent = icons[i % icons.length];
+    icon.textContent = icons[f.title] || "♡";
 
     b.appendChild(icon);
 
