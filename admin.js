@@ -406,7 +406,34 @@ if (!isFuture && (!verse || !reference)) {
   return;
 }
 
-  const parsed = parseReference(reference);
+
+let parsed = {
+  surah: null,
+  verse_number: null
+};
+
+if (!isFuture) {
+  parsed = parseReference(reference);
+
+  if (
+    !parsed.surah ||
+    !Number.isInteger(parsed.verse_number) ||
+    parsed.verse_number < 1
+  ) {
+    setStatus("اكتب مرجعاً صحيحاً مثل: التوبة: 40");
+    return;
+  }
+}
+
+const payload = {
+  feeling_id: selected.id,
+  position: oldEntry.position,
+  verse: isFuture ? null : verse,
+  surah: isFuture ? null : parsed.surah,
+  verse_number: isFuture ? null : parsed.verse_number,
+  personal_message: personalMessage
+};
+
 
   if (
     !parsed.surah ||
