@@ -19,7 +19,7 @@ let currentFeeling = null;
 let currentEntries = [];
 let currentIndex = 0;
 
-// أسماء المربعات والإيموجي
+// المربعات الأربعة والإيموجي
 const feelingOrder = [
   "حزينة",
   "متضايقة",
@@ -34,7 +34,7 @@ const icons = {
   "رسالة من المستقبل": "🔮"
 };
 
-// تحويل الاسم القديم إلى الاسم الجديد
+// الاسم الجديد مع الحفاظ على معرف الشعور القديم
 function displayFeelingTitle(title) {
   if (title === "مخنوقة") return "متضايقة";
   return title;
@@ -66,7 +66,7 @@ async function init() {
 
   $("feelings").innerHTML = "";
 
-  // إظهار المشاعر الأربعة المطلوبة فقط
+  // اختيار الأربعة المطلوبة فقط
   const selectedFeelings = [];
 
   feelingOrder.forEach(name => {
