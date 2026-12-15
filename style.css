@@ -84,33 +84,50 @@ body{
   flex:1;
 }
 
+/* مربعات المشاعر */
+.feelings-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+
 .feeling-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
   position:relative;
-  border:1px solid #c6a15b;
-  background:linear-gradient(145deg,#fffaf3,#f0e2d5);
-  border-radius:25px;
-  padding:27px 12px;
-  min-height:125px;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:23px;
+  padding:20px 12px;
+  min-height:135px;
   text-align:center;
   color:#4b172b;
   font:800 16px 'Cairo';
   cursor:pointer;
-  transition:all .3s ease;
   box-shadow:0 8px 22px #16061025;
+  transition:transform .3s ease,box-shadow .3s ease;
 }
 
 .feeling-btn:hover{
   transform:translateY(-5px);
-  background:linear-gradient(145deg,#fff,#f7eadc);
-  border-color:#e0bd77;
-  box-shadow:0 14px 30px #c6a15b35;
+  box-shadow:0 14px 28px #16061035;
 }
+
+.feeling-btn:nth-child(1){background:#F3D9DF}
+.feeling-btn:nth-child(2){background:#DCE8F3}
+.feeling-btn:nth-child(3){background:#F7DCCB}
+.feeling-btn:nth-child(4){background:#DCEBDD}
+.feeling-btn:nth-child(5){background:#E9DDF5}
+.feeling-btn:nth-child(6){background:#F4E8C9}
 
 .feeling-icon{
   display:block;
-  font-size:29px;
-  margin-bottom:9px;
-  color:#a77c43;
+  font-size:36px;
+  line-height:1.3;
+  margin:0;
 }
 
 .muted{
@@ -245,7 +262,6 @@ footer{
 }
 
 /* لوحة الإدارة */
-
 .admin-body{
   background:
     radial-gradient(ellipse at 10% 5%,#6b293d 0,transparent 42%),
@@ -441,39 +457,3 @@ footer{
   .verse-card,.letter-card{padding:20px}
   .verse{font-size:18px}
 }
-
-/* تنسيق مربعات المشاعر */
-.feeling-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 135px;
-  border-radius: 22px;
-  padding: 20px 12px;
-  color: #451326;
-  font-size: 17px;
-  font-weight: 700;
-  border: 1px solid rgba(255,255,255,0.6);
-  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
-  transition: transform 0.25s ease;
-}
-
-.feeling-btn:hover {
-  transform: translateY(-5px);
-}
-
-.feeling-icon {
-  display: block;
-  font-size: 34px;
-  line-height: 1.3;
-}
-
-/* ألوان باستيل مختلفة */
-.feeling-btn:nth-child(1) { background: #F3D9DF; }
-.feeling-btn:nth-child(2) { background: #DCE8F3; }
-.feeling-btn:nth-child(3) { background: #F7DCCB; }
-.feeling-btn:nth-child(4) { background: #DCEBDD; }
-.feeling-btn:nth-child(5) { background: #E9DDF5; }
-.feeling-btn:nth-child(6) { background: #F4E8C9; }
