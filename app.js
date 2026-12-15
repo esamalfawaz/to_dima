@@ -19,15 +19,26 @@ let currentFeeling = null;
 let currentEntries = [];
 let currentIndex = 0;
 
-// زخارف ملكية ذهبية بدلاً من الرموز القديمة
+// أسماء المربعات والإيموجي
+const feelingOrder = [
+  "حزينة",
+  "متضايقة",
+  "ضايعة",
+  "رسالة من المستقبل"
+];
+
 const icons = {
   "حزينة": "🥀",
-  "مخنوقة": "🌧️",
-  "معصبة": "🔥",
-  "خايفة": "🕊️",
+  "متضايقة": "💗",
   "ضايعة": "🦋",
   "رسالة من المستقبل": "🔮"
 };
+
+// تحويل الاسم القديم إلى الاسم الجديد
+function displayFeelingTitle(title) {
+  if (title === "مخنوقة") return "متضايقة";
+  return title;
+}
 
 function showSetup() {
   $("feelings").innerHTML =
@@ -55,26 +66,34 @@ async function init() {
 
   $("feelings").innerHTML = "";
 
-  if (!data || data.length === 0) {
+  // إظهار المشاعر الأربعة المطلوبة فقط
+  const selectedFeelings = [];
+
+  feelingOrder.forEach(name => {
+    const feeling = (data || []).find(f =>
+      displayFeelingTitle(f.title) === name
+    );
+
+    if (feeling) selectedFeelings.push(feeling);
+  });
+
+  if (!selectedFeelings.length) {
     $("feelings").innerHTML =
       '<p class="muted">لا توجد مشاعر مفعّلة حالياً.</p>';
     return;
   }
 
-  data.forEach((f, i) => {
+  selectedFeelings.forEach(f => {
+    const label = displayFeelingTitle(f.title);
+
     const b = document.createElement("button");
     b.className = "feeling-btn";
 
     const icon = document.createElement("span");
     icon.className = "feeling-icon";
-    icon.textContent = icons[f.title] || "♡";
+    icon.textContent = icons[label];
 
     b.appendChild(icon);
-
-    const label = f.title === "خايفة أو قلقة"
-      ? "خايفة أو متوترة"
-      : f.title;
-
     b.appendChild(document.createTextNode(label));
 
     b.onclick = () => openFeeling(f);
@@ -131,9 +150,7 @@ async function openFeeling(f) {
   $("messageView").classList.remove("hidden");
 
   $("feelingLabel").textContent =
-    f.title === "خايفة أو قلقة"
-      ? "خايفة أو متوترة"
-      : f.title;
+    displayFeelingTitle(f.title);
 
   renderEntry();
 }
