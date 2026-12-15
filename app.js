@@ -19,7 +19,8 @@ let currentFeeling = null;
 let currentEntries = [];
 let currentIndex = 0;
 
-const icons = ["♡", "☁", "✿", "☀", "☆", "❀", "☾", "♥"];
+// زخارف ملكية ذهبية بدلاً من الرموز القديمة
+const icons = ["❀", "☾", "✧", "❁", "♕", "❋"];
 
 function showSetup() {
   $("feelings").innerHTML =
@@ -34,8 +35,8 @@ async function init() {
 
   const { data, error } = await db
     .from("feelings")
-.select("id,title,sort_order,active")
-.eq("active", true)
+    .select("id,title,sort_order,active")
+    .eq("active", true)
     .order("sort_order");
 
   if (error) {
@@ -62,7 +63,12 @@ async function init() {
     icon.textContent = icons[i % icons.length];
 
     b.appendChild(icon);
-    b.appendChild(document.createTextNode(f.title));
+
+    const label = f.title === "خايفة أو قلقة"
+      ? "خايفة أو متوترة"
+      : f.title;
+
+    b.appendChild(document.createTextNode(label));
 
     b.onclick = () => openFeeling(f);
 
@@ -117,7 +123,10 @@ async function openFeeling(f) {
   $("feelingsView").classList.add("hidden");
   $("messageView").classList.remove("hidden");
 
-  $("feelingLabel").textContent = f.title;
+  $("feelingLabel").textContent =
+    f.title === "خايفة أو قلقة"
+      ? "خايفة أو متوترة"
+      : f.title;
 
   renderEntry();
 }
