@@ -54,7 +54,6 @@ async function init() {
   const { data, error } = await db
     .from("feelings")
     .select("id,title,sort_order,active")
-    .eq("active", true)
     .order("sort_order");
 
   if (error) {
