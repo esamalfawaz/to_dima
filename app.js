@@ -137,13 +137,17 @@ async function openFeeling(f) {
     return;
   }
 
-  const key = "diema_progress_" + f.id;
-  const saved = Number(localStorage.getItem(key) || 0);
+ 
+const key = "diema_progress_" + f.id;
+const saved = localStorage.getItem(key);
 
-  currentIndex = Math.min(
-    Math.max(saved, 0),
-    currentEntries.length - 1
-  );
+if (saved === null) {
+  currentIndex = 0;
+} else {
+  currentIndex = (Number(saved) + 1) % currentEntries.length;
+}
+
+localStorage.setItem(key, String(currentIndex));
 
   $("feelingsView").classList.add("hidden");
   $("messageView").classList.remove("hidden");
