@@ -463,7 +463,174 @@ async function clearEntry(entry) {
   }
 
   setStatus(`تم مسح الخانة ${entry.position}.`);
+  await 
+async function renderEntries() {
+  if (!selected) return;
+
+  const isFuture = selected.title.includes("المستقبل");
+
+  const { data, error } = await db
+    .from("messages")
+    .select("id,feeling_id,position,verse,surah,verse_number,personal_message")
+    .eq("feeling_id", selected.id)
+    .order("position", { ascending: true });
+
+  if (error) {
+    setStatus("تعذر تحميل الرسائل: " + error.message);
+    return;
+  }
+
+  const map = new Map(
+    (data || []).map(entry => [Number(entry.position), entry])
+  );
+
+  $("entriesList").innerHTML = "";
+
+  for (let position = 1; position <= 20; position++) {
+    const entry = map.get(position) || {
+      id: null,
+      position,
+      verse: "",
+      surah: "",
+      verse_number: "",
+      personal_message: ""
+    };
+
+    const card = document.createElement("div");
+    card.className = "entry-card";
+
+    card.innerHTML = `
+      <div class="entry-card-head">
+        <strong>الخانة ${position} من 20</strong>
+        <span class="muted small">${entry.id ? "محفوظة" : "فارغة"}</span>
+      </div>
+
+      <div class="entry-fields">
+        ${
+          isFuture
+            ? `
+              <label class="wide">
+                رسالتك من المستقبل لديما ❤️
+                <textarea class="message-input" maxlength="3000"
+                  placeholder="اكتب أي كلام حلو بدك ياه..."></textarea>
+              </label>
+            `
+            : `
+              <label>
+                الآية الكريمة
+                <input class="verse-input" maxlength="1500"
+                  placeholder="اكتب نص الآية كما هو من المصحف">
+              </label>
+
+              <label>
+                مرجع الآية
+                <input class="ref-input" maxlength="150"
+                  placeholder="مثال: سورة الشرح، الآية 5">
+              </label>
+
+              <label class="wide">
+                رسالتك لديما التي تربط الآية فيها
+                <textarea class="message-input" maxlength="3000"
+                  placeholder="اكتب كلماتك أنت..."></textarea>
+              </label>
+            `
+        }
+      </div>
+
+      <div class="entry-actions">
+        <button class="delete-entry" type="button">مسح الخانة</button>
+        <button class="save-entry" type="button">حفظ الخانة</button>
+      </div>
+    `;
+
+    if (!isFuture) {
+      card.querySelector(".verse-input").value = entry.verse || "";
+      card.querySelector(".ref-input").value = formatReference(entry);
+    }
+
+    card.querySelector(".message-input").value =
+      entry.personal_message || "";
+
+    card.querySelector(".save-entry").onclick = () =>
+      
+async function saveEntry(oldEntry, card) {
+  const isFuture = selected.title.includes("المستقبل");
+
+  const personalMessage =
+    card.querySelector(".message-input").value.trim();
+
+  if (!personalMessage) {
+    setStatus("اكتب رسالتك قبل الحفظ.");
+    return;
+  }
+
+  let verse = "";
+  let surah = "";
+  let verse_number = null;
+
+  if (!isFuture) {
+    verse = card.querySelector(".verse-input").value.trim();
+    const reference = card.querySelector(".ref-input").value.trim();
+
+    if (!verse || !reference) {
+      setStatus("اكتب الآية والمرجع ورسالتك قبل الحفظ.");
+      return;
+    }
+
+    const parsed = parseReference(reference);
+
+    if (
+      !parsed.surah ||
+      !Number.isInteger(parsed.verse_number) ||
+      parsed.verse_number < 1
+    ) {
+      setStatus("اكتب مرجعاً صحيحاً مثل: التوبة: 40");
+      return;
+    }
+
+    surah = parsed.surah;
+    verse_number = parsed.verse_number;
+  }
+
+  const payload = {
+    feeling_id: selected.id,
+    position: oldEntry.position,
+    verse,
+    surah,
+    verse_number,
+    personal_message: personalMessage
+  };
+
+  let result;
+
+  if (oldEntry.id) {
+    result = await db
+      .from("messages")
+      .update(payload)
+      .eq("id", oldEntry.id);
+  } else {
+    result = await db
+      .from("messages")
+      .insert(payload);
+  }
+
+  if (result.error) {
+    setStatus("تعذر حفظ الخانة: " + result.error.message);
+    return;
+  }
+
+  setStatus(`تم حفظ الخانة ${oldEntry.position} ❤️`);
   await renderEntries();
+}
+
+
+    card.querySelector(".delete-entry").onclick = () =>
+      clearEntry(entry);
+
+    $("entriesList").appendChild(card);
+  }
+}
+
 }
 
 // تشغيل لوحة الإدارة
