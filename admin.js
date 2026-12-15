@@ -394,10 +394,17 @@ async function saveEntry(oldEntry, card) {
   const personalMessage =
     card.querySelector(".message-input").value.trim();
 
-  if (!verse || !reference || !personalMessage) {
-    setStatus("اكتب الآية والمرجع ورسالتك قبل الحفظ.");
-    return;
-  }
+ const isFuture = selected.title.includes("المستقبل");
+
+if (!personalMessage) {
+  setStatus("اكتب رسالتك قبل الحفظ.");
+  return;
+}
+
+if (!isFuture && (!verse || !reference)) {
+  setStatus("اكتب الآية والمرجع ورسالتك قبل الحفظ.");
+  return;
+}
 
   const parsed = parseReference(reference);
 
