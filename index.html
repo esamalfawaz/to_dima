@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>إلى ديما... من قلبي إلك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="tiny-heart">♡</div>
+      <p class="eyebrow">إلى ديما... من قلبي إلك</p>
+      <h1>كل ما يضيق قلبك... <em>أنا هون</em></h1>
+      <p class="intro">اختاري الشعور الأقرب لقلبك، ويمكن تلاقي بين الآيات وكلماتي إشي يطمنك ويذكّرك قديش إنتِ غالية.</p>
+    </header>
+
+    <section id="feelingsView">
+      <div class="section-heading"><span>شو حاسّة اليوم؟</span><i></i></div>
+      <div id="feelings" class="feelings-grid">
+        <p class="muted">لحظة صغيرة... بنجهّزلك الكلمات.</p>
+      </div>
+    </section>
+
+    <section id="messageView" class="message-view hidden">
+      <button id="backBtn" class="back-btn">→ كل المشاعر</button>
+      <p id="feelingLabel" class="eyebrow"></p>
+      <article class="verse-card">
+        <div class="ornament">❝</div>
+        <p id="verseText" class="verse"></p>
+        <p id="verseRef" class="verse-ref"></p>
+      </article>
+      <article class="letter-card">
+        <p class="letter-label">ومنّي إلك</p>
+        <p id="personalMessage" class="personal-message"></p>
+      </article>
+      <div class="progress-line"><span id="progressText">رسالتك 1 من 20</span><div class="track"><div id="progressFill"></div></div></div>
+      <button id="nextBtn" class="primary-btn">الرسالة التالية <span>←</span></button>
+      <p class="soft-note">خذي وقتك... كل كلمة هون مكتوبة إلك بمحبة.</p>
+    </section>
+    <footer>صُنعت بمحبة، لتتذكّري دائماً إنك مش لحالك ♡</footer>
+  </main>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>

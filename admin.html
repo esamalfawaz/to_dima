@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>لوحة الإدارة | إلى ديما</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <header class="admin-top"><a href="index.html">♡ إلى ديما</a><span>لوحة الإدارة الخاصة</span></header>
+    <section id="loginPanel" class="panel login-panel">
+      <p class="eyebrow">أهلاً في مساحتك الخاصة</p><h1>إدارة رسائلك لديما</h1>
+      <p class="muted">سجّل دخولك بإيميلك، ورح نبعثلك رمز تحقق.</p>
+      <form id="emailForm"><label>الإيميل</label><input id="emailInput" type="email" required placeholder="name@example.com"><button class="primary-btn">إرسال رمز التحقق</button></form>
+      <form id="otpForm" class="hidden"><label>رمز التحقق</label><input id="otpInput" inputmode="numeric" autocomplete="one-time-code" required placeholder="أدخل الرمز"><button class="primary-btn">تأكيد الدخول</button></form>
+      <p id="loginStatus" class="status"></p>
+    </section>
+    <section id="adminPanel" class="hidden">
+      <div class="admin-welcome"><div><p class="eyebrow">مساحتك الإبداعية</p><h1>كل كلمة منك إلها مكان</h1></div><button id="logoutBtn" class="quiet-btn">تسجيل خروج</button></div>
+      <div class="admin-layout">
+        <aside class="panel side-panel"><h2>المشاعر</h2><div id="adminFeelings"></div><button id="addFeelingBtn" class="outline-btn">＋ إضافة شعور</button></aside>
+        <section class="panel editor-panel">
+          <div class="editor-title"><div><p class="eyebrow">تحرير المحتوى</p><h2 id="editorHeading">اختَر شعوراً</h2></div><button id="deleteFeelingBtn" class="danger-btn hidden">حذف الشعور</button></div>
+          <div id="entriesEditor" class="hidden">
+            <p class="muted small">كل خانة تجمع آية كريمة مع رسالة منك تشرح معناها لديما. اترك أي خانة فارغة وارجعلها لاحقاً.</p>
+            <div id="entriesList"></div>
+          </div>
+          <p id="emptyEditor" class="muted">أضف شعوراً أو اختَر واحداً من القائمة.</p>
+        </section>
+      </div>
+      <p id="adminStatus" class="status"></p>
+    </section>
+    <footer>المحتوى لا يظهر لديما إلا بعد حفظه ♡</footer>
+  </main>
+  <script src="config.js"></script><script src="admin.js"></script>
+</body></html>
