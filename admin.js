@@ -199,7 +199,7 @@ $("addFeelingBtn").onclick = async () => {
   setStatus("تمت إضافة الشعور بنجاح ❤️");
 };
 
-// إنشاء زر تعديل الاسم
+// زر تعديل الاسم
 const renameButton = document.createElement("button");
 renameButton.type = "button";
 renameButton.className = "outline-btn";
@@ -231,7 +231,7 @@ renameButton.onclick = async () => {
   setStatus("تم تعديل اسم الشعور ❤️");
 };
 
-// إخفاء الشعور أو إظهاره بدلاً من حذفه
+// إخفاء الشعور أو إظهاره
 function updateEditorButtons() {
   if (!selected) return;
 
@@ -266,30 +266,31 @@ $("deleteFeelingBtn").onclick = async () => {
   await loadFeelings();
   updateEditorButtons();
 
-  setStatus(newActive ? "تم إظهار الشعور ❤️" : "تم إخفاء الشعور. رسائله محفوظة ❤️");
+  setStatus(
+    newActive
+      ? "تم إظهار الشعور ❤️"
+      : "تم إخفاء الشعور. رسائله محفوظة ❤️"
+  );
 };
 
 // تحويل مرجع الآية إلى اسم السورة ورقم الآية
 function parseReference(reference) {
   const text = reference.trim();
 
-  const match = text.match(/(?:الآية|آية)\s*[:：]?\s*(\d+)/);
+  const match = text.match(
+    /^(.*?)\s*[:：،,]\s*(?:الآية\s*)?(\d+)\s*$/
+  );
 
   if (!match) {
     return {
       surah: text,
-      verse_number: null
+      verse_number: 1
     };
   }
 
-  const surah = text
-    .slice(0, match.index)
-    .replace(/[،,:：\-]+$/, "")
-    .trim();
-
   return {
-    surah,
-    verse_number: Number(match[1])
+    surah: match[1].trim(),
+    verse_number: Number(match[2])
   };
 }
 
@@ -393,7 +394,21 @@ async function saveEntry(oldEntry, card) {
   const personalMessage =
     card.querySelector(".message-input").value.trim();
 
+  if (!verse || !reference || !personalMessage) {
+    setStatus("اكتب الآية والمرجع ورسالتك قبل الحفظ.");
+    return;
+  }
+
   const parsed = parseReference(reference);
+
+  if (
+    !parsed.surah ||
+    !Number.isInteger(parsed.verse_number) ||
+    parsed.verse_number < 1
+  ) {
+    setStatus("اكتب مرجعاً صحيحاً مثل: التوبة: 40");
+    return;
+  }
 
   const payload = {
     feeling_id: selected.id,
