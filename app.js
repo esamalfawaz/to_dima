@@ -159,7 +159,7 @@ function renderEntry() {
   const e = currentEntries[currentIndex];
 
   $("verseText").textContent = e.verse_text;
-  $("verseRef").textContent = e.verse_ref || "";
+  $("verseRef").textContent = window.VerseReference.cleanDuplicateOne(e.verse_ref);
   $("personalMessage").textContent = e.message;
 
   $("progressText").textContent =

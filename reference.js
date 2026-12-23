@@ -19,8 +19,23 @@
     return { surah, verse_number };
   }
 
+  // Remove an extra automatic verse 1 only if an actual verse number
+  // already appears before it. Never remove a standalone genuine verse 1.
+  function cleanDuplicateOne(reference) {
+    let text = String(reference ?? "").trim();
+    const oneSuffix = /[\s:：،,؛;–—\-]+(?:رقم\s+)?(?:ال[اآ]ي[ةه]|[اآ]ي[ةه])\s*[:：]?\s*[(\[]?\s*[1١۱]\s*[)\]]?\s*[.،؛:]*$/u;
+    while (true) {
+      const match = text.match(oneSuffix);
+      if (!match) break;
+      const preceding = text.slice(0, match.index).trim();
+      if (!/[0-9٠-٩۰-۹]/u.test(preceding)) break;
+      text = preceding;
+    }
+    return text;
+  }
+
   function normalize(surah, verse_number) {
-    let name = String(surah ?? "").trim();
+    let name = cleanDuplicateOne(surah);
     let number = Number(verse_number);
     // Old admin versions stored an unrecognized complete reference in
     // 'surah' and automatically inserted 1 into 'verse_number'.
@@ -47,9 +62,15 @@
 
   function format(surah, verse_number, separator = "، ") {
     const normalized = normalize(surah, verse_number);
-    return [normalized.surah, normalized.verse_number ? "الآية " + normalized.verse_number : ""]
-      .filter(Boolean).join(separator);
+    // A legacy full reference may contain punctuation or formatting which
+    // the strict input parser cannot understand. Do not append a fallback 1
+    // when the original reference already includes a number.
+    if (normalized.verse_number === 1 && /[0-9٠-٩۰-۹]/u.test(normalized.surah)) {
+      return cleanDuplicateOne(normalized.surah);
+    }
+    return cleanDuplicateOne([normalized.surah, normalized.verse_number ? "الآية " + normalized.verse_number : ""]
+      .filter(Boolean).join(separator));
   }
 
-  window.VerseReference = Object.freeze({ parse: parseInput, format });
+  window.VerseReference = Object.freeze({ parse: parseInput, format, cleanDuplicateOne });
 })();
