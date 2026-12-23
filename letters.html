@@ -32,11 +32,11 @@ label{display:block;font-size:14px;font-weight:700;margin:15px 0 4px}input,texta
 
 /* Full photographed cover, with original accessible book-opening behavior */
 .book:not(.open)::before{display:none}
-.cover.cover-photo{background:none;border:0;box-shadow:none;overflow:visible;border-radius:10px;padding:0;gap:5px;transform-origin:left center;justify-content:center}
+.cover.cover-photo{background:none;border:0;box-shadow:none;overflow:visible;border-radius:10px;padding:0;gap:5px;transform-origin:right center;justify-content:center}
 .cover.cover-photo::before,.cover.cover-photo::after{display:none}
 .cover-art{display:block;width:100%;height:calc(100% - 40px);min-height:0;object-fit:contain;filter:drop-shadow(0 15px 17px #16080c99)}
 .cover.cover-photo .cover-cta{margin:0;border-color:#bf945d;background:#5130189c;color:#ffe2ae;padding:4px 18px}
-.book.open .cover.cover-photo{transform:rotateY(-167deg)}
+.book.open .cover.cover-photo{transform:rotateY(167deg)}
 @media(max-width:480px){.cover-art{filter:drop-shadow(0 9px 11px #16080c99)}}
 </style>
 </head>
