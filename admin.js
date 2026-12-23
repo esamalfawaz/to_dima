@@ -493,35 +493,4 @@ async function boot() {
   }
 }
 
-async function importSupplemental(){
-  if(!feelings.length) return;
-  const button=$("fillLettersBtn");button.disabled=true;
-  let saved=0,skipped=0;
-  try{
-    for(const f of feelings){
-      const title=window.DimaLetters.titleKey(f.title);
-      if(!["حزينة","متضايقة","ضايعة","رسالة من المستقبل"].includes(title)) continue;
-      setStatus("جاري إكمال قسم "+title+"...");
-      const {data,error}=await db.from("messages").select("id,feeling_id,position,verse,surah,verse_number,personal_message").eq("feeling_id",f.id).order("position",{ascending:true});
-      if(error)throw error;
-      const existing=new Map((data||[]).map(x=>[Number(x.position),x]));
-      const extras=window.DimaLetters.complete(data||[],title).filter(x=>x.supplemental);
-      for(const entry of extras){
-        const old=existing.get(entry.position);
-        // Never overwrite even partially written original content.
-        if(old && (old.personal_message?.trim()|| (old.verse?.trim()&&!/^\.+$/.test(old.verse.trim())) || (old.surah?.trim()&&!/^\.+$/.test(old.surah.trim())))){skipped++;continue;}
-        const payload={feeling_id:f.id,position:entry.position,verse:entry.verse,surah:entry.surah,verse_number:entry.verse_number,personal_message:entry.personal_message};
-        const write=p=>old?db.from("messages").update(p).eq("id",old.id):db.from("messages").insert(p);
-        let result=await write(payload);
-        if(result.error?.code==="23502" && window.DimaLetters.isFuture(title))result=await write({...payload,verse:".",surah:".",verse_number:1});
-        if(result.error)throw result.error;
-        saved++;
-      }
-    }
-    setStatus("تم حفظ "+saved+" رسالة جديدة دون تعديل الرسائل الأصلية."+ (skipped?" توجد "+skipped+" خانات فيها محتوى جزئي محفوظ، تركتها كما هي.":""));
-    if(selected)await renderEntries();
-  }catch(e){setStatus("تم حفظ "+saved+" رسالة قبل توقف العملية: "+(e.message||e));}
-  finally{button.disabled=false;}
-}
-$("fillLettersBtn").onclick=importSupplemental;
 boot();
