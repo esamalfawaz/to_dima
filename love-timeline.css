@@ -5,7 +5,7 @@
 .love-section::before{content:"";position:absolute;inset:7px;border:1px solid #d9b98a30;border-radius:11px;pointer-events:none;z-index:-1}
 .love-counter{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:13px 22px;text-align:center;margin:0 0 20px;padding:12px 0 19px;border-bottom:1px solid #d9b98a44}
 .love-heart{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e1bd8f14;border:1px solid #d9b98a65;color:#f2cd9d;font-size:30px;line-height:1}
-.love-number{display:block;font-size:clamp(42px,8vw,64px);font-weight:800;font-variant-numeric:tabular-nums;color:#f1cf9f;line-height:1.05;margin:0 0 4px}
+.love-number{display:block;font-family:'Aref Ruqaa',Cairo,Tahoma,Arial,sans-serif;font-size:clamp(42px,8vw,64px);font-weight:700;font-variant-numeric:tabular-nums;color:#f1cf9f;line-height:1.05;margin:0 0 4px}
 .love-counter-label{display:block;color:#fff4e7;font-size:16px;font-weight:700;line-height:1.6}
 .love-section .love-heading{display:flex;align-items:center;gap:12px;color:#f6d7b0;font-size:clamp(20px,4vw,25px);line-height:1.5;margin:0 0 16px}
 .love-heading::after{content:"";height:1px;flex:1;background:linear-gradient(to left,#d9b98a77,transparent)}
