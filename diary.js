@@ -19,7 +19,7 @@ function editor(entry=null){
 }
 function render(){
  const list=$("entries");list.replaceChildren();
- if(!entries.length){const p=document.createElement("p");p.className="empty";p.textContent="لسه ما كتبتي شي .. أول صفحة بتستناكي.";list.append(p);return}
+ if(!entries.length){const p=document.createElement("p");p.className="empty";p.textContent="لسا ما كتبتي شي .. أول صفحة بتستناكي.";list.append(p);return}
  for(const entry of [...entries].sort((a,b)=>b.updated-a.updated)){
   const el=document.createElement("div");el.className="entry";const info=document.createElement("div");info.className="entrytext";
   const title=document.createElement("strong");title.textContent=entry.title||entry.body.slice(0,42)||"بدون عنوان";
