@@ -1,0 +1,27 @@
+{
+  "id": "./asem-app",
+  "name": "عاصم",
+  "short_name": "عاصم",
+  "description": "رسائل ديما وإدارة المشاعر",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./admin.html",
+  "scope": "./admin.html",
+  "display": "standalone",
+  "background_color": "#fff8f5",
+  "theme_color": "#57321d",
+  "icons": [
+    {
+      "src": "asem-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "asem-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

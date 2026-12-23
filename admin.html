@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8f5">
-  <title>إدارة رسائل ديما</title>
+  <meta name="theme-color" content="#57321d">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="manifest" href="asem.webmanifest">
+  <link rel="apple-touch-icon" href="asem-icon-192.png">
+  <link rel="icon" type="image/png" href="asem-icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="عاصم">
+  <title>عاصم | رسائل ديما</title>
   <style>
     :root{color-scheme:light;--ink:#493b3d;--muted:#887779;--pink:#b86f7e;--line:#f0dfe1;--paper:#fffdfc;--soft:#fff4f3}
     *{box-sizing:border-box}
@@ -45,6 +51,7 @@
     .inbox-nav{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
     button:disabled{opacity:.5;cursor:default}
     @media(max-width:620px){.wrap{margin:18px auto}.panel{padding:17px}.entry-fields{grid-template-columns:1fr}.entry-fields .wide{grid-column:auto}}
+      .asem-app-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}.asem-app-brand img{width:60px;height:60px;border-radius:16px;box-shadow:0 5px 15px #50302126}.asem-app-brand h1{margin:0;color:#75451f}.asem-install{text-align:center;margin:12px 0 20px}.asem-install button{background:#75451f;border:1px solid #a57d4d;color:#fff8e8}.asem-install[hidden],#installHelp[hidden]{display:none!important}.asem-install #installHelp{max-width:480px;margin:10px auto;color:#75451f;font-size:14px}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
@@ -55,9 +62,11 @@
 <body>
   <main class="wrap">
     <header>
-      <h1>إدارة رسائل ديما ❤️</h1>
-      <p>مساحة خاصة لإدارة المشاعر والرسائل</p>
+      <div class="asem-app-brand"><img src="asem-icon-192.png" alt="" width="60" height="60"><h1>عاصم</h1></div>
+      <p>مساحتك لرسائل ديما وإدارة المشاعر</p>
     </header>
+
+    <section class="asem-install" id="installDimaPanel" hidden><button id="installDima" type="button">ثبّت تطبيق عاصم على تلفونك</button><p id="installHelp" role="status" hidden></p></section>
 
     <section id="loginPanel" class="panel">
       <h2>تسجيل دخول الإدارة</h2>
@@ -113,5 +122,6 @@
       </div>
     </section>
   </main>
+  <script defer src="asem-install.js"></script>
 </body>
 </html>
