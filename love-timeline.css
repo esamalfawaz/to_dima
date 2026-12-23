@@ -13,7 +13,7 @@
 .love-date-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;color:#f1cd98;background:#e1bd8f12;border:1px solid #d9b98a55;font-size:19px}
 .love-date-content{display:grid;min-width:0;gap:3px}
 .love-date strong{font-size:14px;line-height:1.6;font-weight:700}
-.love-date time{font-size:14px;color:#f3d4ac;font-variant-numeric:tabular-nums;white-space:nowrap;direction:rtl;text-align:right;display:flex;justify-content:flex-start;align-items:center;gap:2px;unicode-bidi:isolate}
+.love-date time{font-family:Cairo,Tahoma,Arial,sans-serif;font-size:18px;font-weight:800;line-height:1.4;color:#f7d8a8;font-variant-numeric:tabular-nums;white-space:nowrap;direction:rtl;text-align:right;display:flex;justify-content:flex-start;align-items:baseline;gap:0;column-gap:0;unicode-bidi:isolate;letter-spacing:0}.love-date time>bdi,.love-date time>span{display:inline-block;margin:0;padding:0;font:inherit;line-height:inherit;letter-spacing:0}
 #adminPanel .love-section{background:radial-gradient(ellipse at 10% 0%,#b47e4844,transparent 60%),linear-gradient(125deg,#422414,#704527);margin-bottom:18px}
-@media(max-width:560px){.love-section{padding:19px 14px;margin-bottom:23px}.love-counter{margin-bottom:15px;padding:5px 0 14px}.love-date{align-items:flex-start;padding:11px 9px;gap:6px}.love-date-icon{flex-basis:24px;height:24px;font-size:14px}.love-date strong,.love-date time{font-size:12px}}
+@media(max-width:560px){.love-section{padding:19px 14px;margin-bottom:23px}.love-counter{margin-bottom:15px;padding:5px 0 14px}.love-date{align-items:flex-start;padding:11px 9px;gap:6px}.love-date-icon{flex-basis:24px;height:24px;font-size:14px}.love-date strong{font-size:12px}.love-date time{font-size:15px}}
 @media(max-width:360px){.love-dates{grid-template-columns:1fr}}
