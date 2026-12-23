@@ -30,7 +30,22 @@
       heading.textContent = label;
       const time = document.createElement('time');
       time.dateTime = isoDate;
-      time.textContent = displayDate;
+      const hindiDate = displayDate.replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]);
+      time.dir = 'rtl';
+      time.setAttribute('aria-label', hindiDate);
+      // Separate direction-isolated day/month/year to preserve right-to-left order.
+      for (const [index, part] of hindiDate.split('/').entries()) {
+        if (index > 0) {
+          const separator = document.createElement('span');
+          separator.textContent = '/';
+          separator.setAttribute('aria-hidden', 'true');
+          time.append(separator);
+        }
+        const segment = document.createElement('bdi');
+        segment.dir = 'ltr';
+        segment.textContent = part;
+        time.append(segment);
+      }
       content.append(heading, time);
       item.append(mark, content);
       list.append(item);
