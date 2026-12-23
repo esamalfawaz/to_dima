@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#3b251b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://fpbjfiaptjdtjbdotjdj.supabase.co; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://fpbjfiaptjdtjbdotjdj.supabase.co; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>إلى عاصم | رسائل ديما</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% 20%,#89563155,transparent 70%),#2d1620;color:#fff1dc;line-height:1.85}
@@ -29,6 +29,15 @@ label{display:block;font-size:14px;font-weight:700;margin:15px 0 4px}input,texta
 .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:17px}.btn{cursor:pointer;font-family:inherit;font-size:15px;font-weight:bold;border:1px solid #7f4c20;padding:11px 18px;border-radius:8px;color:white;background:#824d26;min-height:42px}.btn:hover{background:#6c3919}.btn:disabled{opacity:.6;cursor:wait}.secondary{color:#70451f;background:transparent;border-color:#ae895e}.secondary:hover{background:#e7d1ac}.status{min-height:26px;margin:9px 0 0;color:#7a4420;font-weight:bold;overflow-wrap:anywhere}.disclosure{font-size:13px;color:#795d46;margin:10px 0}.footer{text-align:center;font-size:13px;color:#e1c7ab;max-width:490px;margin:auto}button:focus-visible,a:focus-visible{outline:3px solid #efc87e;outline-offset:3px}
 @media(max-width:480px){.wrap{padding:15px 13px 26px}.book{margin:18px 6px 25px}.cover::before{inset:12px}.cover::after{inset:23px}.ornament{font-size:26px}.orn1,.orn2{top:18px}.orn3,.orn4{bottom:18px}.orn1,.orn3{right:18px}.orn2,.orn4{left:18px}.pages{padding:17px 14px}.paper-head strong{font-size:18px}.intro p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.book,.pages,.cover{transition:none!important}}
+
+/* Full photographed cover, with original accessible book-opening behavior */
+.book:not(.open)::before{display:none}
+.cover.cover-photo{background:none;border:0;box-shadow:none;overflow:visible;border-radius:10px;padding:0;gap:5px;transform-origin:left center;justify-content:center}
+.cover.cover-photo::before,.cover.cover-photo::after{display:none}
+.cover-art{display:block;width:100%;height:calc(100% - 40px);min-height:0;object-fit:contain;filter:drop-shadow(0 15px 17px #16080c99)}
+.cover.cover-photo .cover-cta{margin:0;border-color:#bf945d;background:#5130189c;color:#ffe2ae;padding:4px 18px}
+.book.open .cover.cover-photo{transform:rotateY(-167deg)}
+@media(max-width:480px){.cover-art{filter:drop-shadow(0 9px 11px #16080c99)}}
 </style>
 </head>
 <body>
@@ -36,14 +45,15 @@ label{display:block;font-size:14px;font-weight:700;margin:15px 0 4px}input,texta
 <header class="top"><a class="back" href="./">رجوع للموقع</a><span class="brand">من قلب ديما إلى عاصم</span></header>
 <div class="intro"><h1>إلى عاصم</h1><p>إذا في كلمة بخاطرك إلي .. هالدفتر إلك.</p></div>
 <div class="book" id="letterBook">
-<button class="cover" id="openLetterBook" type="button" aria-expanded="false" aria-controls="letterPages">
-<span class="spine" aria-hidden="true"></span><span class="ornament orn1" aria-hidden="true">❦</span><span class="ornament orn2" aria-hidden="true">❦</span><span class="ornament orn3" aria-hidden="true">❦</span><span class="ornament orn4" aria-hidden="true">❦</span>
-<span class="seal" aria-hidden="true">✉</span><span class="cover-title">إلى عاصم</span><span class="cover-subtitle">رسائل من قلبك لقلبي</span><span class="cover-cta">افتحي الدفتر</span>
+<button class="cover cover-photo" id="openLetterBook" type="button" aria-expanded="false" aria-controls="letterPages" aria-label="افتحي دفتر إلى عاصم">
+<img class="cover-art" src="asem-heart-cover.webp" alt="" width="768" height="960" decoding="async">
+<span class="cover-cta">افتحي الدفتر</span>
 </button>
 <div id="letterPages" class="pages" inert>
 <div class="paper-head"><strong>رسالتك لعاصم</strong><button class="btn secondary" id="closeLetterBook" type="button">سكّري الدفتر</button></div>
 <form id="letterForm" autocomplete="off">
 <h2>اكتبيلي اللي بخاطرك</h2>
+<p class="note" style="font-weight:bold;color:#8a5c31">من قلب ديما .. إلى الرجل الذي اختاره قلبها.</p>
 <p class="note">حكي صغير أو رسالة طويلة .. كل كلمة منك بتعنيلي كثير.</p>
 <label for="letterTitle">عنوان (اختياري)</label><input id="letterTitle" maxlength="120" placeholder="عنوان الرسالة">
 <label for="letterBody">رسالتك</label><textarea id="letterBody" maxlength="12000" required placeholder="عاصم .."></textarea>

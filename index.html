@@ -155,6 +155,13 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
 .letter-corner .corner-book:before{box-shadow:inset 0 0 0 2px #603619,inset 0 0 0 3px #dca96d5a}
 .letter-corner .corner-spine{background:#4d260f77}.letter-corner .corner-book b{font-size:20px;text-shadow:0 1px #431d0c}
 @media(max-width:560px){.journal-shelf{gap:5px}.journal-shelf .journal-corner{min-width:65px}.letter-corner .corner-book b{font-size:17px}.mast-brand .brand{white-space:normal}.masthead{gap:7px}}
+
+/* Photographic walnut cover for the letter journal only */
+.letter-corner .corner-book.letter-photo{width:74px;height:92px;background:none;border:0;box-shadow:none;transform:rotate(4deg);overflow:visible}
+.letter-corner .corner-book.letter-photo::before{display:none}
+.letter-photo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 6px #18080b99)}
+.letter-corner:hover .corner-book.letter-photo,.letter-corner:focus-visible .corner-book.letter-photo{transform:rotate(0) translateY(-3px);box-shadow:none}
+@media(max-width:560px){.letter-corner .corner-book.letter-photo{width:60px;height:75px}}
 </style>
 </head>
 <body>
@@ -167,7 +174,7 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
           <span class="corner-label">دفترك السري</span>
         </a>
         <a class="journal-corner letter-corner" href="letters.html" aria-label="افتحي دفتر الرسائل إلى عاصم">
-          <span class="corner-book" aria-hidden="true"><span class="corner-spine"></span><span class="corner-crown">✉</span><b>عاصم</b><span class="corner-flourish">❦</span></span>
+          <span class="corner-book letter-photo" aria-hidden="true"><img src="asem-heart-cover.webp" alt="" width="768" height="960" decoding="async"></span>
           <span class="corner-label">إلى عاصم</span>
         </a>
       </div>
