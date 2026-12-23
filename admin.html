@@ -60,6 +60,7 @@
   <script defer src="./admin.js?v=8"></script>
   <link rel="stylesheet" href="love-timeline.css?v=2">
   <script defer src="love-timeline.js?v=3"></script>
+  <link rel="stylesheet" href="location-share.css?v=1">
 </head>
 <body>
   <main class="wrap">
@@ -89,6 +90,17 @@
 
     <section id="adminPanel" class="hidden">
       <section class="love-section" data-love-timeline aria-label="أيام حبنا وأيام لا تنسى"></section>
+<section class="location-card" id="locationAdmin" aria-labelledby="locationAdminTitle">
+ <div class="location-header"><h2 id="locationAdminTitle">اطمني علي ♡</h2><button id="locationAdminOpen" type="button" aria-expanded="false" aria-controls="locationAdminBody">إدارة مشاركة موقعي</button></div>
+ <div id="locationAdminBody" hidden>
+  <p>اربط جهاز ديما برمز مؤقت ترسله إلها على الخاص. ما رح يطلع موقعك لأي زائر غير الجهاز المربوط.</p>
+  <div class="location-actions"><button type="button" id="locationGenerate">إنشاء رمز ربط</button><button type="button" id="locationRevoke" class="location-secondary">إلغاء الربط</button></div>
+  <div id="locationCodeBox" hidden><label>رمز لمرة واحدة — صالح ١٠ دقائق</label><code id="locationCode" dir="ltr"></code><div class="location-actions"><button id="locationCopy" type="button" class="location-secondary">نسخ الرمز</button></div></div>
+  <p>المشاركة بإذنك فقط، أثناء عمل التطبيق. ينتهي عرض الموقع بعد دقيقتين من آخر تحديث.</p>
+  <div class="location-actions"><button type="button" id="locationStart" disabled>مشاركة موقعي الآن</button><button type="button" id="locationStop" class="location-secondary">إيقاف المشاركة</button><button type="button" id="locationRefresh" class="location-secondary">تحديث حالة الربط</button></div>
+  <p id="locationAdminStatus" class="location-status" role="status"></p>
+ </div>
+</section>
       <div class="panel letter-inbox">
         <div class="row">
           <h2 style="margin:0">✉ رسائل إلى عاصم</h2>
@@ -126,5 +138,6 @@
     </section>
   </main>
   <script defer src="asem-install.js"></script>
+  <script defer src="location-share.js?v=1"></script>
 </body>
 </html>

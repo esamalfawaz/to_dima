@@ -209,6 +209,7 @@ border:1px solid #b17b53;box-shadow:inset 0 0 0 2px #6e2536,inset 4px 0 7px #2a0
 </style>
   <link rel="stylesheet" href="love-timeline.css?v=2">
   <script defer src="love-timeline.js?v=3"></script>
+  <link rel="stylesheet" href="location-share.css?v=1">
 </head>
 <body>
   <main class="shell">
@@ -244,6 +245,18 @@ border:1px solid #b17b53;box-shadow:inset 0 0 0 2px #6e2536,inset 4px 0 7px #2a0
 
     <section class="love-section" data-love-timeline aria-label="أيام حبنا وأيام لا تنسى"></section>
 
+<section class="location-card" id="locationViewer" aria-labelledby="locationViewerTitle">
+ <div class="location-header"><h2 id="locationViewerTitle">اطمني علي ♡</h2><button id="locationViewerOpen" type="button" aria-expanded="false" aria-controls="locationViewerBody">وين عاصم؟</button></div>
+ <div id="locationViewerBody" hidden>
+  <p id="locationViewerStatus" class="location-status" role="status">لحظة صغيرة...</p>
+  <form id="locationPairForm" hidden autocomplete="off">
+   <label for="locationPairCode">رمز الربط اللي بعثلك إياه عاصم</label><input id="locationPairCode" maxlength="80" type="text" required autocapitalize="none" spellcheck="false" placeholder="الصقي رمز الربط">
+   <div class="location-actions"><button type="submit" id="locationPairButton">ربط جهازي</button></div>
+  </form>
+  <div id="locationMapInfo" hidden><p id="locationUpdated"></p><div class="location-actions"><a id="locationMapLink" class="map-link" target="_blank" rel="noopener noreferrer">شوفي موقعي على الخريطة</a></div></div>
+  <div class="location-actions"><button id="locationViewerRefresh" type="button" class="location-secondary">تحديث الموقع</button><button id="locationForget" type="button" class="location-secondary" hidden>إزالة الربط من جهازي</button></div>
+ </div>
+</section>
     <section id="feelingsView">
       <div class="section-heading"><span>شو حاسّة اليوم؟</span><i></i></div>
       <div id="feelings" class="feelings-grid">
@@ -275,4 +288,5 @@ border:1px solid #b17b53;box-shadow:inset 0 0 0 2px #6e2536,inset 4px 0 7px #2a0
   </main>
   <script src="config.js"></script><script src="reference.js?v=2"></script><script src="supplement.js?v=2"></script><script src="app.js?v=8"></script>
   <script src="install.js" defer></script>
+  <script defer src="location-share.js?v=1"></script>
 </body></html>
