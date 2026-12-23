@@ -210,6 +210,26 @@ border:1px solid #b17b53;box-shadow:inset 0 0 0 2px #6e2536,inset 4px 0 7px #2a0
   <link rel="stylesheet" href="love-timeline.css?v=5">
   <script defer src="love-timeline.js?v=4"></script>
   <link rel="stylesheet" href="location-share.css?v=1">
+
+<style>
+.amman-prayer{margin:0 0 25px;padding:clamp(16px,3vw,26px);border:1px solid #d9b98a65;border-radius:16px;background:radial-gradient(ellipse at 10% 0%,#98634329,transparent 65%),linear-gradient(125deg,#391622,#542338);color:#fff5e9;text-align:right}
+.amman-prayer *{box-sizing:border-box}
+.amman-prayer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.amman-prayer h2{margin:0;color:#f6d7b0;font-size:clamp(18px,4vw,24px);line-height:1.55}
+.amman-prayer-date{font-size:12px;color:#e0c3b4}
+.amman-prayer-next{text-align:center;margin:15px 0;padding:13px 10px 15px;border:1px solid #d9b98a40;border-radius:11px;background:#fff4e909}
+.amman-prayer-next p{margin:0;font-size:14px;color:#f0d9d3}
+.amman-prayer-clock{display:block;color:#f6d7a8;font-size:clamp(34px,8vw,52px);font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums;letter-spacing:1px;direction:ltr}
+.amman-prayer-grid{display:flex;gap:7px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.amman-prayer-grid li{flex:1 1 0;min-width:0;text-align:center;padding:11px 5px;border:1px solid #d9b98a38;border-radius:9px;background:#fff4e909}
+.amman-prayer-grid li.is-next{border-color:#eac99d;background:#d9b98a28;color:#ffe5bd}
+.amman-prayer-grid span{display:block;font-weight:700;font-size:13px}
+.amman-prayer-grid time{display:block;color:#f1d2aa;font-size:15px;font-weight:700;white-space:nowrap;line-height:1.8}
+.amman-prayer-source{color:#d5b9ab;font-size:11px;line-height:1.7;margin:12px 0 0}
+.amman-prayer-source a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:520px){.amman-prayer-grid li{flex:1 1 29%;padding:8px 4px}.amman-prayer-grid time{font-size:14px}.amman-prayer{margin-bottom:20px}}
+</style>
+
 </head>
 <body>
   <main class="shell">
@@ -244,6 +264,24 @@ border:1px solid #b17b53;box-shadow:inset 0 0 0 2px #6e2536,inset 4px 0 7px #2a0
     </header>
 
     <section class="love-section" data-love-timeline aria-label="أيام حبنا وأيام لا تنسى"></section>
+
+
+    <section class="amman-prayer" aria-labelledby="ammanPrayerTitle">
+      <div class="amman-prayer-head"><h2 id="ammanPrayerTitle">مواقيت الصلاة في عمّان</h2><span class="amman-prayer-date" id="ammanPrayerDate"></span></div>
+      <div class="amman-prayer-next">
+        <p id="ammanPrayerNext" role="status">جاري تحميل مواقيت الصلاة...</p>
+        <strong class="amman-prayer-clock" id="ammanPrayerCountdown" aria-label="الوقت المتبقي">--:--:--</strong>
+        <p>ساعة : دقيقة : ثانية</p>
+      </div>
+      <ul class="amman-prayer-grid" id="ammanPrayerGrid">
+        <li data-prayer="Fajr"><span>الفجر</span><time>—</time></li>
+        <li data-prayer="Dhuhr"><span>الظهر</span><time>—</time></li>
+        <li data-prayer="Asr"><span>العصر</span><time>—</time></li>
+        <li data-prayer="Maghrib"><span>المغرب</span><time>—</time></li>
+        <li data-prayer="Isha"><span>العشاء</span><time>—</time></li>
+      </ul>
+      <p class="amman-prayer-source">بتوقيت الأردن · حسب طريقة حساب وزارة الأوقاف الأردنية عبر <a href="https://aladhan.com/play/Amman/Jordan" target="_blank" rel="noopener noreferrer">AlAdhan</a>، وقد تختلف المواقيت دقائق عن الأذان المحلي.</p>
+    </section>
 
 <section class="location-card" id="locationViewer" aria-labelledby="locationViewerTitle">
  <div class="location-header"><h2 id="locationViewerTitle">اطمني علي ♡</h2><button id="locationViewerOpen" type="button" aria-expanded="false" aria-controls="locationViewerBody">وين عاصم؟</button></div>
@@ -289,4 +327,105 @@ border:1px solid #b17b53;box-shadow:inset 0 0 0 2px #6e2536,inset 4px 0 7px #2a0
   <script src="config.js"></script><script src="reference.js?v=2"></script><script src="supplement.js?v=2"></script><script src="app.js?v=8"></script>
   <script src="install.js" defer></script>
   <script defer src="location-share.js?v=3"></script>
+<script>
+
+(() => {
+  const prayers = [['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+  const tz = 'Asia/Amman';
+  const dateEl = document.getElementById('ammanPrayerDate');
+  const nextEl = document.getElementById('ammanPrayerNext');
+  const countdown = document.getElementById('ammanPrayerCountdown');
+  const items = Object.fromEntries([...document.querySelectorAll('#ammanPrayerGrid li')].map(li => [li.dataset.prayer,li]));
+  const formatter = new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  const dateFormatter = new Intl.DateTimeFormat('ar-JO-u-nu-arab',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const digits = s => String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+  const pad = x => String(x).padStart(2,'0');
+  const keyOf = d => [d.getUTCFullYear(),pad(d.getUTCMonth()+1),pad(d.getUTCDate())].join('-');
+  const tables = new Map(), pending = new Set(), attempts = new Map();
+  let activeDay = '';
+  let displayedTable = null;
+  let previousLabel = '';
+  const label = s => { if(previousLabel !== s){nextEl.textContent=s;previousLabel=s;} };
+  function parseTimings(obj){
+    if (!obj || typeof obj !== 'object') return null;
+    const result = {};
+    for(const [key] of prayers){
+      const m = String(obj[key] ?? '').match(/^(\d{2}):(\d{2})(?:\s.*)?$/);
+      if(!m || Number(m[1])>23 || Number(m[2])>59) return null;
+      result[key] = Number(m[1])*3600+Number(m[2])*60;
+    }
+    return result;
+  }
+  async function loadDay(day){
+    if(tables.has(day) || pending.has(day) || Date.now()-(attempts.get(day)||0)<60000) return;
+    attempts.set(day,Date.now());
+    pending.add(day);
+    let timer;
+    try{
+      const cached = JSON.parse(localStorage.getItem('amman-prayer-v1-'+day) || 'null');
+      if(cached && prayers.every(([k])=>Number.isInteger(cached[k])&&cached[k]>=0&&cached[k]<86400)){
+        tables.set(day,cached);pending.delete(day);return;
+      }
+    }catch(_){}
+    try{
+      const controller = new AbortController();
+      timer=setTimeout(()=>controller.abort(),12000);
+      const date=day.split('-').reverse().join('-');
+      const response=await fetch('https://api.aladhan.com/v1/timingsByCity/'+date+'?city=Amman&country=Jordan&method=23&school=0',{signal:controller.signal});
+      if(!response.ok) throw new Error('Prayer times unavailable');
+      const data=await response.json();
+      const timings=parseTimings(data?.data?.timings);
+      if(data.code!==200 || !timings) throw new Error('Invalid prayer times');
+      tables.set(day,timings);
+      try{
+        for(let i=localStorage.length-1;i>=0;i--){
+          const k=localStorage.key(i);
+          if(k && k.startsWith('amman-prayer-v1-') && k.slice(-10)<activeDay) localStorage.removeItem(k);
+        }
+        localStorage.setItem('amman-prayer-v1-'+day,JSON.stringify(timings));
+      }catch(_){}
+    }catch(_){ /* retry automatically without using stale times */ }
+    finally{clearTimeout(timer);pending.delete(day);tick();}
+  }
+  function timeText(sec){
+    const hour=Math.floor(sec/3600), minute=Math.floor(sec%3600/60);
+    return digits((hour%12||12)+':'+pad(minute))+' '+(hour<12?'ص':'م');
+  }
+  function tick(){
+    const now=new Date();
+    const p=Object.fromEntries(formatter.formatToParts(now).map(({type,value})=>[type,value]));
+    const midnight=new Date(Date.UTC(+p.year,+p.month-1,+p.day));
+    const day=keyOf(midnight);
+    const tomorrow=keyOf(new Date(+midnight+86400000));
+    if(activeDay!==day){
+      activeDay=day;
+      displayedTable=null;
+      dateEl.textContent=dateFormatter.format(now);
+      for(const [key] of prayers){items[key].querySelector('time').textContent='—';items[key].classList.remove('is-next');}
+      for(const old of tables.keys())if(old<day)tables.delete(old);
+    }
+    const current=tables.get(day), following=tables.get(tomorrow);
+    if(!current)loadDay(day);
+    if(!following)loadDay(tomorrow);
+    if(current && displayedTable!==current){
+      for(const [key] of prayers)items[key].querySelector('time').textContent=timeText(current[key]);
+      displayedTable=current;
+    }
+    const seconds=Number(p.hour)*3600+Number(p.minute)*60+Number(p.second);
+    const next=current&&prayers.find(([key])=>current[key]>seconds);
+    for(const [key] of prayers)items[key].classList.toggle('is-next',Boolean(next&&next[0]===key));
+    if(!current || (!next&&!following)){
+      label(pending.has(day)||(!next&&pending.has(tomorrow))?'جاري تحميل مواقيت الصلاة...':'تعذر تحميل المواقيت، سنعيد المحاولة تلقائيا');
+      countdown.textContent='--:--:--';return;
+    }
+    const remaining=next?current[next[0]]-seconds:86400-seconds+following.Fajr;
+    label(next?'باقي على أذان '+next[1]:'باقي على أذان الفجر غداً');
+    countdown.textContent=digits([Math.floor(remaining/3600),Math.floor(remaining%3600/60),remaining%60].map(pad).join(':'));
+  }
+  tick();
+  setInterval(tick,1000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+})();
+
+</script>
 </body></html>
