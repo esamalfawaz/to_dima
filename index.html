@@ -149,16 +149,28 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
 .journal-corner:focus-visible{outline:2px solid #edc892;outline-offset:5px;border-radius:8px}
 @media(max-width:560px){.masthead{gap:12px;padding:3px 1px 11px}.mast-brand{gap:2px}.journal-corner{min-width:72px;padding:4px 2px 0;gap:5px}.corner-book{width:54px;height:68px}.corner-book b{font-size:19px}.corner-crown,.corner-flourish{font-size:13px}.corner-label{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.corner-book{transition:none}}
+
+.journal-shelf{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.letter-corner .corner-book{color:#fff1c2;border-color:#d4b47b;background:repeating-linear-gradient(92deg,#24100636 0 1px,transparent 1px 5px,#b57a3c24 5px 8px,transparent 8px 13px),radial-gradient(ellipse at 30% 10%,#b67a3a88,transparent 60%),linear-gradient(125deg,#46230f,#925b2b 48%,#50290f);transform:rotate(5deg)}
+.letter-corner .corner-book:before{box-shadow:inset 0 0 0 2px #603619,inset 0 0 0 3px #dca96d5a}
+.letter-corner .corner-spine{background:#4d260f77}.letter-corner .corner-book b{font-size:20px;text-shadow:0 1px #431d0c}
+@media(max-width:560px){.journal-shelf{gap:5px}.journal-shelf .journal-corner{min-width:65px}.letter-corner .corner-book b{font-size:17px}.mast-brand .brand{white-space:normal}.masthead{gap:7px}}
 </style>
 </head>
 <body>
   <main class="shell">
     <div class="masthead">
       <div class="mast-brand"><div class="brand">رسائل إلى ديما</div><span class="mast-note">من قلبي إلك</span></div>
-      <a class="journal-corner" href="diary.html" aria-label="افتحي دفتر ديما السري">
-        <span class="corner-book" aria-hidden="true"><span class="corner-spine"></span><span class="corner-crown">♛</span><b>ديما</b><span class="corner-flourish">❦</span></span>
-        <span class="corner-label">دفترك السري</span>
-      </a>
+      <div class="journal-shelf">
+        <a class="journal-corner" href="diary.html" aria-label="افتحي دفتر ديما السري">
+          <span class="corner-book" aria-hidden="true"><span class="corner-spine"></span><span class="corner-crown">♛</span><b>ديما</b><span class="corner-flourish">❦</span></span>
+          <span class="corner-label">دفترك السري</span>
+        </a>
+        <a class="journal-corner letter-corner" href="letters.html" aria-label="افتحي دفتر الرسائل إلى عاصم">
+          <span class="corner-book" aria-hidden="true"><span class="corner-spine"></span><span class="corner-crown">✉</span><b>عاصم</b><span class="corner-flourish">❦</span></span>
+          <span class="corner-label">إلى عاصم</span>
+        </a>
+      </div>
     </div>
     <header class="hero">
       <div class="hero-copy">

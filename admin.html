@@ -35,13 +35,22 @@
     .entry-fields .wide{grid-column:1/-1}
     .entry-actions{justify-content:flex-start;margin-top:12px}
     .entry-actions button{min-width:110px}
+    .letter-inbox{border-color:#d9b992;background:#fffcf5}
+    .letter-inbox h2{color:#75451f}
+    .letter-inbox .outline-btn{color:#75451f;border-color:#d9b992}
+    .received-letter{border:1px solid #e5d3b8;border-radius:12px;padding:17px;background:#fffdf8;margin-top:12px}
+    .received-letter h3{font-size:17px;color:#75451f;margin:0;overflow-wrap:anywhere}
+    .received-letter time{display:block;color:#8a6b50;font-size:12px;margin:3px 0 10px}
+    .received-letter p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+    .inbox-nav{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
+    button:disabled{opacity:.5;cursor:default}
     @media(max-width:620px){.wrap{margin:18px auto}.panel{padding:17px}.entry-fields{grid-template-columns:1fr}.entry-fields .wide{grid-column:auto}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
   <script defer src="./reference.js?v=2"></script>
   <script defer src="./supplement.js?v=2"></script>
-  <script defer src="./admin.js?v=7"></script>
+  <script defer src="./admin.js?v=8"></script>
 </head>
 <body>
   <main class="wrap">
@@ -68,6 +77,20 @@
     </section>
 
     <section id="adminPanel" class="hidden">
+      <div class="panel letter-inbox">
+        <div class="row">
+          <h2 style="margin:0">✉ رسائل إلى عاصم</h2>
+          <button id="refreshLetters" class="outline-btn" type="button">تحديث الرسائل</button>
+        </div>
+        <p class="muted">هون بتلاقي الرسائل اللي انبعتت من الدفتر البني. دفتر ديما السري منفصل وما بتظهر خواطرها هون.</p>
+        <div id="receivedLetters"></div>
+        <p id="lettersStatus" class="status" role="status" aria-live="polite"></p>
+        <div class="inbox-nav">
+          <button id="newerLetters" class="outline-btn" type="button" disabled>الأحدث</button>
+          <button id="olderLetters" class="outline-btn" type="button" disabled>الأقدم</button>
+          <span id="lettersPage" class="muted"></span>
+        </div>
+      </div>
       <div class="panel">
         <div class="row">
           <h2 style="margin:0">المشاعر</h2>

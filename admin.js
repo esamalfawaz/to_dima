@@ -103,7 +103,7 @@ async function showAdmin() {
   $("loginPanel").classList.add("hidden");
   $("adminPanel").classList.remove("hidden");
 
-  await loadFeelings();
+  await Promise.all([loadFeelings(), loadReceivedLetters(0)]);
 }
 
 // تحميل المشاعر
@@ -473,6 +473,61 @@ async function clearEntry(entry) {
   setStatus(`تم مسح الخانة ${entry.position}.`);
   await renderEntries();
 }
+
+// صندوق الرسائل الواردة من الدفتر البني، بعد التحقق من المدير.
+const LETTERS_PAGE_SIZE = 20;
+let lettersPage = 0;
+let loadingLetters = false;
+
+async function loadReceivedLetters(page = 0) {
+  if (loadingLetters) return;
+  loadingLetters = true;
+  $("refreshLetters").disabled = true;
+  $("newerLetters").disabled = true;
+  $("olderLetters").disabled = true;
+  $("lettersStatus").textContent = "جاري تحميل الرسائل...";
+  try {
+    const from = page * LETTERS_PAGE_SIZE;
+    const { data, error } = await db.from("dima_letters_to_asem")
+      .select("id,title,body,created_at")
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(from, from + LETTERS_PAGE_SIZE);
+    if (error) throw error;
+    const rows = data || [];
+    const list = $("receivedLetters");
+    list.replaceChildren();
+    lettersPage = page;
+    for (const letter of rows.slice(0, LETTERS_PAGE_SIZE)) {
+      const card = document.createElement("article");
+      card.className = "received-letter";
+      const title = document.createElement("h3");
+      title.textContent = letter.title || "رسالة بدون عنوان";
+      const date = document.createElement("time");
+      date.dateTime = letter.created_at;
+      date.textContent = new Date(letter.created_at).toLocaleString("ar-JO", {
+        timeZone: "Asia/Amman", dateStyle: "long", timeStyle: "short"
+      });
+      const body = document.createElement("p");
+      body.textContent = letter.body;
+      card.append(title, date, body);
+      list.append(card);
+    }
+    $("lettersStatus").textContent = rows.length ? "" : "ما في رسائل بهالصفحة لسه.";
+    $("lettersPage").textContent = rows.length ? "صفحة " + (page + 1) : "";
+    $("newerLetters").disabled = page === 0;
+    $("olderLetters").disabled = rows.length <= LETTERS_PAGE_SIZE;
+  } catch (error) {
+    $("lettersStatus").textContent = "تعذر تحميل الرسائل. جرّب التحديث.";
+    $("newerLetters").disabled = lettersPage === 0;
+  } finally {
+    loadingLetters = false;
+    $("refreshLetters").disabled = false;
+  }
+}
+$("refreshLetters").onclick = () => loadReceivedLetters(0);
+$("newerLetters").onclick = () => loadReceivedLetters(Math.max(0, lettersPage - 1));
+$("olderLetters").onclick = () => loadReceivedLetters(lettersPage + 1);
 
 // تشغيل لوحة الإدارة
 async function boot() {
