@@ -56,7 +56,7 @@
     const today = Date.UTC(Number(fields.year), Number(fields.month) - 1, Number(fields.day));
     const days = Math.max(0, Math.floor((today - startDay) / dayMs));
     for (const root of roots) {
-      root.querySelector('.love-number').textContent = String(days);
+      root.querySelector('.love-number').textContent = String(days).replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]);
       root.querySelector('.love-counter-label').textContent = days === 1 ? 'يوم من أيام حبنا' : days >= 3 && days <= 10 ? 'أيام من حبنا' : 'يوم من أيام حبنا';
     }
   }
