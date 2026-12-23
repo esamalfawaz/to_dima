@@ -85,22 +85,71 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
 @media(max-width:800px){.hero{gap:16px;padding:44px 8px 32px}.hero h1{font-size:clamp(30px,5.5vw,45px)}.visual{min-height:255px}.visual::before{width:235px;height:235px}.envelope{width:240px;height:150px}.paper-name{font-size:25px}.feelings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feeling-btn{min-height:155px}}
 @media(max-width:560px){.shell{width:calc(100% - 32px);padding-top:10px}.masthead{padding:8px 1px 13px}.mast-note{font-size:12px}.brand{font-size:14px;gap:7px}.brand-seal{width:30px;height:30px;font-size:18px}.hero{display:flex;flex-direction:column;gap:6px;text-align:center;padding:25px 0 12px}.hero-copy h1{font-size:clamp(33px,8vw,43px)}.hero-copy h1 em{display:inline}.hero .eyebrow{font-size:13px;margin-bottom:7px}.intro{font-size:15px;line-height:1.95;margin:10px auto 0}.visual{width:100%;min-height:210px}.visual::before{width:185px;height:185px;box-shadow:0 0 0 15px #d7bc8c09,0 0 0 30px #d7bc8c08}.visual::after{top:12px;left:18%;font-size:18px}.envelope{width:209px;height:132px;margin-top:42px}.paper{padding-top:13px}.paper-name{font-size:23px}.paper-sub{font-size:10px}.wax{width:42px;height:42px;font-size:21px}.section-heading{font-size:19px;margin:9px 0 14px}.feelings-grid{gap:11px}.feeling-btn,.feeling-btn:nth-child(n){min-height:132px;font-size:15px;gap:9px}.feeling-icon{width:49px;height:49px;font-size:27px}.verse-card,.letter-card{padding:25px 21px}.personal-message{font-size:16px}.verse{font-size:20px}footer{margin-top:30px;padding-top:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Burgundy stationery collection, interactive opening and new feeling cards. */
+.brand-seal{background:#ffffff09;cursor:pointer;color:#f0d2a5;padding:0}
+.mail-symbol{display:block;width:18px;height:13px;border:1.6px solid currentColor;border-radius:2px;position:relative;overflow:hidden}
+.mail-symbol::before{content:"";position:absolute;width:13px;height:13px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);top:-8px;left:1px}
+.envelope-trigger{position:relative;display:flex;align-items:center;flex-direction:column;gap:24px;border:0;background:transparent;color:#f1cda6;padding:24px 10px 8px;cursor:pointer;width:100%;min-height:260px;justify-content:center}
+.envelope-trigger .envelope{display:block;transition:transform .65s cubic-bezier(.2,.9,.3,1);margin-top:26px;width:min(300px,86%)}
+.envelope-trigger .paper{transition:transform .65s cubic-bezier(.2,.9,.3,1),height .65s,bottom .65s;overflow:hidden}
+.envelope-trigger .paper-name{margin-top:0}
+.envelope-trigger .wax{transition:transform .5s,opacity .4s;z-index:5}
+.heart-mark{width:19px;height:19px;background:#f0c59f;transform:rotate(-45deg);position:relative;border-radius:2px}
+.heart-mark::before,.heart-mark::after{content:"";position:absolute;background:inherit;width:19px;height:19px;border-radius:50%}
+.heart-mark::before{top:-9px;left:0}.heart-mark::after{left:9px;top:0}
+.envelope-hint{font:700 14px Cairo,Tahoma,sans-serif;display:block;padding:6px 19px;border:1px solid #d9b98a66;border-radius:30px}
+.secret-letter{font:600 15px/1.9 Cairo,Tahoma,sans-serif;width:86%;text-align:center;padding:7px 5px;color:#592638;opacity:0;transition:opacity .4s .3s}
+.secret-letter small{display:block;color:#85573c;margin-top:4px}
+.secret-letter[hidden]{display:none}
+.envelope-visual{transition:min-height .65s;min-height:315px}
+.envelope-visual.is-open{min-height:440px}
+.is-open .envelope-trigger{padding-top:185px}
+.is-open .envelope{transform:rotate(0deg)}
+.is-open .paper{height:214px;bottom:81%;transform:rotate(0);z-index:1;justify-content:center;padding-top:2px}
+.is-open .paper-name{font-size:23px}
+.is-open .paper-sub{display:none}
+.is-open .secret-letter{opacity:1}
+.is-open .wax{transform:translate(-50%,-50%) rotate(15deg) scale(.87);opacity:.8}
+.feelings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.feeling-btn,.feeling-btn:nth-child(n){display:grid;grid-template-columns:65px 1fr;grid-template-rows:1fr auto;align-items:center;justify-items:start;gap:4px 15px;text-align:right;padding:22px 22px 18px;min-height:142px;border-radius:17px;background:linear-gradient(140deg,#fff8ee,#efd9c2);color:#4f2030;border:1px solid #dcbe9a}
+.feeling-btn:nth-child(2){background:linear-gradient(140deg,#f4e0dc,#c9919a)}
+.feeling-btn:nth-child(3){background:linear-gradient(140deg,#f0dfc7,#ccab88)}
+.feeling-btn:nth-child(4){background:linear-gradient(140deg,#7c4051,#501c2e);color:#fff3e1;border-color:#c08b75}
+.feeling-btn::before{border-radius:12px;opacity:.14}
+.feeling-icon{grid-row:1/3;position:relative;width:60px;height:47px;align-self:center;overflow:hidden;border:1px solid currentColor;border-radius:6px;background:#ffffff26;display:block}
+.feeling-icon::before{content:"";position:absolute;width:43px;height:43px;top:-26px;left:7px;transform:rotate(45deg);border-right:1px solid currentColor;border-bottom:1px solid currentColor}
+.feeling-icon::after{content:"";position:absolute;inset:0;background:currentColor;opacity:.08;clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.feeling-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.feeling-title{font-size:20px;font-weight:800;line-height:1.45}
+.feeling-hint{font-size:13px;line-height:1.6;font-weight:500;opacity:.86}
+.feeling-action{font-size:12px;background:#5c293314;border-radius:30px;padding:3px 10px;color:inherit}
+.feeling-btn:nth-child(4) .feeling-action{background:#fff4e31c}
+.future-view .letter-card{padding:42px 36px;min-height:240px;background:linear-gradient(135deg,#fff8eb,#edd8bc);border-radius:14px}
+.future-view .letter-label{font-size:16px}
+.future-view .personal-message{font-size:19px}
+@media(max-width:560px){.envelope-trigger{min-height:210px;padding:10px 4px 8px;gap:15px}.envelope-trigger .envelope{width:209px;height:132px}.envelope-visual{min-height:240px}.envelope-visual.is-open{min-height:405px}.is-open .envelope-trigger{padding-top:178px}.is-open .paper{height:200px;bottom:91%;left:0;right:0}.secret-letter{font-size:13px;line-height:1.8}.heart-mark{scale:.75}.feelings-grid{gap:11px}.feeling-btn,.feeling-btn:nth-child(n){display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:152px;padding:15px 8px;gap:6px;border-radius:13px}.feeling-icon{width:43px;height:32px}.feeling-icon::before{width:32px;height:32px;top:-20px;left:5px}.feeling-title{font-size:16px}.feeling-hint{font-size:11px}.feeling-action{font-size:11px;padding:3px 9px}.future-view .letter-card{padding:30px 22px}.future-view .personal-message{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.envelope-trigger,.envelope-visual,.paper,.wax,.secret-letter{transition:none!important}}
+
 </style>
 </head>
 <body>
   <main class="shell">
-    <div class="masthead"><div class="brand"><span class="brand-seal" aria-hidden="true">♡</span> رسائل إلى ديما</div><span class="mast-note">من قلبي إلك</span></div>
+    <div class="masthead"><div class="brand"><button id="brandEnvelope" class="brand-seal" aria-label="افتحي رسالة ديما"><span class="mail-symbol" aria-hidden="true"></span></button> رسائل إلى ديما</div><span class="mast-note">من قلبي إلك</span></div>
     <header class="hero">
       <div class="hero-copy">
         <p class="eyebrow">إلى ديما...</p>
         <h1>كل ما يضيق قلبك... <em>أنا هون</em></h1>
         <p class="intro">اختاري الشعور الأقرب لقلبك، ويمكن تلاقي بين الآيات وكلماتي إشي يطمنك ويذكّرك قديش إنتِ غالية.</p>
       </div>
-      <div class="visual" aria-hidden="true">
-        <div class="envelope">
-          <div class="paper"><span class="paper-name">ديما ♡</span><span class="paper-sub">إلك وحدك</span></div>
-          <div class="envelope-body"></div><div class="envelope-fold"></div><div class="wax">♡</div>
-        </div>
+      <div id="envelopeVisual" class="visual envelope-visual">
+        <button type="button" id="openEnvelope" aria-expanded="false" aria-controls="secretLetter" class="envelope-trigger">
+          <span class="envelope">
+            <span class="paper"><span class="paper-name">ديما</span><span class="paper-sub">إلك وحدك</span><span id="secretLetter" class="secret-letter" hidden>يا ديما .. كل ما فتحتي هالمكان تذكري انه في حدا بدعي لراحة قلبك حتى وهو بعيد عنك .. الله يخليلي ياكي. <small>عاصم</small></span></span>
+            <span class="envelope-body"></span><span class="envelope-fold"></span><span class="wax"><span class="heart-mark"></span></span>
+          </span>
+          <span id="envelopeHint" class="envelope-hint">افتحي الظرف</span>
+        </button>
       </div>
     </header>
 
@@ -114,13 +163,13 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
     <section id="messageView" class="message-view hidden" aria-live="polite">
       <button id="backBtn" class="back-btn">كل المشاعر</button>
       <p id="feelingLabel" class="eyebrow"></p>
-      <article class="verse-card">
+      <article id="verseCard" class="verse-card">
         <div class="ornament">❝</div>
         <p id="verseText" class="verse"></p>
         <p id="verseRef" class="verse-ref"></p>
       </article>
       <article class="letter-card">
-        <p class="letter-label">ومنّي إلك</p>
+        <p id="letterLabel" class="letter-label">ومنّي إلك</p>
         <p id="personalMessage" class="personal-message"></p>
       </article>
       <div class="progress-line"><span id="progressText">رسالتك 1 من 20</span><div class="track"><div id="progressFill"></div></div></div>
@@ -129,5 +178,5 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
     </section>
     <footer>صُنعت بمحبة، لتتذكّري دائماً إنك مش لحالك ♡</footer>
   </main>
-  <script src="config.js"></script><script src="reference.js?v=2"></script><script src="app.js?v=5"></script>
+  <script src="config.js"></script><script src="reference.js?v=2"></script><script src="supplement.js?v=1"></script><script src="app.js?v=6"></script>
 </body></html>

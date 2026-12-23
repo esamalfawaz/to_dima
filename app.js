@@ -27,6 +27,7 @@ const feelingOrder = [
   "رسالة من المستقبل"
 ];
 
+const captions = {"حزينة":"لما قلبك يكون ثقيل","متضايقة":"لما الدنيا تضيق عليكي","ضايعة":"لما تحتاجي تلاقي طريقك","رسالة من المستقبل":"من أيامنا اللي لسه جاية"};
 const icons = {
   "حزينة": "🥀",
   "متضايقة": "💗",
@@ -92,8 +93,14 @@ async function init() {
     icon.className = "feeling-icon";
     icon.textContent = icons[label];
 
-    b.appendChild(icon);
-    b.appendChild(document.createTextNode(label));
+    b.dataset.feeling=label;
+    icon.textContent="";
+    icon.setAttribute("aria-hidden","true");
+    const title=document.createElement("strong");title.className="feeling-title";title.textContent=label;
+    const hint=document.createElement("span");hint.className="feeling-hint";hint.textContent=captions[label]||"";
+    const copy=document.createElement("span");copy.className="feeling-copy";copy.append(title,hint);
+    b.append(icon,copy);
+    const action=document.createElement("span");action.className="feeling-action";action.textContent="افتحي الرسالة";b.append(action);
 
     b.onclick = () => openFeeling(f);
 
@@ -116,11 +123,11 @@ async function openFeeling(f) {
     return;
   }
 
-  currentEntries = (data || [])
-    .filter(x =>
-      x.verse?.trim() &&
-      x.personal_message?.trim()
-    )
+  const future = window.DimaLetters.isFuture(f.title);
+  $("verseCard").classList.toggle("hidden", future);
+  $("messageView").classList.toggle("future-view", future);
+  $("letterLabel").textContent=future?"من عاصم إلك.. من المستقبل":"ومنّي إلك";
+  currentEntries = window.DimaLetters.complete(data || [], f.title)
     .map(x => ({
       id: x.id,
       slot: x.position,
@@ -141,7 +148,7 @@ const saved = localStorage.getItem(key);
 if (saved === null) {
   currentIndex = 0;
 } else {
-  currentIndex = (Number(saved) + 1) % currentEntries.length;
+  const previous=Number(saved); currentIndex=Number.isInteger(previous)&&previous>=0?(previous+1)%currentEntries.length:0;
 }
 
 localStorage.setItem(key, String(currentIndex));
@@ -158,8 +165,8 @@ localStorage.setItem(key, String(currentIndex));
 function renderEntry() {
   const e = currentEntries[currentIndex];
 
-  $("verseText").textContent = e.verse_text;
-  $("verseRef").textContent = window.VerseReference.cleanDuplicateOne(e.verse_ref);
+  $("verseText").textContent = e.verse_text || "";
+  $("verseRef").textContent = window.DimaLetters.isFuture(currentFeeling?.title) ? "" : window.VerseReference.cleanDuplicateOne(e.verse_ref);
   $("personalMessage").textContent = e.message;
 
   $("progressText").textContent =
@@ -193,4 +200,19 @@ $("backBtn").onclick = () => {
   currentIndex = 0;
 };
 
+const envelopeButton=$("openEnvelope");
+const secretLetter=$("secretLetter");
+function toggleEnvelope(){
+  const opened=envelopeButton.getAttribute("aria-expanded")==="true";
+  envelopeButton.setAttribute("aria-expanded",String(!opened));
+  $("envelopeVisual").classList.toggle("is-open",!opened);
+  secretLetter.hidden=opened;
+  $("envelopeHint").textContent=opened?"افتحي الظرف":"سكري الظرف";
+}
+envelopeButton.addEventListener("click",toggleEnvelope);
+$("brandEnvelope").addEventListener("click",()=>{
+  if(!$("messageView").classList.contains("hidden")) $("backBtn").click();
+  if(envelopeButton.getAttribute("aria-expanded")!=="true") toggleEnvelope();
+  $("envelopeVisual").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+});
 init();
