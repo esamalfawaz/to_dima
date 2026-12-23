@@ -67,7 +67,7 @@ if(el('locationAdmin')){
   finally{busy=false;controls();}
  };
  stop.onclick=async()=>{clearLocal();busy=true;controls();try{await admin('stop');message('توقفت المشاركة وتم مسح الموقع المخزن.');}catch(e){message('تعذر تأكيد الإيقاف فورا. أعد المحاولة؛ ينتهي عرض الموقع بعد دقيقتين.');}finally{busy=false;controls();}};
- el('logoutBtn')?.addEventListener('click',()=>{clearLocal();void admin('stop').catch(()=>{});},{capture:true});
+ el('logoutBtn')?.addEventListener('click',()=>{const browserWasSharing=!!key;clearLocal();if(browserWasSharing)void admin('stop').catch(()=>{});},{capture:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(key)tick();else if(!panel.hidden)refresh();}});
  window.addEventListener('pageshow',()=>{if(!panel.hidden)refresh();});
  controls();
