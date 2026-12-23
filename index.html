@@ -162,12 +162,43 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
 .letter-photo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 6px #18080b99)}
 .letter-corner:hover .corner-book.letter-photo,.letter-corner:focus-visible .corner-book.letter-photo{transform:rotate(0) translateY(-3px);box-shadow:none}
 @media(max-width:560px){.letter-corner .corner-book.letter-photo{width:60px;height:75px}}
-/* Royal photographic diary cover */
-.journal-corner .corner-book.dima-photo{width:74px;height:92px;background:none;border:0;box-shadow:none;transform:rotate(-4deg);overflow:visible}
-.journal-corner .corner-book.dima-photo::before{display:none}
-.dima-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:5px;filter:drop-shadow(0 5px 6px #18080b99)}
-.journal-corner:hover .corner-book.dima-photo,.journal-corner:focus-visible .corner-book.dima-photo{transform:rotate(0) translateY(-3px);box-shadow:none}
-@media(max-width:560px){.journal-corner .corner-book.dima-photo{width:60px;height:75px}}
+
+/* A fully constructed leather-bound journal, not a photograph. */
+.royal-diary{position:relative;display:block;isolation:isolate;width:100%;aspect-ratio:0.83;container-type:inline-size;direction:ltr;text-align:center;filter:drop-shadow(0 10px 12px #12040b85);font-family:Georgia,"Times New Roman",serif;line-height:1}
+.royal-diary span,.royal-diary i{box-sizing:border-box}
+.rd-back{position:absolute;inset:2% 0 0 1%;border-radius:2% 7% 7% 2%;background:linear-gradient(100deg,#361016,#7a2635 20%,#43111b);border:1px solid #ad7453;box-shadow:inset 0 -2px 4px #20070e}
+.rd-pages{position:absolute;inset:3% 1.9% 1.2% 2.2%;border-radius:1% 5% 4% 2%;background:repeating-linear-gradient(to bottom,#a5793c 0px,#e9c681 1px,#ffe4a6 2px,#b58546 3px);border:1px solid #ac8349;box-shadow:inset 0 -3px 5px #63401d80}
+.rd-front{position:absolute;inset:0 0 3.8% 0;border-radius:2% 6% 6% 2%;overflow:hidden;color:#e5ba6f;
+background:radial-gradient(ellipse at 40% 38%,#b4636255,transparent 74%),repeating-linear-gradient(34deg,#00000012 0 1px,transparent 1px 4px),repeating-linear-gradient(123deg,#ffcfaa0c 0 1px,transparent 1px 3px),linear-gradient(118deg,#68252d,#81323d 46%,#50121e);
+border:1px solid #b17b53;box-shadow:inset 0 0 0 2px #6e2536,inset 4px 0 7px #2a071e77,inset -7px 0 14px #2b081b88,0 4px 6px #20081099}
+.rd-frame{position:absolute;inset:3.8% 12% 3.8% 5%;border:1px solid #d7ab60;box-shadow:0 0 0 .8cqw #632432,0 0 0 1.05cqw #bb8d44,inset 0 0 0 .5cqw #7d3b39,inset 0 0 0 .72cqw #e7bf77;border-radius:.6cqw}
+.rd-medallion{position:absolute;inset:20% 15% 20% 8%;border:1px solid #daa95e;border-radius:46% 46% 43% 43% / 20% 20% 21% 21%;box-shadow:0 0 0 .45cqw #6e2a32,0 0 0 .65cqw #bc8e4a}
+.rd-medallion::before,.rd-medallion::after{content:"";position:absolute;top:46%;width:3%;height:8%;border:1px solid #e5b771;transform:rotate(45deg);background:#782b35}
+.rd-medallion::before{left:-2%}.rd-medallion::after{right:-2%}
+.rd-corner{position:absolute;width:24%;height:20%;color:#e5b875;transform-origin:center}
+.rd-tl{top:5%;left:6%}.rd-tr{top:5%;right:13%;transform:scaleX(-1)}.rd-bl{bottom:5%;left:6%;transform:scaleY(-1)}.rd-br{bottom:5%;right:13%;transform:scale(-1)}
+.rd-vine{position:absolute;inset:3% 5% 10% 3%;border-top:1px solid #e6bd73;border-left:1px solid #e6bd73;border-top-left-radius:85%;box-shadow:-.7cqw -.7cqw 0 -.4cqw #b58a42;transform:rotate(-8deg)}
+.rd-leaf,.rd-bloom,.rd-sprig{position:absolute;display:block;text-shadow:0 .25cqw .2cqw #512032,0 -.1cqw .1cqw #fff1ae}
+.rd-leaf-a{left:4%;top:8%;font-size:12cqw;transform:rotate(-45deg)}.rd-leaf-b{left:38%;top:-7%;font-size:9cqw;transform:rotate(15deg)}
+.rd-bloom{top:36%;left:20%;font-size:9.6cqw;transform:rotate(-12deg)}.rd-sprig{top:53%;left:-3%;font-size:10cqw;transform:rotate(-60deg)}
+.rd-top-ornament,.rd-bottom-ornament,.rd-heart,.rd-name,.rd-subtitle,.rd-rule{position:absolute;left:8%;right:15%;text-align:center;color:#ebc77f;text-shadow:0 .35cqw .15cqw #6b302d,0 -.13cqw .08cqw #ffedb4,0 .6cqw .8cqw #300d1d9c}
+.rd-top-ornament{top:13.2%;font-size:14cqw;transform:rotate(-90deg)}
+.rd-bottom-ornament{bottom:13.2%;font-size:14cqw;transform:rotate(90deg)}
+.rd-heart{top:28%;font-size:11.5cqw;font-weight:bold}
+.rd-name{top:39%;font-size:20cqw;font-weight:bold;line-height:1.2;direction:rtl}
+.rd-subtitle{top:64%;font-size:6.9cqw;font-weight:600;direction:rtl;line-height:1.25}
+.rd-rule{top:59%;font-size:4.8cqw;display:flex;align-items:center;justify-content:center;gap:2%;line-height:1}
+.rd-rule i{display:block;width:24%;height:1px;background:linear-gradient(90deg,transparent,#d8ac64)}
+.rd-rule i:last-child{transform:rotate(180deg)}
+.rd-spine{position:absolute;right:0;top:0;bottom:0;width:9%;border-radius:12% 45% 45% 10% / 2% 5% 5% 2%;background:linear-gradient(90deg,#380d19,#7c3540 17%,#a95b53 47%,#61232e 75%,#36101d);border-left:1px solid #b67a53;box-shadow:-.55cqw 0 .9cqw #2f081e77}
+.rd-spine i{position:absolute;left:7%;right:0;height:2.7%;border-top:1px solid #f3c77c;border-bottom:1px solid #b18140;background:linear-gradient(#31101a,#8a4b3d,#40101d);border-radius:25%;box-shadow:0 1px 2px #21091588}
+.rd-spine i:nth-child(1){top:6%}.rd-spine i:nth-child(2){top:33%}.rd-spine i:nth-child(3){top:61%}.rd-spine i:nth-child(4){top:89%}
+
+.journal-corner .corner-book.dima-model{width:74px;height:92px;background:none;border:none;box-shadow:none;overflow:visible;transform:rotate(-4deg)}
+.journal-corner .corner-book.dima-model::before{display:none}
+.journal-corner .dima-model .royal-diary{width:100%;filter:drop-shadow(0 4px 4px #12040b99)}
+.journal-corner:hover .corner-book.dima-model,.journal-corner:focus-visible .corner-book.dima-model{transform:rotate(0) translateY(-3px);box-shadow:none}
+@media(max-width:560px){.journal-corner .corner-book.dima-model{width:60px;height:75px}}
 </style>
 </head>
 <body>
@@ -176,7 +207,7 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
       <div class="mast-brand"><div class="brand">رسائل إلى ديما</div><span class="mast-note">من قلبي إلك</span></div>
       <div class="journal-shelf">
         <a class="journal-corner" href="diary.html" aria-label="افتحي دفتر ديما السري">
-          <span class="corner-book dima-photo" aria-hidden="true"><img src="dima-royal-cover.webp" alt="" width="850" height="850" decoding="async"></span>
+          <span class="corner-book dima-model" aria-hidden="true"><span class="royal-diary" aria-hidden="true"><span class="rd-back"></span><span class="rd-pages"></span><span class="rd-front"><span class="rd-frame"></span><span class="rd-corner rd-tl"><span class="rd-vine"></span><span class="rd-leaf rd-leaf-a">❧</span><span class="rd-leaf rd-leaf-b">❧</span><span class="rd-bloom">✿</span><span class="rd-sprig">❦</span></span><span class="rd-corner rd-tr"><span class="rd-vine"></span><span class="rd-leaf rd-leaf-a">❧</span><span class="rd-leaf rd-leaf-b">❧</span><span class="rd-bloom">✿</span><span class="rd-sprig">❦</span></span><span class="rd-corner rd-bl"><span class="rd-vine"></span><span class="rd-leaf rd-leaf-a">❧</span><span class="rd-leaf rd-leaf-b">❧</span><span class="rd-bloom">✿</span><span class="rd-sprig">❦</span></span><span class="rd-corner rd-br"><span class="rd-vine"></span><span class="rd-leaf rd-leaf-a">❧</span><span class="rd-leaf rd-leaf-b">❧</span><span class="rd-bloom">✿</span><span class="rd-sprig">❦</span></span><span class="rd-medallion"></span><span class="rd-top-ornament">❦</span><span class="rd-heart">♡</span><span class="rd-name">ديما</span><span class="rd-rule"><i></i>❦<i></i></span><span class="rd-subtitle">دفتر أسراري</span><span class="rd-bottom-ornament">❦</span><span class="rd-spine"><i></i><i></i><i></i><i></i></span></span></span></span>
           <span class="corner-label">دفترك السري</span>
         </a>
         <a class="journal-corner letter-corner" href="letters.html" aria-label="افتحي دفتر الرسائل إلى عاصم">
