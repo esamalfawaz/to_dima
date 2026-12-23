@@ -162,6 +162,12 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
 .letter-photo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 6px #18080b99)}
 .letter-corner:hover .corner-book.letter-photo,.letter-corner:focus-visible .corner-book.letter-photo{transform:rotate(0) translateY(-3px);box-shadow:none}
 @media(max-width:560px){.letter-corner .corner-book.letter-photo{width:60px;height:75px}}
+/* Royal photographic diary cover */
+.journal-corner .corner-book.dima-photo{width:74px;height:92px;background:none;border:0;box-shadow:none;transform:rotate(-4deg);overflow:visible}
+.journal-corner .corner-book.dima-photo::before{display:none}
+.dima-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:5px;filter:drop-shadow(0 5px 6px #18080b99)}
+.journal-corner:hover .corner-book.dima-photo,.journal-corner:focus-visible .corner-book.dima-photo{transform:rotate(0) translateY(-3px);box-shadow:none}
+@media(max-width:560px){.journal-corner .corner-book.dima-photo{width:60px;height:75px}}
 </style>
 </head>
 <body>
@@ -170,7 +176,7 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
       <div class="mast-brand"><div class="brand">رسائل إلى ديما</div><span class="mast-note">من قلبي إلك</span></div>
       <div class="journal-shelf">
         <a class="journal-corner" href="diary.html" aria-label="افتحي دفتر ديما السري">
-          <span class="corner-book" aria-hidden="true"><span class="corner-spine"></span><span class="corner-crown">♛</span><b>ديما</b><span class="corner-flourish">❦</span></span>
+          <span class="corner-book dima-photo" aria-hidden="true"><img src="dima-royal-cover.webp" alt="" width="850" height="850" decoding="async"></span>
           <span class="corner-label">دفترك السري</span>
         </a>
         <a class="journal-corner letter-corner" href="letters.html" aria-label="افتحي دفتر الرسائل إلى عاصم">
