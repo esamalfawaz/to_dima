@@ -12,18 +12,18 @@
 <body><main class="wrap">
 <header class="top"><a class="back" href="./">رجوع للموقع</a><span class="brand">مساحة إلك وحدك</span></header>
 <div class="intro"><h1>دفترك السري يا ديما</h1><p>اكتبي كل اللي بخاطرك .. بدون ما تحتاجي تبرري أي شعور.</p></div>
-<section id="gate" class="paper">
-<h2 id="gateTitle">افتحي دفترك</h2>
-<p id="gateHint" class="note"></p>
+<section id="gate" class="paper" hidden>
+<h2 id="gateTitle">استرجاع خواطرك القديمة</h2>
+<p class="note">إذا سبق واخترتي كلمة سر، اكتبيها مرة أخيرة عشان ننقل خواطرك القديمة للدفتر الجديد بدون كلمة سر.</p>
 <form id="unlockForm" autocomplete="off">
 <label for="password">كلمة السر</label><input id="password" type="password" required autocomplete="off">
-<div id="confirmWrap" hidden><label for="confirmPass">تأكيد كلمة السر</label><input id="confirmPass" type="password" autocomplete="off"></div>
-<div class="actions"><button id="unlockBtn" type="submit">فتح الدفتر</button></div></form>
+
+<div class="actions"><button id="unlockBtn" type="submit">استرجاع الخواطر</button></div></form>
 <p id="gateStatus" role="status" class="message"></p>
-<p class="note">الدفتر مشفّر ومحفوظ على هالمتصفح بس، وما بينرسل لأي شخص. اذا نسيتي كلمة السر أو مسحتي بيانات المتصفح ما بنقدر نرجع كتاباتك.</p>
+<p class="note">خواطرك القديمة مشفرة. ما بنقدر نسترجعها إذا نسيتي كلمة السر.</p>
 </section>
 <section id="vault" hidden>
-<div class="paper"><div class="headrow"><h2>اكتبي اللي بقلبك</h2><button id="lockBtn" class="secondary lock">قفل الدفتر</button></div>
+<div class="paper"><h2>اكتبي اللي بقلبك</h2><p class="note">خواطرك بتضل محفوظة على هالمتصفح بس، بدون كلمة سر. أي حدا بيفتح الدفتر من نفس المتصفح بقدر يشوفها. إذا مسحتي بياناته ممكن تروح كتاباتك.</p>
 <label for="entryTitle">عنوان اختياري</label><input id="entryTitle" maxlength="100" placeholder="عنوان اليوم">
 <label for="entryBody">خواطرك</label><textarea id="entryBody" maxlength="30000" placeholder="أنا اليوم حاسة..." ></textarea>
 <div class="actions"><button id="saveBtn">حفظ الكتابة</button><button id="newBtn" class="secondary">صفحة جديدة</button></div>
@@ -31,5 +31,5 @@
 <section class="paper"><h2>صفحاتي</h2><div id="entries"></div></section>
 </section>
 <footer>مكانك الخاص، إلك وبس.</footer></main>
-<script src="diary.js?v=1" defer></script>
+<script src="diary.js?v=2" defer></script>
 </body></html>
