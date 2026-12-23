@@ -50,5 +50,8 @@ $("saveBtn").onclick=async()=>{
 };
 $("newBtn").onclick=()=>{if(!busy&&discard()){editor();$("entryBody").focus()}};
 window.addEventListener("beforeunload",e=>{if(!$("vault").hidden&&dirty()){e.preventDefault();e.returnValue=""}});
+const cover=$("openBook"),book=$("book"),content=$("bookContent");
+cover.onclick=()=>{book.classList.add("is-open");cover.setAttribute("aria-expanded","true");cover.tabIndex=-1;content.inert=false;$("closeBook").focus({preventScroll:true});};
+$("closeBook").onclick=()=>{if(busy)return;book.classList.remove("is-open");cover.setAttribute("aria-expanded","false");cover.tabIndex=0;content.inert=true;cover.focus({preventScroll:true});};
 init();
 })();

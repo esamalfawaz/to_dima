@@ -7,11 +7,38 @@
 <title>دفتر ديما السري</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#733447,transparent 55%),#291019;color:#fff4e6;font-family:Tahoma,Arial,sans-serif;line-height:1.9;min-height:100vh}.wrap{max-width:760px;margin:auto;padding:26px 20px 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e2c09244;padding-bottom:16px}.back{color:#f2d5af;text-decoration:none;font-weight:bold;font-size:14px}.brand{font-size:15px;color:#e4c4a8}.intro{text-align:center;margin:33px 0 24px}h1{font-size:clamp(27px,7vw,42px);margin:0;color:#fff6e6}p{margin:8px 0}.intro p{color:#e9cfc5;font-size:16px}.paper{color:#4f2935;background:linear-gradient(140deg,#fff8ee,#e9d2b9);border:1px solid #d8b591;border-radius:14px;box-shadow:0 15px 35px #13050b55;padding:25px;margin:18px 0}.paper h2{margin:0 0 10px;font-size:20px}label{display:block;font-weight:bold;margin:16px 0 6px;font-size:14px}input,textarea{font:inherit;width:100%;border:1px solid #caa98e;border-radius:8px;padding:11px 12px;background:#fffaf3;color:#492635;outline:none}textarea{min-height:220px;resize:vertical;line-height:2}input:focus,textarea:focus{outline:2px solid #a45a70;outline-offset:2px}button{font:inherit;font-weight:bold;cursor:pointer;border:1px solid #a05a69;background:#692a3c;color:#fff4e6;border-radius:8px;min-height:44px;padding:10px 18px}button:hover{background:#813c50}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;color:#633346;border:1px solid #b58b80}.secondary:hover{background:#f0ddcc}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:15px}.note{color:#77594e;font-size:13px;line-height:1.8}.message{color:#712c41;font-weight:bold;min-height:25px;margin-top:10px;overflow-wrap:anywhere}.entry{border:1px solid #d1b195;border-radius:9px;padding:13px 15px;margin-top:10px;background:#fff9ef;display:flex;gap:12px;align-items:center;justify-content:space-between}.entry strong{display:block;font-size:15px;overflow-wrap:anywhere}.entry small{font-size:12px;color:#785f58}.entry .entrytext{min-width:0;flex:1}.entry .entry-actions{display:flex;gap:6px;flex-wrap:wrap}.entry button{min-height:36px;font-size:12px;padding:5px 10px}.empty{font-size:14px;color:#785f58}.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.headrow h2{margin:0}.lock{background:#f7e6ce;color:#5c2938;border-color:#b59578}.lock:hover{background:#e9d3b6}[hidden]{display:none!important}footer{text-align:center;font-size:12px;color:#d5b5a9;margin-top:25px}button:focus-visible,a:focus-visible{outline:3px solid #fbd49a;outline-offset:3px}@media(max-width:480px){.wrap{padding:16px 12px 26px}.paper{padding:19px 15px}.entry{align-items:flex-start;flex-direction:column}.entry-actions{width:100%}.intro{margin:23px 0}.headrow button{font-size:13px;padding:8px 10px}}
+
+body{background:radial-gradient(ellipse at 50% 10%,#763d4e80 0,transparent 48%),radial-gradient(ellipse at 14% 68%,#a26b4530,transparent 50%),#291019;overflow-x:clip}
+.wrap{max-width:740px}.intro{margin:25px 0 25px}.intro h1{font-family:Georgia,Tahoma,serif;color:#f4d9a0;font-weight:700;font-size:clamp(27px,6vw,38px)}
+.book-shell{position:relative;isolation:isolate;perspective:1700px;margin:26px auto 30px;max-width:520px;min-height:clamp(410px,112vw,590px);border-radius:7px 18px 18px 7px;transition:max-width .6s ease}
+.book-shell:before{content:"";position:absolute;inset:5px 0 -7px -8px;z-index:-1;border-radius:9px 17px 17px 11px;background:repeating-linear-gradient(to bottom,#e7cda4 0 2px,#c4a582 2px 3px,#fff0d6 3px 5px);box-shadow:0 21px 40px #10030999}
+.book-content{background:linear-gradient(90deg,#d9bf98 0%,#fff5e4 3%,#fff7e8 95%,#d8c09e 100%);border:1px solid #d4b587;border-radius:7px 16px 16px 7px;min-height:inherit;padding:23px 24px 25px;visibility:hidden;opacity:0;transition:opacity .35s ease;overflow:hidden}
+.book-shell:not(.is-open) .book-content{position:absolute;inset:0;overflow:hidden}.book-shell.is-open{max-width:680px}.book-shell.is-open .book-content{visibility:visible;opacity:1}
+.cover{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;z-index:5;transform-origin:right center;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.28,.64,.19,1),opacity .35s .7s;backface-visibility:hidden;overflow:hidden;border:1px solid #b89156;border-radius:8px 18px 18px 7px;box-shadow:inset 9px 0 18px #1e0814a0,inset -7px 0 15px #230c1760,0 14px 30px #16060c88;background:radial-gradient(ellipse at center,#9c4a5d44 0,#330e1e88 80%),repeating-linear-gradient(47deg,#ffffff05 0 1px,transparent 1px 4px),linear-gradient(120deg,#451328,#73263e 48%,#3d1123);color:#f6d58f;padding:30px}
+.cover:hover{background:radial-gradient(ellipse at center,#a6526944 0,#330e1e88 80%),repeating-linear-gradient(47deg,#ffffff05 0 1px,transparent 1px 4px),linear-gradient(120deg,#4d1a2f,#7c3047 48%,#421328)}
+.cover:before,.cover:after{content:"";position:absolute;pointer-events:none;inset:17px 19px;border:1px solid #c49a5a;border-radius:6px 12px 12px 6px;box-shadow:0 0 0 3px #3a1427,0 0 0 4px #c49a5a70,inset 0 0 0 5px #69283e,inset 0 0 0 6px #c49a5a60}
+.cover:after{inset:30px 32px;border:1px solid #c49a5a80;box-shadow:none;border-radius:45% 45% 10% 10% / 8% 8% 8% 8%}
+.cover-spine{position:absolute;right:4px;top:0;bottom:0;width:13px;border-left:1px solid #c69c5f77;box-shadow:-4px 0 8px #1e081655;pointer-events:none}
+.ornament{position:absolute;color:#d9ac69;font-family:Georgia,serif;font-size:45px;line-height:1;pointer-events:none;text-shadow:0 1px #3b1222}
+.orn-tl{top:24px;left:25px}.orn-tr{top:24px;right:25px;transform:scaleX(-1)}.orn-bl{bottom:24px;left:25px;transform:scaleY(-1)}.orn-br{bottom:24px;right:25px;transform:scale(-1)}
+.cover-crown{font-family:Georgia,serif;font-size:38px;color:#ebc67c;line-height:1;text-shadow:0 2px #3b1222}
+.cover-flourish{font-family:Georgia,serif;letter-spacing:4px;font-size:21px;color:#c7a16b;line-height:1}
+.cover-title{font-size:clamp(66px,16vw,99px);line-height:1.15;font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#f7d797;text-shadow:0 2px #6a3a27,0 4px 5px #250c1c99}
+.cover-subtitle{font-size:17px;letter-spacing:1px;color:#e8bd80;font-weight:400}.cover-cta{margin-top:18px;font-size:13px;line-height:1.5;padding:9px 17px;border:1px solid #c29b6866;border-radius:30px;color:#fae0aa}
+.book-shell.is-open .cover{transform:rotateY(165deg);opacity:0;pointer-events:none}
+.book-top{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #b99a6f;margin-bottom:16px;padding-bottom:13px;color:#633346}.book-top span{font-family:Georgia,serif;font-size:19px;font-weight:bold}.book-top button{font-size:12px;padding:6px 12px;min-height:36px}
+.book-content .paper{background:transparent;border:none;border-radius:0;box-shadow:none;padding:0;margin:12px 0 22px}.book-content .paper+.paper{border-top:1px solid #cbb18d;padding-top:16px}
+.book-content input{background:transparent;border:0;border-bottom:1px solid #cdb18e;border-radius:0;padding:8px 2px}.book-content textarea{background:repeating-linear-gradient(to bottom,transparent 0 31px,#c7a77f50 31px 32px);border:0;line-height:32px;padding:0 4px;min-height:256px;border-radius:0}.book-content .entry{background:#fff6e4a0}.privacy-note{max-width:520px;margin:0 auto;text-align:center;font-size:12px;color:#d6bbb1;line-height:1.8}
+@media(max-width:480px){.book-shell{margin:18px 6px 25px}.book-content{padding:16px 13px}.cover:before{inset:13px 14px}.cover:after{inset:22px 23px}.ornament{font-size:34px}.orn-tl,.orn-tr{top:19px}.orn-bl,.orn-br{bottom:19px}.orn-tl,.orn-bl{left:19px}.orn-tr,.orn-br{right:19px}.cover{gap:10px}.cover-title{font-size:74px}.book-top span{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.book-shell,.cover,.book-content{transition:none!important}}
+
 </style>
 </head>
 <body><main class="wrap">
 <header class="top"><a class="back" href="./">رجوع للموقع</a><span class="brand">مساحة إلك وحدك</span></header>
-<div class="intro"><h1>دفترك السري يا ديما</h1><p>اكتبي كل اللي بخاطرك .. بدون ما تحتاجي تبرري أي شعور.</p></div>
+<div class="intro"><h1>دفتر ديما السري</h1><p>هون مكانك .. اكتبي كل اللي بخاطرك.</p></div>
+<div id="book" class="book-shell"><button type="button" class="cover" id="openBook" aria-expanded="false" aria-controls="bookContent" aria-label="افتحي دفتر ديما"><span class="cover-spine" aria-hidden="true"></span><span class="ornament orn-tl" aria-hidden="true">❦</span><span class="ornament orn-tr" aria-hidden="true">❦</span><span class="ornament orn-bl" aria-hidden="true">❦</span><span class="ornament orn-br" aria-hidden="true">❦</span><span class="cover-crown" aria-hidden="true">♛</span><span class="cover-flourish" aria-hidden="true">━ ❦ ━</span><span class="cover-title">ديما</span><span class="cover-flourish" aria-hidden="true">━ ❦ ━</span><span class="cover-subtitle">دفتر خواطري</span><span class="cover-cta">افتحي الدفتر</span></button>
+<div id="bookContent" class="book-content" inert><div class="book-top"><span>خواطر ديما</span><button type="button" class="secondary" id="closeBook">سكّري الدفتر</button></div>
 <section id="gate" class="paper" hidden>
 <h2 id="gateTitle">استرجاع خواطرك القديمة</h2>
 <p class="note">إذا سبق واخترتي كلمة سر، اكتبيها مرة أخيرة عشان ننقل خواطرك القديمة للدفتر الجديد بدون كلمة سر.</p>
@@ -23,13 +50,13 @@
 <p class="note">خواطرك القديمة مشفرة. ما بنقدر نسترجعها إذا نسيتي كلمة السر.</p>
 </section>
 <section id="vault" hidden>
-<div class="paper"><h2>اكتبي اللي بقلبك</h2><p class="note">خواطرك بتضل محفوظة على هالمتصفح بس، بدون كلمة سر. أي حدا بيفتح الدفتر من نفس المتصفح بقدر يشوفها. إذا مسحتي بياناته ممكن تروح كتاباتك.</p>
+<div class="paper"><h2>اكتبي اللي بقلبك</h2>
 <label for="entryTitle">عنوان اختياري</label><input id="entryTitle" maxlength="100" placeholder="عنوان اليوم">
 <label for="entryBody">خواطرك</label><textarea id="entryBody" maxlength="30000" placeholder="أنا اليوم حاسة..." ></textarea>
 <div class="actions"><button id="saveBtn">حفظ الكتابة</button><button id="newBtn" class="secondary">صفحة جديدة</button></div>
 <p id="saveStatus" role="status" class="message"></p></div>
 <section class="paper"><h2>صفحاتي</h2><div id="entries"></div></section>
 </section>
-<footer>مكانك الخاص، إلك وبس.</footer></main>
-<script src="diary.js?v=2" defer></script>
+</div></div><p class="privacy-note">خواطرك محفوظة على هالمتصفح فقط، مش بلوحة الإدارة أو على أي جهاز ثاني. بدون كلمة سر، أي حد بيستخدم نفس المتصفح بقدر يشوفها. إذا مسحتي بياناته ممكن تروح كتاباتك.</p><footer>مكانك الخاص، خديه على مهلك.</footer></main>
+<script src="diary.js?v=3" defer></script>
 </body></html>
