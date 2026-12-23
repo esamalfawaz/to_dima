@@ -16,14 +16,92 @@
     gtag('js', new Date());
     gtag('config', 'G-9PMN35Q8CN');
   </script>
+  <meta name="theme-color" content="#541c2e">
+  <style>
+/* Dima — a private collection of letters */
+:root{--wine:#541c2e;--deep:#270e18;--cream:#fff5e9;--gold:#d9b98a;--ink:#4a2631}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 80% 0%,#743348 0,transparent 52%),radial-gradient(ellipse at 0% 80%,#50302a 0,transparent 55%),#290f19;color:var(--cream);font-family:Cairo,Tahoma,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#f4d9ad 0.7px,transparent 0.7px);background-size:19px 19px;mask-image:linear-gradient(#000,transparent 75%)}
+.shell{width:min(1080px,calc(100% - 48px));padding:24px 0 20px;isolation:isolate}
+.masthead{display:flex;align-items:center;justify-content:space-between;padding:12px 3px 20px;border-bottom:1px solid #d9b98a40;color:#f1d7bd}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px}
+.brand-seal{display:grid;place-items:center;width:37px;height:37px;border-radius:100%;border:1px solid #d9b98a80;color:#e9c99b;font-size:22px}
+.mast-note{font-size:13px;color:#d3b6ae}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:48px;text-align:right;padding:64px 28px 55px}
+.hero-copy{position:relative;z-index:1}
+.hero .eyebrow{font-size:14px;color:#f0d2a5;margin:0 0 13px;letter-spacing:0}
+.hero h1{font-size:clamp(35px,5vw,60px);font-weight:800;line-height:1.55;letter-spacing:-1.5px;margin:0;color:#fff4e8}
+.hero h1 em{display:block;color:#eac99d}
+.intro{font-size:17px;max-width:510px;line-height:2.1;margin:18px 0 0;color:#f0d9d3}
+.visual{position:relative;min-height:290px;display:grid;place-items:center}
+.visual::before{content:"";position:absolute;width:300px;height:300px;border:1px solid #d7bc8c36;border-radius:50%;box-shadow:0 0 0 20px #d7bc8c09,0 0 0 40px #d7bc8c08}
+.visual::after{content:"✦";position:absolute;top:9px;left:17%;color:#d9b98a;font-size:24px;text-shadow:0 0 20px #d9b98a66}
+.envelope{position:relative;width:min(300px,87%);height:188px;transform:rotate(-7deg);filter:drop-shadow(0 24px 28px #17070f88);margin-top:34px}
+.paper{position:absolute;left:9%;right:9%;bottom:26%;height:115%;background:linear-gradient(120deg,#fff6e9,#e9cdb2);border:1px solid #e6c6a3;border-radius:5px;transform:rotate(4deg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:20px;color:#6d263c;box-shadow:0 4px 12px #29101936}
+.paper::before{content:"";position:absolute;inset:12px;border:1px solid #b8916d70;border-radius:3px;pointer-events:none}
+.paper-name{font-family:Cairo,Tahoma,sans-serif;font-size:30px;font-weight:800;line-height:1.5}
+.paper-sub{font-size:11px;color:#856353}
+.envelope-body{position:absolute;inset:0;background:linear-gradient(150deg,#aa7860,#e0ab89);border-radius:6px;overflow:hidden;isolation:isolate;clip-path:polygon(0 0,50% 66%,100% 0,100% 100%,0 100%)}
+.envelope-body::before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#e2b28d,#bd8769);clip-path:polygon(0 0,58% 64%,0 100%)}
+.envelope-body::after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#e8b998,#b98068);clip-path:polygon(100% 0,44% 64%,100% 100%)}
+.envelope-fold{position:absolute;inset:0;background:linear-gradient(160deg,#e8b896,#d09c7d);clip-path:polygon(0 100%,50% 37%,100% 100%);border-radius:0 0 6px 6px}
+.wax{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:57px;height:57px;display:grid;place-items:center;border-radius:48% 51% 45% 49%;background:radial-gradient(circle at 30% 25%,#b14e61,#7d253b 52%,#531326);border:2px solid #a94960;color:#ffd3b8;box-shadow:0 4px 7px #5d293a77,inset 0 0 0 5px #6b1b2d55;font-size:29px;font-family:Georgia,serif}
+.section-heading{font-size:23px;margin:8px 0 22px;color:#fff4e9}
+.section-heading i{background:linear-gradient(90deg,transparent,#d9b98a65)}
+.feelings-grid{margin:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.feeling-btn,.feeling-btn:nth-child(n){min-height:185px;position:relative;overflow:hidden;border-radius:8px;border:1px solid #d9b98a66;background:linear-gradient(145deg,#fff5e8,#e8d1ba);color:#5b2937;box-shadow:0 12px 30px #11050b35;font:800 17px Cairo,Tahoma,sans-serif;gap:13px;padding:20px 12px;transition:transform .25s,box-shadow .25s,background .25s}
+.feeling-btn:nth-child(2){background:linear-gradient(145deg,#ebd4d0,#ca9298)}
+.feeling-btn:nth-child(3){background:linear-gradient(145deg,#e7d1b7,#bf9274)}
+.feeling-btn:nth-child(4){background:linear-gradient(145deg,#77364b,#4b1829);color:#fff4e4;border-color:#c9927d}
+.feeling-btn::before{content:"";position:absolute;inset:8px;border:1px solid currentColor;border-radius:5px;opacity:.19;pointer-events:none}
+.feeling-icon{display:grid;place-items:center;width:63px;height:63px;border:1px solid #87526235;background:#ffffff36;border-radius:50%;font-size:32px;line-height:1.1}
+.feeling-btn:nth-child(4) .feeling-icon{background:#fff2dc19;border-color:#e9c99b66}
+.feeling-btn:hover{transform:translateY(-5px);box-shadow:0 18px 30px #10030b66}
+.feeling-btn:active{transform:translateY(0) scale(.985)}
+button:focus-visible{outline:3px solid #f9d698;outline-offset:4px}
+.message-view{max-width:740px;margin:0 auto}
+.back-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:1px solid #e0b98a66;border-radius:30px;color:#edcf9d;font:700 14px Cairo,Tahoma,sans-serif}
+.message-view>.eyebrow{font-size:17px;color:#f0cda0;margin:20px 0}
+.verse-card,.letter-card{background:linear-gradient(135deg,#fff8ed,#efe0cc);border:1px solid #ddbd98;border-radius:10px;padding:34px 34px;margin:16px 0;position:relative;box-shadow:0 18px 45px #17060e55}
+.verse-card::before,.letter-card::before{content:"";position:absolute;inset:8px;border:1px solid #b2876355;border-radius:5px;pointer-events:none}
+.verse{font-size:clamp(20px,3vw,27px);color:#552336;line-height:2.2}
+.verse-ref,.letter-label{color:#805635;font-size:14px}
+.letter-label{font-weight:800;display:flex;align-items:center;gap:10px}
+.letter-label::after{content:"";height:1px;background:#b98e6755;flex:1}
+.personal-message{font-size:18px;line-height:2.15;color:#482a31;overflow-wrap:anywhere}
+.progress-line{font-size:14px;color:#f0d6c6}
+.track{height:7px;background:#f5d8b628}
+.track div{background:linear-gradient(90deg,#bb8964,#f4d7a8)}
+.primary-btn{border:1px solid #e3bd91;border-radius:8px;background:linear-gradient(100deg,#5c2034,#893b50);font-size:16px;min-height:53px;color:#fff5e6}
+.primary-btn:hover{background:linear-gradient(100deg,#703047,#a0485d)}
+.soft-note{font-size:13px;color:#ead2b6}
+footer{border-top:1px solid #d9b98a35;color:#e8c9be;font-size:13px;padding:24px 0 8px;margin-top:48px}
+.feelings-grid>.muted{grid-column:1/-1;text-align:center;min-height:100px;display:grid;place-items:center}
+body:has(#messageView:not(.hidden)) .hero{padding:24px 0 16px;display:block;text-align:center}
+body:has(#messageView:not(.hidden)) .hero-copy h1{font-size:clamp(25px,4vw,36px)}
+body:has(#messageView:not(.hidden)) .hero-copy h1 em{display:inline}
+body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidden)) .visual{display:none}
+@media(max-width:800px){.hero{gap:16px;padding:44px 8px 32px}.hero h1{font-size:clamp(30px,5.5vw,45px)}.visual{min-height:255px}.visual::before{width:235px;height:235px}.envelope{width:240px;height:150px}.paper-name{font-size:25px}.feelings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feeling-btn{min-height:155px}}
+@media(max-width:560px){.shell{width:calc(100% - 32px);padding-top:10px}.masthead{padding:8px 1px 13px}.mast-note{font-size:12px}.brand{font-size:14px;gap:7px}.brand-seal{width:30px;height:30px;font-size:18px}.hero{display:flex;flex-direction:column;gap:6px;text-align:center;padding:25px 0 12px}.hero-copy h1{font-size:clamp(33px,8vw,43px)}.hero-copy h1 em{display:inline}.hero .eyebrow{font-size:13px;margin-bottom:7px}.intro{font-size:15px;line-height:1.95;margin:10px auto 0}.visual{width:100%;min-height:210px}.visual::before{width:185px;height:185px;box-shadow:0 0 0 15px #d7bc8c09,0 0 0 30px #d7bc8c08}.visual::after{top:12px;left:18%;font-size:18px}.envelope{width:209px;height:132px;margin-top:42px}.paper{padding-top:13px}.paper-name{font-size:23px}.paper-sub{font-size:10px}.wax{width:42px;height:42px;font-size:21px}.section-heading{font-size:19px;margin:9px 0 14px}.feelings-grid{gap:11px}.feeling-btn,.feeling-btn:nth-child(n){min-height:132px;font-size:15px;gap:9px}.feeling-icon{width:49px;height:49px;font-size:27px}.verse-card,.letter-card{padding:25px 21px}.personal-message{font-size:16px}.verse{font-size:20px}footer{margin-top:30px;padding-top:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
   <main class="shell">
+    <div class="masthead"><div class="brand"><span class="brand-seal" aria-hidden="true">♡</span> رسائل إلى ديما</div><span class="mast-note">من قلبي إلك</span></div>
     <header class="hero">
-      <div class="tiny-heart">♡</div>
-      <p class="eyebrow">إلى ديما... من قلبي إلك</p>
-      <h1>كل ما يضيق قلبك... <em>أنا هون</em></h1>
-      <p class="intro">اختاري الشعور الأقرب لقلبك، ويمكن تلاقي بين الآيات وكلماتي إشي يطمنك ويذكّرك قديش إنتِ غالية.</p>
+      <div class="hero-copy">
+        <p class="eyebrow">إلى ديما...</p>
+        <h1>كل ما يضيق قلبك... <em>أنا هون</em></h1>
+        <p class="intro">اختاري الشعور الأقرب لقلبك، ويمكن تلاقي بين الآيات وكلماتي إشي يطمنك ويذكّرك قديش إنتِ غالية.</p>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="envelope">
+          <div class="paper"><span class="paper-name">ديما ♡</span><span class="paper-sub">إلك وحدك</span></div>
+          <div class="envelope-body"></div><div class="envelope-fold"></div><div class="wax">♡</div>
+        </div>
+      </div>
     </header>
 
     <section id="feelingsView">
@@ -33,8 +111,8 @@
       </div>
     </section>
 
-    <section id="messageView" class="message-view hidden">
-      <button id="backBtn" class="back-btn">→ كل المشاعر</button>
+    <section id="messageView" class="message-view hidden" aria-live="polite">
+      <button id="backBtn" class="back-btn">كل المشاعر</button>
       <p id="feelingLabel" class="eyebrow"></p>
       <article class="verse-card">
         <div class="ornament">❝</div>
@@ -46,7 +124,7 @@
         <p id="personalMessage" class="personal-message"></p>
       </article>
       <div class="progress-line"><span id="progressText">رسالتك 1 من 20</span><div class="track"><div id="progressFill"></div></div></div>
-      <button id="nextBtn" class="primary-btn">الرسالة التالية <span>←</span></button>
+      <button id="nextBtn" class="primary-btn">الرسالة التالية</button>
       <p class="soft-note">خذي وقتك... كل كلمة هون مكتوبة إلك بمحبة.</p>
     </section>
     <footer>صُنعت بمحبة، لتتذكّري دائماً إنك مش لحالك ♡</footer>
