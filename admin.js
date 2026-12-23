@@ -273,37 +273,13 @@ $("deleteFeelingBtn").onclick = async () => {
   );
 };
 
-// تحويل مرجع الآية إلى اسم السورة ورقم الآية
+// قراءة المرجع والتحقق منه دون تعيين رقم افتراضي.
 function parseReference(reference) {
-  const text = reference.trim();
-
-  const match = text.match(
-    /^(.*?)\s*[:：،,]\s*(?:الآية\s*)?(\d+)\s*$/
-  );
-
-  if (!match) {
-    return {
-      surah: text,
-      verse_number: 1
-    };
-  }
-
-  return {
-    surah: match[1].trim(),
-    verse_number: Number(match[2])
-  };
+  return window.VerseReference.parse(reference);
 }
 
-// تجهيز مرجع الآية للعرض
 function formatReference(entry) {
-  const surah = entry.surah || "";
-  const number = entry.verse_number;
-
-  if (surah && number) {
-    return `${surah}، الآية ${number}`;
-  }
-
-  return surah;
+  return window.VerseReference.format(entry.surah, entry.verse_number);
 }
 
 // تحميل رسائل الشعور
@@ -419,11 +395,12 @@ async function saveEntry(oldEntry, card) {
     const parsed = parseReference(reference);
 
     if (
+      !parsed ||
       !parsed.surah ||
       !Number.isInteger(parsed.verse_number) ||
       parsed.verse_number < 1
     ) {
-      setStatus("اكتب مرجعاً صحيحاً مثل: التوبة: 40");
+      setStatus("اكتب اسم السورة ورقم الآية مثل: سورة التوبة 40 أو سورة التوبة، الآية 40");
       return;
     }
 

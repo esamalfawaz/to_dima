@@ -125,10 +125,7 @@ async function openFeeling(f) {
       id: x.id,
       slot: x.position,
       verse_text: x.verse,
-      verse_ref: [
-        x.surah,
-        x.verse_number ? "الآية " + x.verse_number : ""
-      ].filter(Boolean).join(" - "),
+      verse_ref: window.VerseReference.format(x.surah, x.verse_number, " - "),
       message: x.personal_message
     }));
 
