@@ -20,14 +20,9 @@ let currentEntries = [];
 let currentIndex = 0;
 
 // المربعات الأربعة والإيموجي
-const feelingOrder = [
-  "حزينة",
-  "متضايقة",
-  "ضايعة",
-  "رسالة من المستقبل"
-];
+const feelingOrder = ["حزينة","متضايقة","ضايعة","خايفة","مبسوطة","رسالة من المستقبل"];
 
-const captions = {"حزينة":"لما قلبك يكون ثقيل","متضايقة":"لما الدنيا تضيق عليكي","ضايعة":"لما تحتاجي تلاقي طريقك","رسالة من المستقبل":"من أيامنا اللي لسه جاية"};
+const captions = {"حزينة":"لما قلبك يكون ثقيل","متضايقة":"لما الدنيا تضيق عليكي","ضايعة":"لما تحتاجي تلاقي طريقك","خايفة":"لما بدك تطمني قلبك","مبسوطة":"لما بدك تشاركيني فرحتك","رسالة من المستقبل":"من أيامنا اللي لسه جاية"};
 const icons = {
   "حزينة": "🥀",
   "متضايقة": "💗",
@@ -66,15 +61,10 @@ async function init() {
 
   $("feelings").innerHTML = "";
 
-  // اختيار الأربعة المطلوبة فقط
-  const selectedFeelings = [];
-
-  feelingOrder.forEach(name => {
-    const feeling = (data || []).find(f =>
-      displayFeelingTitle(f.title) === name
-    );
-
-    if (feeling) selectedFeelings.push(feeling);
+  // Show only sections enabled by the owner, with the future letters last.
+  const selectedFeelings = (data || []).filter(f => f.active === true).sort((a,b)=>{
+    const rank=f=>{const name=displayFeelingTitle(f.title);if(name==="رسالة من المستقبل")return 1000;const n=feelingOrder.indexOf(name);return n<0?100:Number(n)};
+    return rank(a)-rank(b)||a.sort_order-b.sort_order;
   });
 
   if (!selectedFeelings.length) {
@@ -210,9 +200,4 @@ function toggleEnvelope(){
   $("envelopeHint").textContent=opened?"افتحي الظرف":"سكري الظرف";
 }
 envelopeButton.addEventListener("click",toggleEnvelope);
-$("brandEnvelope").addEventListener("click",()=>{
-  if(!$("messageView").classList.contains("hidden")) $("backBtn").click();
-  if(envelopeButton.getAttribute("aria-expanded")!=="true") toggleEnvelope();
-  $("envelopeVisual").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
-});
 init();

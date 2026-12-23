@@ -131,11 +131,19 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
 @media(max-width:560px){.envelope-trigger{min-height:210px;padding:10px 4px 8px;gap:15px}.envelope-trigger .envelope{width:209px;height:132px}.envelope-visual{min-height:240px}.envelope-visual.is-open{min-height:405px}.is-open .envelope-trigger{padding-top:178px}.is-open .paper{height:200px;bottom:91%;left:0;right:0}.secret-letter{font-size:13px;line-height:1.8}.heart-mark{scale:.75}.feelings-grid{gap:11px}.feeling-btn,.feeling-btn:nth-child(n){display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:152px;padding:15px 8px;gap:6px;border-radius:13px}.feeling-icon{width:43px;height:32px}.feeling-icon::before{width:32px;height:32px;top:-20px;left:5px}.feeling-title{font-size:16px}.feeling-hint{font-size:11px}.feeling-action{font-size:11px;padding:3px 9px}.future-view .letter-card{padding:30px 22px}.future-view .personal-message{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.envelope-trigger,.envelope-visual,.paper,.wax,.secret-letter{transition:none!important}}
 
+
+.feeling-btn[data-feeling="خايفة"]{background:linear-gradient(140deg,#e5d7dc,#ba91a4);color:#482334}
+.feeling-btn[data-feeling="مبسوطة"]{background:linear-gradient(140deg,#f9e1bb,#dab078);color:#503323}
+.feeling-btn[data-feeling="رسالة من المستقبل"]{background:linear-gradient(140deg,#7c4051,#501c2e);color:#fff3e1;border-color:#c08b75}
+.feeling-btn[data-feeling="رسالة من المستقبل"] .feeling-action{background:#fff4e31c}
+.journal-link{display:flex;align-items:center;gap:17px;margin:24px 0 0;padding:22px 24px;border:1px solid #c4a07977;border-radius:15px;text-decoration:none;background:linear-gradient(125deg,#43252a,#663847);color:#fff3e4;box-shadow:0 12px 30px #15060d44;transition:transform .2s}
+.journal-link:hover{transform:translateY(-3px)}.journal-link strong{display:block;font-size:20px}.journal-link small{display:block;color:#e9cdb8;font-size:14px;margin-top:4px}.journal-symbol{width:39px;height:45px;border:2px solid #d8b98b;border-radius:4px;position:relative;flex:none}.journal-symbol::before{content:"";position:absolute;right:7px;left:7px;height:2px;top:12px;background:#d8b98b;box-shadow:0 8px #d8b98b,0 16px #d8b98b}.journal-lock{width:20px;height:16px;border:2px solid #d8b98b;border-radius:4px;margin-inline-start:auto;position:relative;flex:none}.journal-lock::before{content:"";position:absolute;width:10px;height:10px;border:2px solid #d8b98b;border-bottom:0;border-radius:7px 7px 0 0;top:-11px;left:3px}
+@media(max-width:560px){.journal-link{padding:20px 15px;gap:13px}.journal-link strong{font-size:17px}.journal-link small{font-size:12px}}
 </style>
 </head>
 <body>
   <main class="shell">
-    <div class="masthead"><div class="brand"><button id="brandEnvelope" class="brand-seal" aria-label="افتحي رسالة ديما"><span class="mail-symbol" aria-hidden="true"></span></button> رسائل إلى ديما</div><span class="mast-note">من قلبي إلك</span></div>
+    <div class="masthead"><div class="brand">رسائل إلى ديما</div><span class="mast-note">من قلبي إلك</span></div>
     <header class="hero">
       <div class="hero-copy">
         <p class="eyebrow">إلى ديما...</p>
@@ -145,7 +153,7 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
       <div id="envelopeVisual" class="visual envelope-visual">
         <button type="button" id="openEnvelope" aria-expanded="false" aria-controls="secretLetter" class="envelope-trigger">
           <span class="envelope">
-            <span class="paper"><span class="paper-name">ديما</span><span class="paper-sub">إلك وحدك</span><span id="secretLetter" class="secret-letter" hidden>يا ديما .. كل ما فتحتي هالمكان تذكري انه في حدا بدعي لراحة قلبك حتى وهو بعيد عنك .. الله يخليلي ياكي. <small>عاصم</small></span></span>
+            <span class="paper"><span class="paper-name">ديما</span><span class="paper-sub">إلك وحدك</span><span id="secretLetter" class="secret-letter" hidden>حبيبتي .. كل ما فتحتي هالمكان تذكري انه في حدا بدعي لراحة قلبك حتى وهو بعيد عنك .. الله يخليلي ياكي. <small>عاصم</small></span></span>
             <span class="envelope-body"></span><span class="envelope-fold"></span><span class="wax"><span class="heart-mark"></span></span>
           </span>
           <span id="envelopeHint" class="envelope-hint">افتحي الظرف</span>
@@ -158,6 +166,9 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
       <div id="feelings" class="feelings-grid">
         <p class="muted">لحظة صغيرة... بنجهّزلك الكلمات.</p>
       </div>
+      <a class="journal-link" href="diary.html">
+        <span class="journal-symbol" aria-hidden="true"></span><span><strong>دفتر ديما السري</strong><small>مساحة إلك وحدك .. اكتبي فيها كل اللي بخاطرك</small></span><span class="journal-lock" aria-hidden="true"></span>
+      </a>
     </section>
 
     <section id="messageView" class="message-view hidden" aria-live="polite">
@@ -178,5 +189,5 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
     </section>
     <footer>صُنعت بمحبة، لتتذكّري دائماً إنك مش لحالك ♡</footer>
   </main>
-  <script src="config.js"></script><script src="reference.js?v=2"></script><script src="supplement.js?v=2"></script><script src="app.js?v=7"></script>
+  <script src="config.js"></script><script src="reference.js?v=2"></script><script src="supplement.js?v=2"></script><script src="app.js?v=8"></script>
 </body></html>

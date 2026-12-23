@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#541c2e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>دفتر ديما السري</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#733447,transparent 55%),#291019;color:#fff4e6;font-family:Tahoma,Arial,sans-serif;line-height:1.9;min-height:100vh}.wrap{max-width:760px;margin:auto;padding:26px 20px 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e2c09244;padding-bottom:16px}.back{color:#f2d5af;text-decoration:none;font-weight:bold;font-size:14px}.brand{font-size:15px;color:#e4c4a8}.intro{text-align:center;margin:33px 0 24px}h1{font-size:clamp(27px,7vw,42px);margin:0;color:#fff6e6}p{margin:8px 0}.intro p{color:#e9cfc5;font-size:16px}.paper{color:#4f2935;background:linear-gradient(140deg,#fff8ee,#e9d2b9);border:1px solid #d8b591;border-radius:14px;box-shadow:0 15px 35px #13050b55;padding:25px;margin:18px 0}.paper h2{margin:0 0 10px;font-size:20px}label{display:block;font-weight:bold;margin:16px 0 6px;font-size:14px}input,textarea{font:inherit;width:100%;border:1px solid #caa98e;border-radius:8px;padding:11px 12px;background:#fffaf3;color:#492635;outline:none}textarea{min-height:220px;resize:vertical;line-height:2}input:focus,textarea:focus{outline:2px solid #a45a70;outline-offset:2px}button{font:inherit;font-weight:bold;cursor:pointer;border:1px solid #a05a69;background:#692a3c;color:#fff4e6;border-radius:8px;min-height:44px;padding:10px 18px}button:hover{background:#813c50}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;color:#633346;border:1px solid #b58b80}.secondary:hover{background:#f0ddcc}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:15px}.note{color:#77594e;font-size:13px;line-height:1.8}.message{color:#712c41;font-weight:bold;min-height:25px;margin-top:10px;overflow-wrap:anywhere}.entry{border:1px solid #d1b195;border-radius:9px;padding:13px 15px;margin-top:10px;background:#fff9ef;display:flex;gap:12px;align-items:center;justify-content:space-between}.entry strong{display:block;font-size:15px;overflow-wrap:anywhere}.entry small{font-size:12px;color:#785f58}.entry .entrytext{min-width:0;flex:1}.entry .entry-actions{display:flex;gap:6px;flex-wrap:wrap}.entry button{min-height:36px;font-size:12px;padding:5px 10px}.empty{font-size:14px;color:#785f58}.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.headrow h2{margin:0}.lock{background:#f7e6ce;color:#5c2938;border-color:#b59578}.lock:hover{background:#e9d3b6}[hidden]{display:none!important}footer{text-align:center;font-size:12px;color:#d5b5a9;margin-top:25px}button:focus-visible,a:focus-visible{outline:3px solid #fbd49a;outline-offset:3px}@media(max-width:480px){.wrap{padding:16px 12px 26px}.paper{padding:19px 15px}.entry{align-items:flex-start;flex-direction:column}.entry-actions{width:100%}.intro{margin:23px 0}.headrow button{font-size:13px;padding:8px 10px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><a class="back" href="./">رجوع للموقع</a><span class="brand">مساحة إلك وحدك</span></header>
+<div class="intro"><h1>دفترك السري يا ديما</h1><p>اكتبي كل اللي بخاطرك .. بدون ما تحتاجي تبرري أي شعور.</p></div>
+<section id="gate" class="paper">
+<h2 id="gateTitle">افتحي دفترك</h2>
+<p id="gateHint" class="note"></p>
+<form id="unlockForm" autocomplete="off">
+<label for="password">كلمة السر</label><input id="password" type="password" required autocomplete="off">
+<div id="confirmWrap" hidden><label for="confirmPass">تأكيد كلمة السر</label><input id="confirmPass" type="password" autocomplete="off"></div>
+<div class="actions"><button id="unlockBtn" type="submit">فتح الدفتر</button></div></form>
+<p id="gateStatus" role="status" class="message"></p>
+<p class="note">الدفتر مشفّر ومحفوظ على هالمتصفح بس، وما بينرسل لأي شخص. اذا نسيتي كلمة السر أو مسحتي بيانات المتصفح ما بنقدر نرجع كتاباتك.</p>
+</section>
+<section id="vault" hidden>
+<div class="paper"><div class="headrow"><h2>اكتبي اللي بقلبك</h2><button id="lockBtn" class="secondary lock">قفل الدفتر</button></div>
+<label for="entryTitle">عنوان اختياري</label><input id="entryTitle" maxlength="100" placeholder="عنوان اليوم">
+<label for="entryBody">خواطرك</label><textarea id="entryBody" maxlength="30000" placeholder="أنا اليوم حاسة..." ></textarea>
+<div class="actions"><button id="saveBtn">حفظ الكتابة</button><button id="newBtn" class="secondary">صفحة جديدة</button></div>
+<p id="saveStatus" role="status" class="message"></p></div>
+<section class="paper"><h2>صفحاتي</h2><div id="entries"></div></section>
+</section>
+<footer>مكانك الخاص، إلك وبس.</footer></main>
+<script src="diary.js?v=1" defer></script>
+</body></html>
