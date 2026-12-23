@@ -100,6 +100,8 @@
   <div id="locationCodeBox" hidden><label>رمز لمرة واحدة — صالح ١٠ دقائق</label><code id="locationCode" dir="ltr"></code><div class="location-actions"><button id="locationCopy" type="button" class="location-secondary">نسخ الرمز</button></div></div>
   <p>المشاركة بإذنك فقط، أثناء عمل التطبيق. ينتهي عرض الموقع بعد دقيقتين من آخر تحديث.</p>
   <div class="location-actions"><button type="button" id="locationStart" disabled>مشاركة موقعي الآن</button><button type="button" id="locationStop" class="location-secondary">إيقاف المشاركة</button><button type="button" id="locationRefresh" class="location-secondary">تحديث حالة الربط</button></div>
+  <div class="location-actions"><button id="locationNativeIssue" type="button" disabled>إنشاء رمز تطبيق عاصم</button><a class="map-link" href="https://github.com/esamalfawaz/to_dima/actions/workflows/dima-location-android.yml" target="_blank" rel="noopener noreferrer">تحميل تطبيق مشاركة الموقع</a></div>
+  <div id="locationNativeBox" hidden><label>رمز خاص بموبايلك فقط — لا تبعثه لأي شخص</label><code id="locationNativeCode" dir="ltr"></code><div class="location-actions"><button id="locationNativeCopy" type="button" class="location-secondary">نسخ رمز التطبيق</button></div></div>
   <p id="locationAdminStatus" class="location-status" role="status"></p>
  </div>
 </section>
@@ -140,6 +142,6 @@
     </section>
   </main>
   <script defer src="asem-install.js"></script>
-  <script defer src="location-share.js?v=1"></script>
+  <script defer src="location-share.js?v=2"></script>
 </body>
 </html>

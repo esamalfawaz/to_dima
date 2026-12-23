@@ -17,14 +17,16 @@ if(el('locationAdmin')){
  const out=el('locationAdminStatus'), panel=el('locationAdminBody'), open=el('locationAdminOpen'), start=el('locationStart'), stop=el('locationStop');
  let key=null,timer=null,busy=false,publishing=false,paired=false,generation=0;
  const message=text=>out.textContent=text;
- const controls=()=>{start.disabled=!paired||busy||!!key;el('locationGenerate').disabled=busy;el('locationRevoke').disabled=busy;stop.disabled=busy;el('locationRefresh').disabled=busy;};
+ const nativeBox=el('locationNativeBox'),nativeCode=el('locationNativeCode');
+ const hideNative=()=>{if(nativeBox)nativeBox.hidden=true;if(nativeCode)nativeCode.textContent='';};
+ const controls=()=>{if(el('locationNativeIssue'))el('locationNativeIssue').disabled=!paired||busy;start.disabled=!paired||busy||!!key;el('locationGenerate').disabled=busy;el('locationRevoke').disabled=busy;stop.disabled=busy;el('locationRefresh').disabled=busy;};
  async function refresh(){
    try { const s=await admin('status'); paired=s.paired;
-    if(!key)message(s.paired?(s.sharing?'مشاركة نشطة من جلسة أخرى. بتقدر توقفها.':'جهاز ديما مربوط. المشاركة متوقفة.'):(s.code_pending?'بانتظار إدخال رمز الربط من ديما.':'لسه ما ربطنا جهاز ديما.'));
+    if(!key)message(s.paired?(s.sharing?'مشاركة نشطة من التطبيق أو جلسة أخرى. بتقدر توقفها.':'جهاز ديما مربوط. المشاركة متوقفة.'):(s.code_pending?'بانتظار إدخال رمز الربط من ديما.':'لسه ما ربطنا جهاز ديما.'));
    } catch(e){message('تعذر التحقق من الربط. سجل دخولك وحاول مرة ثانية.');}
    controls();
  }
- function clearLocal(){generation++;if(timer)clearInterval(timer);timer=null;key=null;publishing=false;controls();}
+ function clearLocal(){hideNative();generation++;if(timer)clearInterval(timer);timer=null;key=null;publishing=false;controls();}
  async function publish(position,expected){
    if(!key||generation!==expected) return;
    await admin('publish',{share_key:key,latitude:position.coords.latitude,longitude:position.coords.longitude,metres:position.coords.accuracy});
@@ -43,10 +45,20 @@ if(el('locationAdmin')){
    if(!window.confirm('إنشاء رمز جديد يلغي ربط الجهاز السابق ويوقف مشاركة موقعك. متأكد؟'))return;
    clearLocal();busy=true;controls();try{const s=await admin('pair_code');paired=false;el('locationCode').textContent=s.code;el('locationCodeBox').hidden=false;message('ابعث الرمز لديما على الخاص. صالح لعشر دقائق.');}catch(e){message('تعذر إنشاء الرمز. حاول مرة ثانية.');}finally{busy=false;controls();}
  };
+ if(el('locationNativeIssue'))el('locationNativeIssue').onclick=async()=>{
+ if(!paired||busy)return;
+ if(!window.confirm('إنشاء رمز التطبيق يلغي جلسة المشاركة السابقة. الرمز خاص بجهازك أنت. متأكد؟'))return;
+ clearLocal();busy=true;controls();
+ try{const s=await call('dima_location_issue_native',{});if(!/^[0-9a-f]{64}$/.test(s.key))throw new Error('invalid key');nativeCode.textContent=s.key;nativeBox.hidden=false;message('انسخ الرمز والصقه بتطبيقك ثم فعّل المشاركة من التطبيق.');}
+ catch(e){hideNative();message('تعذر إنشاء رمز التطبيق. تأكد من ربط جهاز ديما.');}
+ finally{busy=false;controls();}
+ };
+ if(el('locationNativeCopy'))el('locationNativeCopy').onclick=async()=>{try{await navigator.clipboard.writeText(nativeCode.textContent);message('تم نسخ رمز التطبيق. الصقه بتطبيقك فقط.');hideNative();}catch(e){message('انسخ الرمز يدويا.');}};
  el('locationCopy').onclick=async()=>{try{await navigator.clipboard.writeText(el('locationCode').textContent);message('تم نسخ الرمز. ابعثه لديما على الخاص.');}catch(e){message('حدد الرمز وانسخه يدويا.');}};
  el('locationRevoke').onclick=async()=>{if(!window.confirm('تلغي ربط جهاز ديما وتوقف مشاركة موقعك؟'))return;clearLocal();busy=true;controls();try{await admin('revoke');paired=false;el('locationCode').textContent='';el('locationCodeBox').hidden=true;message('تم إلغاء الربط ومحو الموقع المخزن.');}catch(e){message('تعذر تأكيد الإلغاء. حاول مرة ثانية.');}finally{busy=false;controls();}};
  start.onclick=async()=>{
   if(!paired||busy||key)return;
+  hideNative();
   busy=true;controls();message('اسمح بالوصول لموقعك من نافذة المتصفح...');
   try{
    const p=await place();const s=await admin('start');key=s.share_key;const expected=++generation;
