@@ -136,14 +136,30 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
 .feeling-btn[data-feeling="مبسوطة"]{background:linear-gradient(140deg,#f9e1bb,#dab078);color:#503323}
 .feeling-btn[data-feeling="رسالة من المستقبل"]{background:linear-gradient(140deg,#7c4051,#501c2e);color:#fff3e1;border-color:#c08b75}
 .feeling-btn[data-feeling="رسالة من المستقبل"] .feeling-action{background:#fff4e31c}
-.journal-link{display:flex;align-items:center;gap:17px;margin:24px 0 0;padding:22px 24px;border:1px solid #c4a07977;border-radius:15px;text-decoration:none;background:linear-gradient(125deg,#43252a,#663847);color:#fff3e4;box-shadow:0 12px 30px #15060d44;transition:transform .2s}
-.journal-link:hover{transform:translateY(-3px)}.journal-link strong{display:block;font-size:20px}.journal-link small{display:block;color:#e9cdb8;font-size:14px;margin-top:4px}.journal-symbol{width:39px;height:45px;border:2px solid #d8b98b;border-radius:4px;position:relative;flex:none}.journal-symbol::before{content:"";position:absolute;right:7px;left:7px;height:2px;top:12px;background:#d8b98b;box-shadow:0 8px #d8b98b,0 16px #d8b98b}.journal-lock{width:20px;height:16px;border:2px solid #d8b98b;border-radius:4px;margin-inline-start:auto;position:relative;flex:none}.journal-lock::before{content:"";position:absolute;width:10px;height:10px;border:2px solid #d8b98b;border-bottom:0;border-radius:7px 7px 0 0;top:-11px;left:3px}
-@media(max-width:560px){.journal-link{padding:20px 15px;gap:13px}.journal-link strong{font-size:17px}.journal-link small{font-size:12px}}
-.journal-link{gap:22px;min-height:138px;background:radial-gradient(ellipse at right,#8a4d5d55,transparent 70%),linear-gradient(125deg,#3f1b2a,#603543);border-color:#c4a07988}.royal-mini-book{width:76px;height:100px;flex:none;position:relative;display:grid;place-content:center;text-align:center;color:#f7d58e;background:linear-gradient(125deg,#471528,#82354c,#441427);border:1px solid #d3aa6f;border-radius:3px 9px 9px 3px;box-shadow:-4px 3px #dfc49d,-6px 3px #ac875a,0 12px 20px #14050b80;transform:rotate(-5deg);transition:transform .3s}.royal-mini-book:before{content:"";position:absolute;inset:6px;border:1px solid #d3aa6f88;border-radius:3px 5px 5px 3px;pointer-events:none}.royal-mini-book span{font-family:Georgia,serif;font-size:17px;line-height:1.2}.royal-mini-book b{font-family:Georgia,serif;font-size:24px}.journal-link:hover .royal-mini-book{transform:rotate(0deg) translateY(-2px)}.journal-arrow{margin-inline-start:auto;color:#eac58f;font-size:24px}.journal-link strong{color:#f3d6a6}@media(max-width:560px){.journal-link{gap:14px;min-height:116px}.royal-mini-book{width:62px;height:83px}.royal-mini-book b{font-size:20px}}</style>
+.masthead{align-items:center;gap:20px;padding-top:6px;padding-bottom:17px}
+.mast-brand{display:flex;flex-direction:column;gap:4px;min-width:0}
+.journal-corner{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:92px;padding:5px 5px 1px;text-decoration:none;color:#f4d4a3;position:relative;flex-shrink:0;touch-action:manipulation}
+.corner-book{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:68px;height:86px;color:#f6d58e;background:radial-gradient(ellipse at 42% 42%,#9c506550,transparent 60%),repeating-linear-gradient(45deg,#ffffff07 0px 1px,transparent 1px 4px),linear-gradient(125deg,#401425,#77334c 48%,#3f1224);border:1px solid #d3aa70;border-radius:3px 8px 8px 3px;box-shadow:-3px 2px 0 #dbc19b,-5px 3px 0 #9a734b,0 8px 18px #14050b88;transform:rotate(-5deg);transition:transform .28s ease,box-shadow .28s ease}
+.corner-book:before{content:"";position:absolute;inset:5px;border:1px solid #cda667b0;border-radius:2px 5px 5px 2px;pointer-events:none;box-shadow:inset 0 0 0 2px #512039,inset 0 0 0 3px #cda6674a}
+.corner-spine{position:absolute;right:3px;top:0;bottom:0;width:5px;border-left:1px solid #dbb47470;border-radius:0 6px 6px 0;background:#3b172b44}
+.corner-crown,.corner-flourish{font-family:Georgia,serif;font-size:16px;line-height:1}
+.corner-book b{font-family:Georgia,"Times New Roman",serif;font-size:24px;line-height:1.25;text-shadow:0 1px #472036}
+.corner-label{font-size:12px;font-weight:800;white-space:nowrap;line-height:1.5}
+.journal-corner:hover .corner-book,.journal-corner:focus-visible .corner-book{transform:rotate(0) translateY(-3px);box-shadow:-3px 2px 0 #dbc19b,-5px 3px 0 #9a734b,0 12px 22px #14050b90}
+.journal-corner:focus-visible{outline:2px solid #edc892;outline-offset:5px;border-radius:8px}
+@media(max-width:560px){.masthead{gap:12px;padding:3px 1px 11px}.mast-brand{gap:2px}.journal-corner{min-width:72px;padding:4px 2px 0;gap:5px}.corner-book{width:54px;height:68px}.corner-book b{font-size:19px}.corner-crown,.corner-flourish{font-size:13px}.corner-label{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.corner-book{transition:none}}
+</style>
 </head>
 <body>
   <main class="shell">
-    <div class="masthead"><div class="brand">رسائل إلى ديما</div><span class="mast-note">من قلبي إلك</span></div>
+    <div class="masthead">
+      <div class="mast-brand"><div class="brand">رسائل إلى ديما</div><span class="mast-note">من قلبي إلك</span></div>
+      <a class="journal-corner" href="diary.html" aria-label="افتحي دفتر ديما السري">
+        <span class="corner-book" aria-hidden="true"><span class="corner-spine"></span><span class="corner-crown">♛</span><b>ديما</b><span class="corner-flourish">❦</span></span>
+        <span class="corner-label">دفترك السري</span>
+      </a>
+    </div>
     <header class="hero">
       <div class="hero-copy">
         <p class="eyebrow">إلى ديما...</p>
@@ -166,9 +182,6 @@ body:has(#messageView:not(.hidden)) .hero .intro,body:has(#messageView:not(.hidd
       <div id="feelings" class="feelings-grid">
         <p class="muted">لحظة صغيرة... بنجهّزلك الكلمات.</p>
       </div>
-      <a class="journal-link" href="diary.html">
-        <span class="royal-mini-book" aria-hidden="true"><span>♛</span><b>ديما</b><span>❦</span></span><span><strong>دفتر ديما السري</strong><small>افتحي دفترك واكتبي كل اللي بخاطرك</small></span><span class="journal-arrow" aria-hidden="true">‹</span>
-      </a>
     </section>
 
     <section id="messageView" class="message-view hidden" aria-live="polite">
