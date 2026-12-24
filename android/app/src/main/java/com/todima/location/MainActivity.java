@@ -21,12 +21,12 @@ public class MainActivity extends Activity {
  @Override public void onCreate(Bundle b){super.onCreate(b);
  ScrollView sc=new ScrollView(this); LinearLayout box=new LinearLayout(this);box.setOrientation(1);box.setPadding(dp(24),dp(45),dp(24),dp(32));box.setBackgroundColor(Color.rgb(255,245,233));box.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);sc.addView(box);setContentView(sc);
  TextView title=text("اطمني علي ♡",32);title.setGravity(Gravity.CENTER);box.addView(title);
- box.addView(text("مشاركة موقع عاصم مع جهاز ديما المربوط",18));
+ box.addView(text("مشاركة موقع وحالة هاتف عاصم مع جهاز ديما المربوط",18));
  box.addView(text("افتح إدارة موقع ديما وأنشئ رمز تطبيقك. الصق الرمز هنا فقط. هذا الرمز خاص فيك، لا ترسله لأي شخص.",16));
  Button admin=button("فتح إدارة الموقع");box.addView(admin);admin.setOnClickListener(v->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://esamalfawaz.github.io/to_dima/admin.html"))));
  token=new EditText(this); token.setSingleLine(true);token.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);token.setHint("رمز تطبيق عاصم");token.setSaveEnabled(false);box.addView(token);
- box.addView(text("عند تشغيل المشاركة، يستخدم التطبيق موقعك حتى والشاشة مطفأة مع إشعار ظاهر. يمكنك إيقافها من الإشعار أو الإدارة. لا يتم تسجيل مسار سابق.",15));
- start=button("تفعيل مشاركة موقعي");stop=button("إيقاف المشاركة");box.addView(start);box.addView(stop);
+ box.addView(text("عند تفعيل المشاركة، يرسل التطبيق موقعك وحالة الشاشة والقفل ونسبة البطارية والاتصال بالشاحن وآخر وقت رصدت فيه الشاشة نشطة. يعمل مع إشعار ظاهر ويمكنك إيقاف المشاركة من الإشعار أو الإدارة. لا يقرأ رسائلك أو التطبيقات التي تستخدمها.",15));
+ start=button("تفعيل مشاركة موقعي وحالة هاتفي");stop=button("إيقاف المشاركة");box.addView(start);box.addView(stop);
  status=text("",16);box.addView(status);start.setOnClickListener(v->begin());stop.setOnClickListener(v->{if(LocationService.running)startService(new Intent(this,LocationService.class).setAction("stop"));});
  refresh();
  }

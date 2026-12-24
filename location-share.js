@@ -78,18 +78,36 @@ if(el('locationViewer')){
  let timer=null,inFlight=false,epoch=0,token=null;
  try{token=localStorage.getItem(storageKey);}catch(_){}
  const msg=t=>out.textContent=t;
+ const phone=el('phonePresence');
+ const clearPhone=()=>{if(phone){phone.hidden=true;['phoneState','phoneBattery','phoneCharge','phoneActive','phoneSeen'].forEach(id=>el(id).textContent='');}};
+ const stamp=t=>t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('ar-JO',{timeZone:'Asia/Amman'}):'غير متاح';
+ function renderPhone(s){
+  if(!phone)return;
+  if(!s||s.status==='unpaired'){clearPhone();return;}
+  const freshness=Date.now()-Date.parse(s.last_seen);
+  const live=s.status==='live'&&Number.isFinite(freshness)&&freshness<=120000;
+  const offline=s.status==='offline'||(s.status==='live'&&!live);
+  const states={active:'هاتف عاصم نشط وغير مقفل',locked:'شاشة عاصم مضاءة والهاتف مقفل',idle:'هاتف عاصم في وضع الخمول'};
+  el('phoneState').textContent=live?(states[s.screen_state]||'حالة الهاتف غير معروفة'):offline?'هاتف عاصم غير متصل بالمشاركة':'مشاركة حالة الهاتف غير متاحة حاليا';
+  el('phoneDot').dataset.state=live?s.screen_state:'offline';
+  el('phoneBattery').textContent=live&&Number.isInteger(s.battery)?'🔋 '+s.battery.toLocaleString('ar-JO')+'٪':'';
+  el('phoneCharge').textContent=live&&typeof s.plugged==='boolean'?(s.plugged?'الهاتف متصل بالشاحن ⚡':'الهاتف غير متصل بالشاحن'):'';
+  el('phoneActive').textContent=(live||offline)&&s.last_active?'آخر رصد للهاتف نشطا: '+stamp(s.last_active):'';
+  el('phoneSeen').textContent=(live||offline)&&s.last_seen?'آخر اتصال: '+stamp(s.last_seen):'';
+  phone.hidden=false;
+ }
  const clearMap=()=>{map.hidden=true;link.removeAttribute('href');el('locationUpdated').textContent='';};
  function saveToken(value){token=value;try{if(value)localStorage.setItem(storageKey,value);else localStorage.removeItem(storageKey);}catch(_){}}
- function showUnpaired(){clearMap();form.hidden=false;forget.hidden=true;msg('اربطي جهازك برمز عاصم لمرة واحدة حتى تقدري تشوفي موقعه.');}
+ function showUnpaired(){clearMap();clearPhone();form.hidden=false;forget.hidden=true;msg('اربطي جهازك برمز عاصم لمرة واحدة حتى تقدري تشوفي موقعه.');}
  async function refresh(){
   if(panel.hidden||document.hidden||inFlight)return;
   if(!token){showUnpaired();return;}
   const requested=token,requestEpoch=epoch;inFlight=true;
   try{
-   const s=await viewer('read',requested);
+   const [s,phoneData]=await Promise.all([viewer('read',requested),call('dima_location_phone_view',{credential:requested}).catch(()=>null)]);
    if(panel.hidden||document.hidden||token!==requested||requestEpoch!==epoch)return;
    if(s.status==='unpaired'){saveToken(null);showUnpaired();return;}
-   form.hidden=true;forget.hidden=false;
+   form.hidden=true;forget.hidden=false;renderPhone(phoneData);
    if(s.status!=='live'){clearMap();msg('عاصم مش مشارك موقعه حاليا. رح يظهر هون لما يفعّل المشاركة.');return;}
    if(!Number.isFinite(s.latitude)||!Number.isFinite(s.longitude)||!Number.isFinite(s.accuracy)||!s.updated_at){clearMap();msg('لا يوجد موقع متاح.');return;}
    const age=Date.now()-Date.parse(s.updated_at);
@@ -97,12 +115,12 @@ if(el('locationViewer')){
    link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.latitude+','+s.longitude);
    el('locationUpdated').textContent='آخر تحديث: '+new Date(s.updated_at).toLocaleString('ar-JO')+' · الدقة التقريبية '+Math.round(s.accuracy).toLocaleString('ar-JO')+' متر';
    map.hidden=false;msg('عاصم مشارك موقعه معك ♡');
-  }catch(e){if(requestEpoch===epoch&&!panel.hidden){clearMap();msg('تعذر تحديث الموقع. تأكدي من اتصال الإنترنت.');}}finally{inFlight=false;}
+  }catch(e){if(requestEpoch===epoch&&!panel.hidden){clearMap();clearPhone();msg('تعذر تحديث الموقع. تأكدي من اتصال الإنترنت.');}}finally{inFlight=false;}
  }
  open.onclick=()=>{
    panel.hidden=!panel.hidden;open.setAttribute('aria-expanded',String(!panel.hidden));epoch++;
-   if(panel.hidden){clearInterval(timer);timer=null;clearMap();}
-   else{clearMap();refresh();timer=setInterval(refresh,15000);}
+   if(panel.hidden){clearInterval(timer);timer=null;clearMap();clearPhone();}
+   else{clearMap();clearPhone();refresh();timer=setInterval(refresh,15000);}
  };
  el('locationViewerRefresh').onclick=refresh;
  form.onsubmit=async e=>{
@@ -114,8 +132,9 @@ if(el('locationViewer')){
    catch(e){msg('تعذر الربط. حاولي مرة ثانية.');}finally{el('locationPairButton').disabled=false;}
  };
  forget.onclick=()=>{if(!window.confirm('بدك تمسحي الربط من جهازك؟'))return;epoch++;saveToken(null);showUnpaired();};
- document.addEventListener('visibilitychange',()=>{if(document.hidden){epoch++;clearMap();}else refresh();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){epoch++;clearMap();clearPhone();}else refresh();});
  // Clear a displayed map if the network stalls; never leave stale coordinates visible.
- setInterval(()=>{if(!map.hidden&&inFlight){clearMap();msg('جاري التحقق من آخر موقع...');}},20000);
+ setInterval(()=>{if((!map.hidden||(phone&&!phone.hidden))&&inFlight){clearMap();clearPhone();msg('جاري التحقق من آخر موقع...');}},20000);
+ if(token){panel.hidden=false;open.setAttribute('aria-expanded','true');refresh();timer=setInterval(refresh,15000);}
 }
 })();
