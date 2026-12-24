@@ -15,14 +15,15 @@ const place = () => new Promise((resolve,reject)=>{
 });
 if(el('locationAdmin')){
  const out=el('locationAdminStatus'), panel=el('locationAdminBody'), open=el('locationAdminOpen'), start=el('locationStart'), stop=el('locationStop');
- let key=null,timer=null,busy=false,publishing=false,paired=false,generation=0;
+ let key=null,timer=null,busy=false,publishing=false,paired=false,deviceCount=0,generation=0;
  const message=text=>out.textContent=text;
  const nativeBox=el('locationNativeBox'),nativeCode=el('locationNativeCode');
  const hideNative=()=>{if(nativeBox)nativeBox.hidden=true;if(nativeCode)nativeCode.textContent='';};
- const controls=()=>{if(el('locationNativeIssue'))el('locationNativeIssue').disabled=!paired||busy;start.disabled=!paired||busy||!!key;el('locationGenerate').disabled=busy;el('locationRevoke').disabled=busy;stop.disabled=busy;el('locationRefresh').disabled=busy;};
+ const controls=()=>{if(el('locationNativeIssue'))el('locationNativeIssue').disabled=!paired||busy;start.disabled=!paired||busy||!!key;el('locationGenerate').disabled=busy||deviceCount>=2;el('locationRevoke').disabled=busy;stop.disabled=busy;el('locationRefresh').disabled=busy;};
  async function refresh(){
-   try { const s=await admin('status'); paired=s.paired;
-    if(!key)message(s.paired?(s.sharing?'مشاركة نشطة من التطبيق أو جلسة أخرى. بتقدر توقفها.':'جهاز ديما مربوط. المشاركة متوقفة.'):(s.code_pending?'بانتظار إدخال رمز الربط من ديما.':'لسه ما ربطنا جهاز ديما.'));
+   try { const s=await admin('status'); paired=s.paired; const devices=Array.isArray(s.devices)?s.devices:[];deviceCount=devices.length||Number(paired);if(!paired&&key)clearLocal();
+    const list=el('locationDevices');if(list){list.replaceChildren();devices.forEach((d,i)=>{const row=document.createElement('div');row.className='location-actions';const label=document.createElement('span');label.textContent='جهاز '+(i+1).toLocaleString('ar-JO')+' — '+new Date(d.paired_at).toLocaleString('ar-JO');const remove=document.createElement('button');remove.type='button';remove.className='location-secondary';remove.textContent='إلغاء هذا الجهاز';remove.onclick=async()=>{if(busy||!window.confirm('إلغاء ربط هذا الجهاز فقط؟'))return;busy=true;controls();try{const result=await admin('revoke_device',{share_key:d.id});if(!result.ok)throw new Error('missing device');await refresh();}catch(e){message('تعذر إلغاء الجهاز. حاول مرة ثانية.');}finally{busy=false;controls();}};row.append(label,remove);list.append(row);});}
+    if(!key)message(deviceCount.toLocaleString('ar-JO')+' من ٢ أجهزة مرتبطة. '+(s.sharing?'المشاركة نشطة.':s.code_pending?'بانتظار استخدام رمز الربط.':'المشاركة غير نشطة حاليا.'));
    } catch(e){message('تعذر التحقق من الربط. سجل دخولك وحاول مرة ثانية.');}
    controls();
  }
@@ -42,8 +43,8 @@ if(el('locationAdmin')){
  open.onclick=()=>{panel.hidden=!panel.hidden;open.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)refresh();};
  el('locationRefresh').onclick=refresh;
  el('locationGenerate').onclick=async()=>{
-   if(!window.confirm('إنشاء رمز جديد يلغي ربط الجهاز السابق ويوقف مشاركة موقعك. متأكد؟'))return;
-   clearLocal();busy=true;controls();try{const s=await admin('pair_code');paired=false;el('locationCode').textContent=s.code;el('locationCodeBox').hidden=false;message('ابعث الرمز لديما على الخاص. صالح لعشر دقائق.');}catch(e){message('تعذر إنشاء الرمز. حاول مرة ثانية.');}finally{busy=false;controls();}
+   if(!window.confirm('إنشاء رمز لجهاز جديد دون إلغاء الجهاز المربوط؟'))return;
+   busy=true;controls();try{const s=await admin('pair_code');if(s.status==='full'){message('الحد الأقصى جهازان. ألغ ربط أحدهما أولا.');return;}if(!s.code)throw new Error('invalid code');el('locationCode').textContent=s.code;el('locationCodeBox').hidden=false;message('ابعث الرمز لديما على الخاص. صالح لعشر دقائق.');}catch(e){message('تعذر إنشاء الرمز. حاول مرة ثانية.');}finally{busy=false;controls();}
  };
  if(el('locationNativeIssue'))el('locationNativeIssue').onclick=async()=>{
  if(!paired||busy)return;
@@ -55,7 +56,7 @@ if(el('locationAdmin')){
  };
  if(el('locationNativeCopy'))el('locationNativeCopy').onclick=async()=>{try{await navigator.clipboard.writeText(nativeCode.textContent);message('تم نسخ رمز التطبيق. الصقه بتطبيقك فقط.');hideNative();}catch(e){message('انسخ الرمز يدويا.');}};
  el('locationCopy').onclick=async()=>{try{await navigator.clipboard.writeText(el('locationCode').textContent);message('تم نسخ الرمز. ابعثه لديما على الخاص.');}catch(e){message('حدد الرمز وانسخه يدويا.');}};
- el('locationRevoke').onclick=async()=>{if(!window.confirm('تلغي ربط جهاز ديما وتوقف مشاركة موقعك؟'))return;clearLocal();busy=true;controls();try{await admin('revoke');paired=false;el('locationCode').textContent='';el('locationCodeBox').hidden=true;message('تم إلغاء الربط ومحو الموقع المخزن.');}catch(e){message('تعذر تأكيد الإلغاء. حاول مرة ثانية.');}finally{busy=false;controls();}};
+ el('locationRevoke').onclick=async()=>{if(!window.confirm('تلغي ربط جميع أجهزة ديما وتوقف مشاركة موقعك؟'))return;clearLocal();busy=true;controls();try{await admin('revoke');paired=false;deviceCount=0;el('locationDevices')?.replaceChildren();el('locationCode').textContent='';el('locationCodeBox').hidden=true;message('تم إلغاء الربط ومحو الموقع المخزن.');}catch(e){message('تعذر تأكيد الإلغاء. حاول مرة ثانية.');}finally{busy=false;controls();}};
  start.onclick=async()=>{
   if(!paired||busy||key)return;
   hideNative();
@@ -128,10 +129,10 @@ if(el('locationViewer')){
    const code=el('locationPairCode').value.trim().toLowerCase().replace(/[\s-]/g,'');
    if(!/^[0-9a-f]{32}$/.test(code)){msg('تأكدي من الرمز وحاولي مرة ثانية.');return;}
    el('locationPairButton').disabled=true;
-   try{const s=await viewer('pair',code);if(s.status!=='paired'||!s.token){msg('الرمز غير صالح أو انتهت صلاحيته. اطلبي رمز جديد.');return;}saveToken(s.token);el('locationPairCode').value='';form.hidden=true;forget.hidden=false;msg('تم الربط بنجاح ♡');await refresh();}
+   try{const s=await viewer('pair',code);if(s.status!=='paired'||!s.token){msg(s.status==='full'?'الجهازان مربوطان حاليا. اطلبي من عاصم إلغاء أحدهما.':'الرمز غير صالح أو انتهت صلاحيته. اطلبي رمز جديد.');return;}saveToken(s.token);el('locationPairCode').value='';form.hidden=true;forget.hidden=false;msg('تم الربط بنجاح ♡');await refresh();}
    catch(e){msg('تعذر الربط. حاولي مرة ثانية.');}finally{el('locationPairButton').disabled=false;}
  };
- forget.onclick=()=>{if(!window.confirm('بدك تمسحي الربط من جهازك؟'))return;epoch++;saveToken(null);showUnpaired();};
+ forget.onclick=async()=>{if(!window.confirm('بدك تلغي ربط هذا الجهاز فقط؟'))return;forget.disabled=true;try{if(token)await viewer('forget',token);epoch++;saveToken(null);showUnpaired();}catch(e){msg('تعذر إلغاء الربط. حاولي مرة ثانية.');}finally{forget.disabled=false;}};
  document.addEventListener('visibilitychange',()=>{if(document.hidden){epoch++;clearMap();clearPhone();}else refresh();});
  // Clear a displayed map if the network stalls; never leave stale coordinates visible.
  setInterval(()=>{if((!map.hidden||(phone&&!phone.hidden))&&inFlight){clearMap();clearPhone();msg('جاري التحقق من آخر موقع...');}},20000);
