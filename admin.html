@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#57321d">
+  <meta name="theme-color" content="#391523">
   <meta name="robots" content="noindex,nofollow">
   <link rel="manifest" href="asem.webmanifest">
   <link rel="apple-touch-icon" href="asem-icon-192.png">
@@ -63,12 +63,41 @@
   <link rel="stylesheet" href="love-timeline.css?v=5">
   <script defer src="love-timeline.js?v=4"></script>
   <link rel="stylesheet" href="location-share.css?v=1">
+<style>
+:root{color-scheme:dark;--ink:#f5e6d6;--muted:#c9b2ae;--pink:#d9b477;--line:#74513e;--paper:#28151f;--soft:#3b1b2b}
+body{background:radial-gradient(ellipse at top,#591e36 0,transparent 48%),linear-gradient(145deg,#1b1019,#100d12);color:var(--ink);min-height:100vh;font-family:Tahoma,Arial,sans-serif}
+.wrap{width:min(1000px,calc(100% - 28px));margin:24px auto 60px}
+header{padding:28px 16px;border:1px solid #a27c4b;border-radius:24px;background:linear-gradient(135deg,#391523,#20121c);box-shadow:0 16px 45px #0005;position:relative}
+header:before,header:after{content:"❦";display:block;color:#d9b477;font-size:24px;line-height:1.2}
+header .asem-app-brand{flex-direction:column;gap:8px;margin:8px 0}
+header .asem-app-brand h1{font-family:Cairo,Tahoma,sans-serif;color:#f0d19a;font-size:clamp(24px,5vw,36px)}
+header .asem-app-brand img{border:2px solid #c49b60;border-radius:50%;width:68px;height:68px}
+header p{margin:8px 0;color:#d5bcb6}
+.panel,.location-card,.letter-inbox{background:linear-gradient(145deg,#321a28,#21151e)!important;border:1px solid #78533f!important;border-radius:20px!important;box-shadow:0 10px 30px #0003;color:var(--ink);padding:22px}
+h2,.letter-inbox h2,.location-card h2{color:#efd09a!important;font-size:20px}
+input,textarea,select{background:#180f17!important;color:#f5e6d6!important;border:1px solid #76513f!important;border-radius:12px}
+input:focus,textarea:focus{border-color:#e3bc7e!important;box-shadow:0 0 0 3px #d9b47725}
+button,.asem-install button{background:linear-gradient(135deg,#f0d39d,#b98a4e)!important;color:#27141c!important;border:1px solid #e1bd83!important;min-height:44px;border-radius:12px;transition:filter .2s,transform .2s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.outline-btn,.delete-entry,.location-secondary,.feeling-admin{background:#3c1c2d!important;color:#f0d19a!important;border:1px solid #916747!important}
+.feeling-admin.active{background:#d9b477!important;color:#28151f!important}
+.entry-card,.received-letter{background:#21121c!important;border:1px solid #694536!important;color:var(--ink)}
+.received-letter h3,.status,.location-status{color:#edc78c!important}
+.received-letter time,.muted,.asem-install #installHelp{color:#c9b2ae!important}
+.royal-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.royal-nav a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;text-decoration:none;text-align:center;color:#f2d6a8;background:linear-gradient(145deg,#492237,#271521);border:1px solid #805a42;border-radius:15px;padding:14px 5px;font-size:14px}
+.royal-nav a span{font-size:23px;color:#d9b477}
+.royal-nav a:hover,.royal-nav a:focus-visible{border-color:#e8c48a}
+html{scroll-behavior:smooth}section[id],div[id]{scroll-margin-top:16px}
+@media(max-width:620px){.wrap{margin:14px auto 40px}.panel,.location-card{padding:16px}.royal-nav{gap:7px}.royal-nav a{font-size:12px;padding:12px 4px}.row>button{flex-basis:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
+</style>
 </head>
 <body>
   <main class="wrap">
     <header>
-      <div class="asem-app-brand"><img src="asem-icon-192.png" alt="" width="60" height="60"><h1>عاصم</h1></div>
-      <p>مساحتك لرسائل ديما وإدارة المشاعر</p>
+      <div class="asem-app-brand"><img src="asem-icon-192.png" alt="" width="60" height="60"><h1>مملكة عاصم وديما</h1></div>
+      <p>لوحة الإدارة الملكية • عالمنا الصغير</p>
     </header>
 
     <section class="asem-install" id="installDimaPanel" hidden><button id="installDima" type="button">ثبّت تطبيق عاصم على تلفونك</button><p id="installHelp" role="status" hidden></p></section>
@@ -90,8 +119,8 @@
       <p id="loginStatus" class="status" role="status"></p>
     </section>
 
-    <section id="adminPanel" class="hidden"><section class="panel"><h2>اجابات ديما اليومية ♥</h2><button id="knowledgeRefresh" type="button">عرض الاجابات وتحديثها</button><div id="knowledgeInbox" aria-live="polite"></div></section>
-      <section class="love-section" data-love-timeline aria-label="أيام حبنا وأيام لا تنسى"></section>
+    <section id="adminPanel" class="hidden"><nav class="royal-nav" aria-label="أقسام الإدارة"><a href="#royalKnowledge"><span>✧</span>الإجابات اليومية</a><a href="#royalTimeline"><span>♡</span>أيام حبنا</a><a href="#locationAdmin"><span>⌖</span>اطمني علي</a><a href="#royalLetters"><span>✉</span>رسائل ديما</a><a href="#royalFeelings"><span>❦</span>المشاعر</a><a href="#royalEditor"><span>✎</span>تعديل المحتوى</a></nav><section class="panel" id="royalKnowledge"><h2>اجابات ديما اليومية ♥</h2><button id="knowledgeRefresh" type="button">عرض الاجابات وتحديثها</button><div id="knowledgeInbox" aria-live="polite"></div></section>
+      <section id="royalTimeline" class="love-section" data-love-timeline aria-label="أيام حبنا وأيام لا تنسى"></section>
 <section class="location-card" id="locationAdmin" aria-labelledby="locationAdminTitle">
  <div class="location-header"><h2 id="locationAdminTitle">اطمني علي ♡</h2><button id="locationAdminOpen" type="button" aria-expanded="false" aria-controls="locationAdminBody">إدارة مشاركة موقعي</button></div>
  <div id="locationAdminBody" hidden>
@@ -106,7 +135,7 @@
   <p id="locationAdminStatus" class="location-status" role="status"></p>
  </div>
 </section>
-      <div class="panel letter-inbox">
+      <div class="panel letter-inbox" id="royalLetters">
         <div class="row">
           <h2 style="margin:0">✉ رسائل إلى عاصم</h2>
           <button id="refreshLetters" class="outline-btn" type="button">تحديث الرسائل</button>
@@ -120,7 +149,7 @@
           <span id="lettersPage" class="muted"></span>
         </div>
       </div>
-      <div class="panel">
+      <div class="panel" id="royalFeelings">
         <div class="row">
           <h2 style="margin:0">المشاعر</h2>
           <button id="addFeelingBtn" type="button">إضافة شعور</button>
@@ -130,9 +159,9 @@
         <p id="adminStatus" class="status" role="status"></p>
       </div>
 
-      <div class="panel">
-        <h2 id="editorHeading">اختاري شعوراً للبدء</h2>
-        <div id="emptyEditor" class="muted">اختاري أحد المشاعر لعرض خانات الرسائل وتعديلها.</div>
+      <div class="panel" id="royalEditor">
+        <h2 id="editorHeading">اختر شعوراً للبدء</h2>
+        <div id="emptyEditor" class="muted">اختر أحد المشاعر لعرض خانات الرسائل وتعديلها.</div>
         <div id="entriesEditor" class="hidden">
           <div class="row" style="margin-bottom:14px">
             <button id="deleteFeelingBtn" class="outline-btn hidden" type="button">إخفاء الشعور</button>
