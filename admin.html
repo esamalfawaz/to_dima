@@ -90,7 +90,7 @@
       <p id="loginStatus" class="status" role="status"></p>
     </section>
 
-    <section id="adminPanel" class="hidden">
+    <section id="adminPanel" class="hidden"><section class="panel"><h2>اجابات ديما اليومية ♥</h2><button id="knowledgeRefresh" type="button">عرض الاجابات وتحديثها</button><div id="knowledgeInbox" aria-live="polite"></div></section>
       <section class="love-section" data-love-timeline aria-label="أيام حبنا وأيام لا تنسى"></section>
 <section class="location-card" id="locationAdmin" aria-labelledby="locationAdminTitle">
  <div class="location-header"><h2 id="locationAdminTitle">اطمني علي ♡</h2><button id="locationAdminOpen" type="button" aria-expanded="false" aria-controls="locationAdminBody">إدارة مشاركة موقعي</button></div>
@@ -144,5 +144,5 @@
   </main>
   <script defer src="asem-install.js"></script>
   <script defer src="location-share.js?v=6"></script>
-</body>
+<script>document.getElementById('knowledgeRefresh').onclick=async()=>{const box=document.getElementById('knowledgeInbox');box.textContent='جاري التحميل...';try{const db=supabase.createClient(APP_CONFIG.SUPABASE_URL,APP_CONFIG.SUPABASE_ANON_KEY);const {data,error}=await db.from('knowledge_answers_v1').select('challenge_date,created_at,answers').order('created_at',{ascending:false}).limit(60);if(error)throw error;box.replaceChildren();if(!data.length)box.textContent='لا توجد اجابات مرسلة بعد.';for(const row of data){const card=document.createElement('article');card.className='received-letter';const h=document.createElement('h3');h.textContent=row.challenge_date;card.append(h);for(const x of row.answers){const p=document.createElement('p');p.style.margin='10px 0';p.textContent=x.question+' — جوابها: '+x.answer+(x.correct?' | الصحيح: '+x.correct:'');card.append(p)}box.append(card)}}catch(e){box.textContent='تعذر عرض الاجابات. تأكد من تسجيل الدخول.'}};</script></body>
 </html>
