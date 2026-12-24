@@ -1,14 +1,14 @@
 'use strict';
 const $=id=>document.getElementById(id), c=$('world'), g=c.getContext('2d');
 const ar=n=>Number(n).toLocaleString('ar-JO'), esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-const KEY='our-home-v1', ROLE='our-home-role', CODE='our-home-code';
+const KEY='our-home-v1', CODE='our-home-code';
 const people={dima:'ديما',asem:'عاصم',hala:'هالة'};
 const rooms={bed:[30,30,410,180],nursery:[460,30,410,180],living:[30,225,410,195],kitchen:[460,225,410,195],garden:[30,440,840,185]};
 const centers={bed:[230,145],nursery:[665,150],living:[250,367],kitchen:[655,367],garden:[455,555]};
 const initial=()=>({coins:500,stock:{بيض:3,حليب:2,طحين:2,رز:3,بندورة:3,خيار:2,دجاج:1},meals:{},animals:{},plants:[],decor:0,clean:75,hala:80,flowers:0,lessons:[],notes:[],log:['أهلاً في بيت عاصم وديما وهالة ♡'],pos:{dima:[595,364],asem:[710,364],hala:[180,355]},acts:{}});
 function restore(){try{return JSON.parse(localStorage.getItem(KEY))||initial()}catch{return initial()}}
-let state=restore(),role=localStorage.getItem(ROLE)==='asem'?'asem':'dima',tab='home',roomCode=localStorage.getItem(CODE)||'', connection=null,busy=false,retryTimer=0,version=-1;
-$('role').value=role; const other=()=>role==='dima'?'asem':'dima';
+let state=restore(),role=window.HOME_PLAYER==='asem'?'asem':'dima',tab='home',roomCode=localStorage.getItem(CODE)||'', connection=null,busy=false,version=0,sharedState=null,actionTime=0;
+$('role').textContent='شخصيتي: '+people[role]; const other=()=>role==='dima'?'asem':'dima';
 const items=[['بيض','🥚',5],['حليب','🥛',8],['طحين','🌾',6],['رز','🍚',8],['بندورة','🍅',5],['خيار','🥒',5],['دجاج','🍗',15],['بطاطا','🥔',5],['لحمة','🥩',22],['لبن','🥣',7],['سكر','🍬',5],['زبدة','🧈',8]];
 const recipes=[['سلطة','🥗',{'بندورة':1,'خيار':1}],['مقلوبة','🍲',{'رز':1,'دجاج':1,'بطاطا':1}],['منسف','🍛',{'رز':1,'لحمة':1,'لبن':1}],['كيك','🍰',{'بيض':1,'طحين':1,'حليب':1,'سكر':1}],['فطور','🍳',{'بيض':1,'حليب':1}],['خبز','🥖',{'طحين':1,'زبدة':1}]];
 const animalList=[['دجاجة','🐔',45,'بيض'],['بقرة','🐄',120,'حليب'],['خروف','🐑',85,'لبن'],['أرنب','🐇',35,null],['قطة','🐈',40,null]];
@@ -19,9 +19,9 @@ const add=(s,k,n=1)=>s.stock[k]=(s.stock[k]||0)+n;
 function log(s,m){s.log=[m,...s.log].slice(0,20)}
 function spend(s,n){if(s.coins<n)throw Error('ما معكم عملات كافية');s.coins-=n}
 function use(s,k,n=1){if((s.stock[k]||0)<n)throw Error('ناقصكم '+k);add(s,k,-n)}
-function event(s,actor,text,room,kind,target){if(room){const p=centers[room];s.pos[actor]=[p[0]+(actor==='asem'?45:-45),p[1]];if(target)s.pos[target]=[p[0]+(actor==='asem'?-5:5),p[1]]}s.acts[actor]={text,kind:kind||'heart',until:Date.now()+4200,target};log(s,people[actor]+' '+text);}
-function apply(s,a){const actor=a.actor, partner=actor==='dima'?'asem':'dima';switch(a.type){
-case 'move':s.pos[actor]=a.p;break;
+function event(s,actor,text,room,kind,target){if(room){const p=centers[room];if(target&&target!=='hala'&&['brush','heart'].includes(kind)){const t=s.pos[target];s.pos[actor]=[Math.max(55,Math.min(845,t[0]+(actor==='asem'?35:-35))),t[1]]}else{s.pos[actor]=[p[0]+(actor==='asem'?45:-45),p[1]];if(target==='hala')s.pos.hala=[p[0],p[1]]}}s.acts[actor]={text,kind:kind||'heart',until:actionTime+4200,target};log(s,people[actor]+' '+text);}
+function apply(s,a){actionTime=Number(a.at)||Date.now();const actor=a.actor, partner=actor==='dima'?'asem':'dima';switch(a.type){
+case 'move':if(!Array.isArray(a.p)||a.p.length!==2||!a.p.every(Number.isFinite)||a.p[0]<30||a.p[0]>870||a.p[1]<30||a.p[1]>625)throw Error('مكان غير متاح');s.pos[actor]=a.p;break;
 case 'buy':{const item=items.find(x=>x[0]===a.key);if(!item)throw Error('مكون غير موجود');spend(s,item[2]);add(s,item[0]);log(s,people[actor]+' اشترى '+item[0]);break}
 case 'sell':{use(s,a.key);s.coins+=4;log(s,'تم بيع '+a.key);break}
 case 'cook':{const r=recipes.find(x=>x[0]===a.key);if(!r)throw Error('وصفة غير موجودة');for(const [k,n] of Object.entries(r[2]))if((s.stock[k]||0)<n)throw Error('ناقصكم '+k+' من السوق');for(const [k,n] of Object.entries(r[2]))use(s,k,n);s.meals[a.key]=(s.meals[a.key]||0)+1;s.coins+=8;event(s,actor,'حضّر '+a.key,'kitchen','cook');break}
@@ -33,33 +33,66 @@ case 'decor':spend(s,30);s.decor=(s.decor+1)%4;event(s,actor,'غيّر تنسي�
 case 'work':s.coins+=25;event(s,actor,'أنهى مهمة للبيت','garden','heart');break;
 case 'care':{const events={brush:['مشّط شعر ديما','bed','brush','dima'],coffee:['حضّر قهوة لشريكه','kitchen','coffee',partner],hug:['حضن شريكه','living','heart',partner],hands:['مسك إيد شريكه','garden','heart',partner],rest:['اهتم براحة شريكه','living','heart',partner],gift:['أهدى وردة لشريكه','garden','heart',partner],walk:['تمشّى مع شريكه','garden','heart',partner]};const e=events[a.key];if(!e)throw Error('تفاعل غير موجود');if(a.key==='brush'&&actor!=='asem')throw Error('اختاري عاصم حتى يمشط شعر ديما');if(a.key==='gift'){spend(s,10);s.flowers++}event(s,actor,...e);break}
 case 'family':{const e={feed:['أطعم هالة','kitchen','cook'],play:['لعب مع هالة','nursery','heart'],sleep:['قرأ قصة لهالة ونوّمها','nursery','heart'],wash:['اعتنى بهالة','nursery','clean'] }[a.key];if(!e)throw Error('تفاعل غير موجود');if(a.key==='feed')use(s,'حليب');s.hala=Math.min(100,s.hala+8);event(s,actor,...e,'hala');break}
-case 'animal':{const e=animalList.find(x=>x[0]===a.key);spend(s,e[2]);if(!s.animals[e[0]])s.animals[e[0]]={count:0,hay:0,last:0};s.animals[e[0]].count++;event(s,actor,'اشترى '+a.key,'garden','heart');break}
+case 'animal':{const e=animalList.find(x=>x[0]===a.key);if(!e)throw Error('حيوان غير موجود');spend(s,e[2]);if(!s.animals[e[0]])s.animals[e[0]]={count:0,hay:0,last:0};s.animals[e[0]].count++;event(s,actor,'اشترى '+a.key,'garden','heart');break}
 case 'feedAnimal':{const e=s.animals[a.key];if(!e)throw Error('اشتري الحيوان أولاً');spend(s,3);e.hay+=1;event(s,actor,'اعتنى بـ '+a.key,'garden','heart');break}
-case 'collect':{const e=s.animals[a.key],it=animalList.find(x=>x[0]===a.key);if(!e?.hay||!it?.[3])throw Error('اعتنِ بالحيوان قبل الجمع');if(Date.now()-e.last<30000)throw Error('انتظر شوي حتى يجهز المنتج');e.hay--;e.last=Date.now();add(s,it[3],e.count);event(s,actor,'جمع '+it[3],'garden','heart');break}
-case 'plant':{const e=seeds.find(x=>x[0]===a.key);if(s.plants.length>=8)throw Error('الحديقة ممتلئة');spend(s,e[2]);s.plants.push({id:a.id,key:a.key,water:0,grown:0});event(s,actor,'زرع '+a.key,'garden','heart');break}
-case 'water':{const p=s.plants.find(x=>x.id===a.id);if(!p||p.grown)throw Error('النبتة جاهزة للحصاد');p.water++;if(p.water===2)p.grown=Date.now()+15000;event(s,actor,'سقى الزرع','garden','heart');break}
-case 'harvest':{const p=s.plants.find(x=>x.id===a.id);if(!p?.grown||p.grown>Date.now())throw Error('لسا المحصول مش جاهز');s.plants=s.plants.filter(x=>x.id!==a.id);add(s,p.key==='قمح'?'طحين':p.key,3);event(s,actor,'حصد '+p.key,'garden','heart');break}
-case 'lesson':if(!s.lessons.includes(a.key)){s.lessons.push(a.key);s.flowers++;s.coins+=12}event(s,actor,'راجع '+a.key,'bed','heart',partner);break;
-case 'note':if(!a.text.trim()||a.text.length>300)throw Error('اكتب رسالة من ١ إلى ٣٠٠ حرف');s.notes=[{from:actor,text:a.text,at:Date.now()},...s.notes].slice(0,30);event(s,actor,'ترك رسالة حب','living','heart');break;
+case 'collect':{const e=s.animals[a.key],it=animalList.find(x=>x[0]===a.key);if(!e?.hay||!it?.[3])throw Error('اعتنِ بالحيوان قبل الجمع');if(actionTime-e.last<30000)throw Error('انتظر شوي حتى يجهز المنتج');e.hay--;e.last=actionTime;add(s,it[3],e.count);event(s,actor,'جمع '+it[3],'garden','heart');break}
+case 'plant':{const e=seeds.find(x=>x[0]===a.key);if(!e||typeof a.id!=='string'||a.id.length>80)throw Error('بذور غير متاحة');if(s.plants.length>=8)throw Error('الحديقة ممتلئة');spend(s,e[2]);s.plants.push({id:a.id,key:a.key,water:0,grown:0});event(s,actor,'زرع '+a.key,'garden','heart');break}
+case 'water':{const p=s.plants.find(x=>x.id===a.id);if(!p||p.grown)throw Error('النبتة جاهزة للحصاد');p.water++;if(p.water===2)p.grown=actionTime+15000;event(s,actor,'سقى الزرع','garden','heart');break}
+case 'harvest':{const p=s.plants.find(x=>x.id===a.id);if(!p?.grown||p.grown>actionTime)throw Error('لسا المحصول مش جاهز');s.plants=s.plants.filter(x=>x.id!==a.id);add(s,p.key==='قمح'?'طحين':p.key,3);event(s,actor,'حصد '+p.key,'garden','heart');break}
+case 'lesson':if(!['الفاتحة','الإخلاص','الفلق','الناس','العصر','الكوثر'].includes(a.key))throw Error('سورة غير متاحة');if(!s.lessons.includes(a.key)){s.lessons.push(a.key);s.flowers++;s.coins+=12}event(s,actor,'راجع '+a.key,'bed','heart',partner);break;
+case 'note':if(typeof a.text!=='string'||!a.text.trim()||a.text.length>300)throw Error('اكتب رسالة من ١ إلى ٣٠٠ حرف');s.notes=[{from:actor,text:a.text,at:actionTime},...s.notes].slice(0,30);event(s,actor,'ترك رسالة حب','living','heart');break;
 default:throw Error('عملية غير معروفة')}return s}
 const bytes=s=>new TextEncoder().encode(s),hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join(''),hash=async s=>hex(await crypto.subtle.digest('SHA-256',bytes(s)));
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
 async function connect(code){if(!/^[a-f0-9]{40}$/.test(code))throw Error('رمز الربط غير صحيح');const token='home-v1-'+await hash('access:'+code),id=await hash(token),key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',bytes('encrypt:'+code)),'AES-GCM',false,['encrypt','decrypt']);return {token,id,key}}
 async function encrypt(s,conn){const iv=crypto.getRandomValues(new Uint8Array(12)),data=await crypto.subtle.encrypt({name:'AES-GCM',iv},conn.key,bytes(JSON.stringify(s)));return b64(iv)+'.'+b64(data)}
 async function decrypt(p,conn){const [iv,data]=p.split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(iv)},conn.key,un64(data))))}
-async function api(conn,method='GET',body=null,rev=null){const cfg=window.APP_CONFIG||{};if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)throw Error('الاتصال غير متوفر');let url=cfg.SUPABASE_URL+'/rest/v1/home_game_rooms_v1?room_id=eq.'+conn.id+(rev===null?'':'&revision=eq.'+rev);if(method==='POST')url=cfg.SUPABASE_URL+'/rest/v1/home_game_rooms_v1';const headers={apikey:cfg.SUPABASE_ANON_KEY,'x-client-info':conn.token,'Content-Type':'application/json',Prefer:'return=representation'};if(cfg.SUPABASE_ANON_KEY.startsWith('ey'))headers.Authorization='Bearer '+cfg.SUPABASE_ANON_KEY;const r=await fetch(url,{method,headers,body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('تعذر الاتصال بالبيت ('+r.status+')');return r.json()}
+async function api(conn,table,method='GET',body=null,query=''){
+ const cfg=window.APP_CONFIG||{};if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)throw Error('الاتصال غير متوفر');
+ let url=cfg.SUPABASE_URL+'/rest/v1/'+table+(method==='GET'?'?room_id=eq.'+conn.id+query:'');
+ const headers={apikey:cfg.SUPABASE_ANON_KEY,'x-client-info':conn.token,'Content-Type':'application/json',Prefer:'return=representation'};
+ if(role==='asem'){const auth=window.HOME_ADMIN;if(!auth)throw Error('ادخل من الإدارة');const {data,error}=await auth.auth.getSession();if(error||!data.session)throw Error('انتهى تسجيل الدخول، افتح الإدارة');headers.Authorization='Bearer '+data.session.access_token}
+ else if(cfg.SUPABASE_ANON_KEY.startsWith('ey'))headers.Authorization='Bearer '+cfg.SUPABASE_ANON_KEY;
+ const r=await fetch(url,{method,headers,body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(12000)});
+ if(!r.ok){const e=Error(r.status===409?'حدا غيرك عمل حركة، بنعيد المحاولة':'تعذر الاتصال بالبيت ('+r.status+')');e.status=r.status;throw e}
+ return r.json()
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
 function setState(s){state=s;save();render()}
-async function dispatch(type,extra={}){if(busy)return toast('لحظة، بنحفظ التغيير');const a={type,actor:role,...extra};try{busy=true;if(!roomCode){setState(apply(clone(state),a));return}if(!connection)connection=await connect(roomCode);for(let k=0;k<4;k++){const [row]=await api(connection);if(!row)throw Error('البيت المشترك غير موجود');const next=apply(await decrypt(row.payload,connection),a);const result=await api(connection,'PATCH',{payload:await encrypt(next,connection),revision:row.revision+1,updated_at:new Date().toISOString()},row.revision);if(result.length){version=result[0].revision;setState(next);$('status').textContent='متصل بالبيت المشترك';return}}throw Error('تغيّر البيت، جرّب مرة ثانية')}catch(e){toast(e.message);if(roomCode)$('status').textContent='تحقق من الاتصال أو أعد المحاولة'}finally{busy=false}}
-async function poll(){if(!roomCode||busy||document.hidden)return;busy=true;try{connection??=await connect(roomCode);const [row]=await api(connection);if(!row)throw Error('لا يوجد بيت');if(row.revision!==version){version=row.revision;setState(await decrypt(row.payload,connection))}$('status').textContent='متصل بالبيت المشترك'}catch{$('status').textContent='غير متصل • نعيد المحاولة'}finally{busy=false}}
+async function pull(conn,reset=false){
+ if(reset||!sharedState){const [row]=await api(conn,'home_game_rooms_v1');if(!row)throw Error('البيت المشترك غير موجود');sharedState=await decrypt(row.payload,conn);version=0}
+ let changed=reset;while(true){const rows=await api(conn,'home_game_actions_v1','GET',null,'&seq=gt.'+version+'&order=seq.asc&limit=250');
+ for(const row of rows){try{const a=await decrypt(row.payload,conn);sharedState=apply(clone(sharedState),{...a,actor:row.actor,at:Date.parse(row.created_at)})}catch(e){console.warn('Skipped invalid game event',row.seq)}version=row.seq;changed=true}
+ if(rows.length<250)break}
+ if(changed||state!==sharedState)setState(sharedState);
+}
+async function dispatch(type,extra={}){
+ if(busy)return toast('لحظة، بنحفظ التغيير');
+ if(role==='asem'&&!window.HOME_ADMIN)return toast('ادخل من الإدارة');
+ const a={type,...extra,actor:role,at:Date.now()};try{busy=true;
+ if(!roomCode){setState(apply(clone(state),a));return}
+ if(!connection)connection=await connect(roomCode);
+ for(let k=0;k<4;k++){await pull(connection);apply(clone(sharedState),a);try{
+ await api(connection,'home_game_actions_v1','POST',{room_id:connection.id,seq:version+1,actor:role,payload:await encrypt({type,...extra},connection)});
+ await pull(connection);$('status').textContent='متصل بالبيت المشترك';return
+ }catch(e){if(e.status!==409)throw e}}
+ throw Error('تغيّر البيت، جرّب مرة ثانية')
+ }catch(e){toast(e.message);if(roomCode)$('status').textContent='تحقق من الاتصال أو أعد المحاولة'}finally{busy=false}
+}
+async function poll(){if(!roomCode||busy||document.hidden)return;busy=true;try{connection??=await connect(roomCode);await pull(connection);$('status').textContent='متصل بالبيت المشترك'}catch{$('status').textContent='غير متصل • نعيد المحاولة'}finally{busy=false}}
 setInterval(poll,2500);poll();
-$('role').onchange=e=>{role=e.target.value;localStorage.setItem(ROLE,role);render()};
-$('pair').onclick=()=>{$('modal').hidden=false;$('roomCode').value=roomCode;$('pairResult').textContent=roomCode?'هذا الجهاز مربوط ببيت مشترك.':'يمكنك اللعب منفرداً أو ربط هاتفكما.'};
+$('pair').onclick=()=>{$('modal').hidden=false;$('roomCode').value=roomCode;$('pairResult').textContent=roomCode?'هذا الجهاز مربوط بالبيت المشترك.':role==='asem'?'أنشئ البيت وأرسل رمز الربط لديما.':'الصقي رمز الربط اللي بعثلك إياه عاصم.'};
 $('closeModal').onclick=()=>$('modal').hidden=true;
-async function pair(create){if(busy)return;busy=true;try{if(create&&roomCode)throw Error('افصل البيت الحالي قبل إنشاء بيت جديد');const code=create?hex(crypto.getRandomValues(new Uint8Array(20))):$('roomCode').value.trim().toLowerCase();const conn=await connect(code);let row;if(create){[row]=await api(conn,'POST',{room_id:conn.id,payload:await encrypt(state,conn),revision:0})}else{[row]=await api(conn)}if(!row)throw Error('لم يتم العثور على البيت');const next=await decrypt(row.payload,conn);roomCode=code;connection=conn;version=row.revision;localStorage.setItem(CODE,code);$('roomCode').value=code;setState(next);$('pairResult').textContent='تم الربط. انسخ الرمز وأرسله لديما بشكل خاص.';$('status').textContent='متصل بالبيت المشترك'}catch(e){$('pairResult').textContent=e.message}finally{busy=false}}
-$('createRoom').onclick=()=>pair(true);$('joinRoom').onclick=()=>pair(false);
+async function pair(create){if(busy)return;busy=true;try{
+ if(create&&role!=='asem')throw Error('عاصم ينشئ البيت من الإدارة');
+ if(create&&roomCode)throw Error('افصل البيت الحالي قبل إنشاء بيت جديد');
+ const code=create?hex(crypto.getRandomValues(new Uint8Array(20))):$('roomCode').value.trim().toLowerCase();const conn=await connect(code);
+ if(create)await api(conn,'home_game_rooms_v1','POST',{room_id:conn.id,payload:await encrypt(state,conn),revision:0});
+ await pull(conn,true);roomCode=code;connection=conn;localStorage.setItem(CODE,code);$('roomCode').value=code;$('pairResult').textContent=role==='asem'?'تم الربط. انسخ الرمز وأرسله لديما بشكل خاص.':'تم الربط. أهلاً في بيتكم المشترك ♡';$('status').textContent='متصل بالبيت المشترك'
+ }catch(e){$('pairResult').textContent=e.message;sharedState=null;version=0}finally{busy=false}}
+$('createRoom').hidden=role!=='asem';$('createRoom').onclick=()=>pair(true);$('joinRoom').onclick=()=>pair(false);
 $('copyRoom').onclick=async()=>{if(!roomCode)return toast('أنشئ بيتاً أولاً');try{await navigator.clipboard.writeText(roomCode);$('pairResult').textContent='تم نسخ الرمز'}catch{$('roomCode').select();$('pairResult').textContent='حدد الرمز وانسخه يدوياً'}};
-$('leaveRoom').onclick=()=>{if(busy)return;if(!confirm('فصل هذا الجهاز؟ ستبقى نسخة البيت محفوظة عليه، ويمكن إعادة الربط بالرمز.'))return;roomCode='';connection=null;version=-1;localStorage.removeItem(CODE);$('roomCode').value='';$('status').textContent='حفظ على هذا الجهاز';$('pairResult').textContent='تم الفصل؛ احتفظ بالرمز الخاص إن أردت إعادة الربط.'};
+$('leaveRoom').onclick=()=>{if(busy)return;if(!confirm('فصل هذا الجهاز؟ ستبقى نسخة البيت محفوظة عليه، ويمكن إعادة الربط بالرمز.'))return;roomCode='';connection=null;sharedState=null;version=0;localStorage.removeItem(CODE);$('roomCode').value='';$('status').textContent='حفظ على هذا الجهاز';$('pairResult').textContent='تم الفصل؛ احتفظ بالرمز الخاص إن أردت إعادة الربط.'};
 let toastTime;function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTime);toastTime=setTimeout(()=>$('toast').style.display='none',3200)}
 function act(icon,title,type,extra={},small='',disabled=false){const b=document.createElement('button');b.className='action';b.disabled=disabled;b.innerHTML='<b>'+icon+'</b>'+esc(title)+(small?'<small>'+esc(small)+'</small>':'');b.onclick=()=>dispatch(type,extra);return b}
 function render(){ $('coins').textContent='🪙 '+ar(state.coins);$('tabs').replaceChildren(...tabs.map(([id,icon,name])=>{const b=document.createElement('button');b.className=tab===id?'active':'';b.innerHTML='<b>'+icon+'</b>'+name;b.onclick=()=>{tab=id;render()};return b}));const draft=$('msg')?.value||'';const p=$('panel');const selected=tabs.find(x=>x[0]===tab);p.innerHTML='<h2>'+selected[1]+' '+selected[2]+'</h2><p id="description"></p><div class="actions" id="actions"></div><div id="extra"></div><div class="log"><strong>آخر لحظاتنا</strong>'+state.log.slice(0,5).map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>';
