@@ -87,12 +87,12 @@ if(el('locationViewer')){
   const freshness=Date.now()-Date.parse(s.last_seen);
   const live=s.status==='live'&&Number.isFinite(freshness)&&freshness<=120000;
   const offline=s.status==='offline'||(s.status==='live'&&!live);
-  const states={active:'هاتف عاصم نشط وغير مقفل',locked:'شاشة عاصم مضاءة والهاتف مقفل',idle:'هاتف عاصم في وضع الخمول'};
+  const states={active:'شاشة عاصم مفتوحة — النشاط غير معروف',recent:'عاصم نشط مؤخرا',open_idle:'الشاشة مفتوحة — بدون نشاط ملحوظ',open_unknown:'الشاشة مفتوحة — النشاط غير معروف',locked:'شاشة عاصم مضاءة والهاتف مقفل',idle:'هاتف عاصم في وضع الخمول'};
   el('phoneState').textContent=live?(states[s.screen_state]||'حالة الهاتف غير معروفة'):offline?'هاتف عاصم غير متصل بالمشاركة':'مشاركة حالة الهاتف غير متاحة حاليا';
   el('phoneDot').dataset.state=live?s.screen_state:'offline';
   el('phoneBattery').textContent=live&&Number.isInteger(s.battery)?'🔋 '+s.battery.toLocaleString('ar-JO')+'٪':'';
   el('phoneCharge').textContent=live&&typeof s.plugged==='boolean'?(s.plugged?'الهاتف متصل بالشاحن ⚡':'الهاتف غير متصل بالشاحن'):'';
-  el('phoneActive').textContent=(live||offline)&&s.last_active?'آخر رصد للهاتف نشطا: '+stamp(s.last_active):'';
+  el('phoneActive').textContent=(live||offline)&&s.last_active?'آخر نشاط ملحوظ: '+stamp(s.last_active):'';
   el('phoneSeen').textContent=(live||offline)&&s.last_seen?'آخر اتصال: '+stamp(s.last_seen):'';
   phone.hidden=false;
  }

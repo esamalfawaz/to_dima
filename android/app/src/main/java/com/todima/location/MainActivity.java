@@ -6,12 +6,13 @@ import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.*;
+import android.provider.Settings;
 import android.text.InputType;
 import android.view.*;
 import android.widget.*;
 
 public class MainActivity extends Activity {
- EditText token; TextView status; Button start,stop;
+ EditText token; TextView status,usageStatus; Button start,stop;
  Handler handler = new Handler(Looper.getMainLooper());
  Runnable poll = new Runnable(){ public void run(){refresh();handler.postDelayed(this,1000);} };
  int wine=Color.rgb(84,28,46);
@@ -25,12 +26,16 @@ public class MainActivity extends Activity {
  box.addView(text("افتح إدارة موقع ديما وأنشئ رمز تطبيقك. الصق الرمز هنا فقط. هذا الرمز خاص فيك، لا ترسله لأي شخص.",16));
  Button admin=button("فتح إدارة الموقع");box.addView(admin);admin.setOnClickListener(v->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://esamalfawaz.github.io/to_dima/admin.html"))));
  token=new EditText(this); token.setSingleLine(true);token.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);token.setHint("رمز تطبيق عاصم");token.setSaveEnabled(false);box.addView(token);
- box.addView(text("عند تفعيل المشاركة، يرسل التطبيق موقعك وحالة الشاشة والقفل ونسبة البطارية والاتصال بالشاحن وآخر وقت رصدت فيه الشاشة نشطة. يعمل مع إشعار ظاهر ويمكنك إيقاف المشاركة من الإشعار أو الإدارة. لا يقرأ رسائلك أو التطبيقات التي تستخدمها.",15));
+ box.addView(text("عند تفعيل المشاركة، يرسل التطبيق موقعك وحالة الشاشة والقفل ونسبة البطارية والاتصال بالشاحن وآخر نشاط ملحوظ عند تفعيل إذن الوصول إلى بيانات الاستخدام. يعمل مع إشعار ظاهر ويمكنك إيقاف المشاركة من الإشعار أو الإدارة. لا يقرأ الرسائل ولا يرسل أسماء التطبيقات أو سجلها.",15));
+ box.addView(text("تمييز النشاط عن خمول الشاشة المفتوحة (اختياري): يحتاج إذن الوصول إلى بيانات الاستخدام. يتم تقدير النشاط خلال آخر دقيقة من أحداث أندرويد، وليس من كل لمسة.",15));
+ usageStatus=text("",15);box.addView(usageStatus);
+ Button usage=button("إعدادات إذن الوصول إلى بيانات الاستخدام");box.addView(usage);
+ usage.setOnClickListener(v->{try{startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS));}catch(Exception e){status.setText("افتح الإعدادات ثم الوصول الخاص للتطبيقات ثم الوصول إلى بيانات الاستخدام.");}});
  start=button("تفعيل مشاركة موقعي وحالة هاتفي");stop=button("إيقاف المشاركة");box.addView(start);box.addView(stop);
  status=text("",16);box.addView(status);start.setOnClickListener(v->begin());stop.setOnClickListener(v->{if(LocationService.running)startService(new Intent(this,LocationService.class).setAction("stop"));});
  refresh();
  }
- void refresh(){boolean on=LocationService.running;start.setEnabled(!on);stop.setEnabled(on);token.setEnabled(!on);status.setText(LocationService.status);}
+ void refresh(){boolean on=LocationService.running;start.setEnabled(!on);stop.setEnabled(on);token.setEnabled(!on);status.setText(LocationService.status);if(usageStatus!=null)usageStatus.setText(LocationService.hasUsageAccess(this)?"إذن تقدير النشاط مفعّل ✓":"إذن تقدير النشاط غير مفعّل — ستظهر حالة الشاشة فقط");}
  boolean has(String p){return checkSelfPermission(p)==PackageManager.PERMISSION_GRANTED;}
  void begin(){
  String k=token.getText().toString().trim().toLowerCase(java.util.Locale.ROOT);

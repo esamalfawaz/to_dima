@@ -1,5 +1,7 @@
 package com.todima.location;
 import android.app.*;
+import android.app.usage.UsageStatsManager;
+import android.app.usage.UsageEvents;
 import android.content.*;
 import android.content.pm.ServiceInfo;
 import android.location.*;
@@ -13,12 +15,17 @@ import java.util.concurrent.*;
 public class LocationService extends Service implements LocationListener {
  static volatile boolean running=false; static volatile String status="المشاركة متوقفة";
  static final String ENDPOINT="https://fpbjfiaptjdtjbdotjdj.supabase.co/rest/v1/rpc/dima_location_native";
- static final String PHONE_ENDPOINT="https://fpbjfiaptjdtjbdotjdj.supabase.co/rest/v1/rpc/dima_location_phone";
+ static final String PHONE_ENDPOINT="https://fpbjfiaptjdtjbdotjdj.supabase.co/rest/v1/rpc/dima_location_phone_v2";
  static final String API_KEY="sb_publishable_IN0yPuNLotTvokSzL8F14w_i4kFc-mL";
  final Handler handler=new Handler(Looper.getMainLooper());
  final ExecutorService worker=Executors.newSingleThreadExecutor();
  LocationManager locations; Location latest; String key; boolean busy=false,stopping=false;
  boolean receiverRegistered=false;
+ long sessionStartedAt;
+ static final int IDLE_SECONDS=60;
+ static boolean hasUsageAccess(Context context){
+  try { AppOpsManager ops=context.getSystemService(AppOpsManager.class);return ops.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,android.os.Process.myUid(),context.getPackageName())==AppOpsManager.MODE_ALLOWED; }catch(Exception e){return false;}
+ }
  final BroadcastReceiver changes=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){publish();}};
  Runnable tick=new Runnable(){public void run(){ if(!running||stopping)return;publish();handler.postDelayed(this,25000); }};
  Notification notice(String text){
@@ -35,7 +42,7 @@ public class LocationService extends Service implements LocationListener {
  if(running)return START_NOT_STICKY;
  String candidate=i.getStringExtra("key");
  if(candidate==null||!candidate.matches("[0-9a-f]{64}")){stopSelf();return START_NOT_STICKY;}
- key=candidate;running=true;stopping=false;status="بانتظار تحديد موقعك";
+ key=candidate;sessionStartedAt=System.currentTimeMillis();running=true;stopping=false;status="بانتظار تحديد موقعك";
  try{
  if(Build.VERSION.SDK_INT>=29)startForeground(8,notice(status),ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION); else startForeground(8,notice(status));
  boolean registered=false;
@@ -59,7 +66,7 @@ public class LocationService extends Service implements LocationListener {
  Location p=latest;
  if(p!=null&&SystemClock.elapsedRealtimeNanos()-p.getElapsedRealtimeNanos()>90000000000L)p=null;
  final Location fresh=p;
- final String screen=screenState();
+ final long sessionStart=sessionStartedAt;
  Intent batteryIntent=registerReceiver(null,new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
  int level=batteryIntent==null?-1:batteryIntent.getIntExtra(BatteryManager.EXTRA_LEVEL,-1);
  int scale=batteryIntent==null?-1:batteryIntent.getIntExtra(BatteryManager.EXTRA_SCALE,-1);
@@ -68,23 +75,46 @@ public class LocationService extends Service implements LocationListener {
  final Boolean plugged=power<0?null:power!=0;
  busy=true;String k=key;
  worker.execute(()->{
-  String result=rpc("phone",k,fresh,screen,battery,plugged);
+  ActivitySample sample=screenState(sessionStart);
+  String result=rpc("phone",k,fresh,sample,battery,plugged);
   handler.post(()->{busy=false;if(stopping||!running)return;if("ok".equals(result))message("آخر تحديث: "+java.text.DateFormat.getTimeInstance().format(new java.util.Date()));else if("invalid".equals(result))finishShare(false,"انتهى الربط؛ أنشئ رمز تطبيق جديد");else message("انقطع الاتصال، جاري المحاولة");});
  });
  }
- String screenState(){
- PowerManager pm=getSystemService(PowerManager.class);
- KeyguardManager km=getSystemService(KeyguardManager.class);
- if(!pm.isInteractive())return "idle";
- return km.isKeyguardLocked()?"locked":"active";
+ static final class ActivitySample{
+  final String state; final boolean available; final Integer ageSeconds;
+  ActivitySample(String s,boolean a,Integer age){state=s;available=a;ageSeconds=age;}
+ }
+ ActivitySample screenState(long sessionStart){
+  PowerManager pm=getSystemService(PowerManager.class);
+  KeyguardManager km=getSystemService(KeyguardManager.class);
+  String base=!pm.isInteractive()?"idle":km.isKeyguardLocked()?"locked":"open_unknown";
+  if(!hasUsageAccess(this))return new ActivitySample(base,false,null);
+  try{
+   long now=System.currentTimeMillis(), since=Math.max(sessionStart,now-300000L), last=0;
+   UsageStatsManager usage=getSystemService(UsageStatsManager.class);
+   UsageEvents events=usage.queryEvents(Math.min(since,now),now+1);
+   if(events==null)return new ActivitySample(base,false,null);
+   UsageEvents.Event event=new UsageEvents.Event();
+   while(events.hasNextEvent()){
+    if(!events.getNextEvent(event))break;
+    int type=event.getEventType();
+    // Only event types and timestamps are used. Package/class names are never read or sent.
+    if(type==UsageEvents.Event.USER_INTERACTION || type==UsageEvents.Event.MOVE_TO_FOREGROUND || (Build.VERSION.SDK_INT>=28&&type==UsageEvents.Event.KEYGUARD_HIDDEN)){
+     long t=event.getTimeStamp();if(t>=since&&t<=now)last=Math.max(last,t);
+    }
+   }
+   Integer age=last==0?null:(int)((now-last)/1000L);
+   if("open_unknown".equals(base))base=age!=null&&age<IDLE_SECONDS?"recent":"open_idle";
+   return new ActivitySample(base,true,age);
+  }catch(Exception e){return new ActivitySample(base,false,null);}
  }
  String rpc(String action,String credential,Location p){return rpc(action,credential,p,null,null,null);}
- String rpc(String action,String credential,Location p,String screen,Integer battery,Boolean plugged){
+ String rpc(String action,String credential,Location p,ActivitySample sample,Integer battery,Boolean plugged){
  HttpURLConnection connection=null;
  try{
  boolean phone="phone".equals(action);
  JSONObject body=new JSONObject().put("credential",credential);
- if(phone){body.put("screen_state",screen);body.put("battery",battery==null?JSONObject.NULL:battery);body.put("plugged",plugged==null?JSONObject.NULL:plugged);}
+ if(phone){body.put("screen_state",sample.state);body.put("activity_available",sample.available);body.put("activity_age_seconds",sample.ageSeconds==null?JSONObject.NULL:sample.ageSeconds);body.put("battery",battery==null?JSONObject.NULL:battery);body.put("plugged",plugged==null?JSONObject.NULL:plugged);}
  else body.put("action",action);
  if(p!=null){body.put("latitude",p.getLatitude()).put("longitude",p.getLongitude()).put("metres",Math.max(0,p.getAccuracy()));}
  connection=(HttpURLConnection)new URL(phone?PHONE_ENDPOINT:ENDPOINT).openConnection();connection.setConnectTimeout(10000);connection.setReadTimeout(10000);connection.setRequestMethod("POST");connection.setRequestProperty("apikey",API_KEY);connection.setRequestProperty("Content-Type","application/json");connection.setDoOutput(true);
