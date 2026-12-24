@@ -18,6 +18,6 @@
  document.getElementById('backHome').href='admin.html';document.getElementById('backHome').textContent='العودة للإدارة';
  }else window.HOME_PLAYER='dima';
  gate.hidden=true;game.hidden=false;tabs.hidden=false;
- await load('home.js?v=4');await load('home3d.js?v=3');
+ await load('home.js?v=5');await load('home3d.js?v=4');
  }catch(e){deny(e.message||'تعذر فتح اللعبة. حاول مرة ثانية.')}
 })();
