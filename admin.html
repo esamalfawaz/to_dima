@@ -95,8 +95,9 @@
 <section class="location-card" id="locationAdmin" aria-labelledby="locationAdminTitle">
  <div class="location-header"><h2 id="locationAdminTitle">اطمني علي ♡</h2><button id="locationAdminOpen" type="button" aria-expanded="false" aria-controls="locationAdminBody">إدارة مشاركة موقعي</button></div>
  <div id="locationAdminBody" hidden>
-  <p>اربط جهاز ديما برمز مؤقت ترسله إلها على الخاص. ما رح يطلع موقعك لأي زائر غير الجهاز المربوط.</p>
-  <div class="location-actions"><button type="button" id="locationGenerate">إنشاء رمز ربط</button><button type="button" id="locationRevoke" class="location-secondary">إلغاء الربط</button></div>
+  <p>اربط لغاية جهازين لديما، لكل جهاز رمز مؤقت مستقل. الجهاز الجديد ما بلغي ربط الجهاز السابق.</p>
+  <div class="location-actions"><button type="button" id="locationGenerate">إنشاء رمز ربط</button><button type="button" id="locationRevoke" class="location-secondary">إلغاء جميع الأجهزة</button></div>
+  <div id="locationDevices" aria-live="polite"></div>
   <div id="locationCodeBox" hidden><label>رمز لمرة واحدة — صالح ١٠ دقائق</label><code id="locationCode" dir="ltr"></code><div class="location-actions"><button id="locationCopy" type="button" class="location-secondary">نسخ الرمز</button></div></div>
   <p>المشاركة بإذنك فقط، أثناء عمل التطبيق. ينتهي عرض الموقع بعد دقيقتين من آخر تحديث.</p>
   <div class="location-actions"><button type="button" id="locationStart" disabled>مشاركة موقعي الآن</button><button type="button" id="locationStop" class="location-secondary">إيقاف المشاركة</button><button type="button" id="locationRefresh" class="location-secondary">تحديث حالة الربط</button></div>
@@ -142,6 +143,6 @@
     </section>
   </main>
   <script defer src="asem-install.js"></script>
-  <script defer src="location-share.js?v=3"></script>
+  <script defer src="location-share.js?v=6"></script>
 </body>
 </html>
