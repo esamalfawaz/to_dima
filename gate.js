@@ -1,7 +1,7 @@
 'use strict';
 (async()=>{
  const cfg=self.RELEASE_CONFIG,status=document.getElementById('status'),button=document.getElementById('google'),logout=document.getElementById('logout');
- const scope=new URL(cfg.scopePath,location.origin),allowed=new Set(['','index.html','admin.html','access.html','asem.html','cinema.html','diary.html','home.html','knowledge.html','letters.html','our-dream.html','private-calendar.html']);
+ const scope=new URL(cfg.scopePath,location.origin),allowed=new Set(['','index.html','admin.html','access.html','asem.html','cinema.html','diary.html','home.html','knowledge.html','fun.html','letters.html','our-dream.html','private-calendar.html']);
  const RETRY='private-release-retry-v1',FLOW='private-release-google-flow-v1',OLD_FLOW='dima-google-flow-v1',TAB='dima-private-tab-session-v1';
  function validPath(url){const u=new URL(url,scope);const name=u.pathname.startsWith(scope.pathname)?u.pathname.slice(scope.pathname.length):null;return u.origin===scope.origin&&allowed.has(name)?u:null;}
  function safeTarget(url){const u=validPath(url);if(!u)return new URL('',scope);const v=new URL(u.pathname,scope);if(u.searchParams.get('preview')==='asem'){v.searchParams.set('preview','asem');v.searchParams.set('from','site');if(u.pathname.endsWith('/private-calendar.html')&&u.searchParams.get('demoRole')==='viewer')v.searchParams.set('demoRole','viewer')}if(u.pathname.endsWith('/cinema.html')&&/^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get('v')||''))v.searchParams.set('v',u.searchParams.get('v'));if(['#cinemaChat','#locationViewer','#shareVisit'].includes(u.hash))v.hash=u.hash;return v;}
