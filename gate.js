@@ -4,17 +4,19 @@
  const scope=new URL(cfg.scopePath,location.origin),allowed=new Set(['','index.html','admin.html','access.html','asem.html','cinema.html','diary.html','home.html','knowledge.html','letters.html','our-dream.html','private-calendar.html']);
  const RETRY='private-release-retry-v1',FLOW='private-release-google-flow-v1',OLD_FLOW='dima-google-flow-v1',TAB='dima-private-tab-session-v1';
  function validPath(url){const u=new URL(url,scope);const name=u.pathname.startsWith(scope.pathname)?u.pathname.slice(scope.pathname.length):null;return u.origin===scope.origin&&allowed.has(name)?u:null;}
- function safeTarget(url){const u=validPath(url);if(!u)return new URL('',scope);const v=new URL(u.pathname,scope);if(u.searchParams.get('preview')==='asem'){v.searchParams.set('preview','asem');v.searchParams.set('from','site')}return v;}
+ function safeTarget(url){const u=validPath(url);if(!u)return new URL('',scope);const v=new URL(u.pathname,scope);if(u.searchParams.get('preview')==='asem'){v.searchParams.set('preview','asem');v.searchParams.set('from','site');if(u.pathname.endsWith('/private-calendar.html')&&u.searchParams.get('demoRole')==='viewer')v.searchParams.set('demoRole','viewer')}if(u.pathname.endsWith('/cinema.html')&&/^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get('v')||''))v.searchParams.set('v',u.searchParams.get('v'));if(['#cinemaChat','#locationViewer','#shareVisit'].includes(u.hash))v.hash=u.hash;return v;}
  function fail(msg){status.textContent=msg;button.disabled=false;}
  if(window.top!==window.self||location.origin!==cfg.allowedOrigin){button.hidden=true;fail('المحتوى مغلق.');return;}
  if(!navigator.serviceWorker||!window.supabase){button.hidden=true;fail('يلزم متصفح يدعم الحماية.');return;}
  const db=window.supabase.createClient(cfg.base,cfg.anonKey,{auth:{flowType:'pkce',detectSessionInUrl:false,persistSession:true,autoRefreshToken:true,storageKey:cfg.storageKey}});
  const reg=await navigator.serviceWorker.register(new URL('sw.js',scope),{scope:scope.pathname,updateViaCache:'none'});try{await reg.update()}catch(_){}await navigator.serviceWorker.ready;
- function controller(){if(navigator.serviceWorker.controller)return Promise.resolve(navigator.serviceWorker.controller);return new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('controller timeout')),7000);navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(timer);resolve(navigator.serviceWorker.controller)},{once:true});});}
- async function workerMessage(data){const sw=await controller(),ch=new MessageChannel();return await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('worker timeout')),6500);ch.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data)};sw.postMessage(data,[ch.port2]);});}
+ function askWorker(sw,data,ms=6500){return new Promise((resolve,reject)=>{const ch=new MessageChannel(),timer=setTimeout(()=>{ch.port1.close();reject(Error('worker timeout'))},ms);ch.port1.onmessage=e=>{clearTimeout(timer);ch.port1.close();resolve(e.data)};try{sw.postMessage(data,[ch.port2])}catch(error){clearTimeout(timer);ch.port1.close();reject(error)}})}
+ async function controller(){const deadline=Date.now()+18000;while(Date.now()<deadline){const sw=navigator.serviceWorker.controller;if(sw){try{const reply=await askWorker(sw,{type:'HELLO'},1200);if(reply?.ok&&reply.release===cfg.release)return sw;}catch(_){}}await new Promise(r=>setTimeout(r,350));}throw Error('current protection worker not activated');}
+ async function workerMessage(data){return askWorker(await controller(),data);}
+
  const here=new URL(location.href),callback=here.pathname===new URL('access.html',scope).pathname&&(here.searchParams.has('code')||here.searchParams.has('error'));
  let target=safeTarget(here);if(here.pathname.endsWith('/access.html')&&!callback){const n=here.searchParams.get('next');target=n&&allowed.has(n)&&n!=='access.html'?safeTarget(n+(here.searchParams.get('preview')==='asem'?'?preview=asem':'')):new URL('',scope);}
- function saveFlow(){sessionStorage.setItem(FLOW,JSON.stringify({when:Date.now(),target:target.pathname+target.search}));}
+ function saveFlow(){sessionStorage.setItem(FLOW,JSON.stringify({when:Date.now(),target:target.pathname+target.search+target.hash}));}
  if(callback){let flow;try{flow=JSON.parse(sessionStorage.getItem(FLOW)||'null')}catch(_){}if(flow?.when&&Date.now()-flow.when>=0&&Date.now()-flow.when<1800000)target=safeTarget(flow.target);else{try{const old=JSON.parse(sessionStorage.getItem(OLD_FLOW)||'null');if(old?.when&&Date.now()-old.when>=0&&Date.now()-old.when<1800000)target=safeTarget((allowed.has(old.next)?old.next:'index.html')+(old.preview?'?preview=asem':''));}catch(_){target=new URL('',scope)}}}
  function clearTab(){sessionStorage.removeItem(TAB);sessionStorage.removeItem(RETRY);sessionStorage.removeItem(FLOW);sessionStorage.removeItem(OLD_FLOW);}
  async function lock(){clearTab();try{await workerMessage({type:'CLEAR'})}catch(_){}}
@@ -30,7 +32,7 @@
  if(m.seat==='asem'&&(file===''||file==='index.html')&&!target.searchParams.has('preview'))target=new URL('admin.html',scope);
  location.replace(target.href);
  }
- button.addEventListener('click',()=>{status.textContent='سجّل الدخول بالموقع الحالي ثم ارجع لهذه الصفحة التجريبية.';location.assign('https://esamalfawaz.github.io/to_dima/access.html');});
+ button.addEventListener('click',async()=>{button.disabled=true;status.textContent='جارٍ التحقق…';try{await lock();saveFlow();const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('access.html',scope).href,queryParams:{prompt:'select_account'}}});if(error)throw error;}catch(_){fail('تعذر فتح تسجيل الدخول. حاولي مجددًا.');}});
  logout.addEventListener('click',async()=>{await lock();try{await db.auth.signOut({scope:'local'})}finally{location.replace(scope.href)}});
  navigator.serviceWorker.addEventListener('message',async e=>{if(e.data?.type==='LOGOUT_SIGNAL'){clearTab();try{await db.auth.signOut({scope:'local'})}catch(_){}location.replace(scope.href)}});
  try{
