@@ -1,0 +1,2 @@
+body{margin:0;background:#f7eddd;color:#452c3b;font:18px system-ui}main{max-width:35rem;margin:7vh auto;padding:2rem}form{display:grid;gap:1rem}button,select{font:inherit;padding:.6rem;min-height:44px}button{background:#68304a;border:1px solid #aa8051;border-radius:7px;color:#fff}#status{min-height:1.5em}
+button{display:block;width:100%;margin:.8rem 0}p{line-height:1.8}#localNotice{font-size:.85rem;opacity:.6}
