@@ -37,3 +37,5 @@ self.addEventListener('fetch',event=>{const u=new URL(event.request.url);let n=s
 // Release content revision: royal-residences-v2 plus explicit visit date filter.
 
 // Release revision: explicit manager preview link.
+
+// Release revision: open memorable dates in manager preview.
