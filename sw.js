@@ -33,3 +33,5 @@ async function protectedFetch(request,name){const nav=request.mode==='navigate',
 self.addEventListener('fetch',event=>{const u=new URL(event.request.url);let n=scopePath(u);if(n===null||event.request.method!=='GET')return;if(!permittedHost()){if(event.request.mode==='navigate')event.respondWith(locked(true));return;}if(n.startsWith('_sealed/')||PUBLIC.has(n))return;if(n==='access.html'&&(u.searchParams.has('code')||u.searchParams.has('error'))){clearAuth();event.respondWith(locked(true));return;}if(n==='')n='index.html';event.respondWith(protectedFetch(event.request,n));});
 
 // Release content revision: garden-of-joy-v1; reload manifest on worker update.
+
+// Release content revision: royal-residences-v2 plus explicit visit date filter.
