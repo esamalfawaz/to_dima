@@ -11,11 +11,13 @@
 
  if(native)return;
  const splash=document.getElementById('diwan-loading');if(!splash)return;
- let timeout=0;
- function hide(){clearTimeout(timeout);splash.hidden=true;}
- function show(){clearTimeout(timeout);splash.hidden=false;timeout=setTimeout(hide,5000);}
+ let timeout=0,finishTimer=0,shownAt=0;
+ const minDisplay=2000;
+ function hideNow(){clearTimeout(timeout);clearTimeout(finishTimer);splash.hidden=true;shownAt=0;}
+ function hide(){clearTimeout(finishTimer);if(splash.hidden)return;const remaining=Math.max(0,minDisplay-(Date.now()-shownAt));if(remaining)finishTimer=setTimeout(hideNow,remaining);else hideNow();}
+ function show(){clearTimeout(timeout);clearTimeout(finishTimer);shownAt=Date.now();splash.hidden=false;timeout=setTimeout(hideNow,5000);}
  show();
  if(document.readyState==='complete')hide();else window.addEventListener('load',hide,{once:true});
- window.addEventListener('pageshow',e=>{if(e.persisted)hide()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)hideNow()});
  document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||a.download||a.target&&a.target!=='_self'||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;let u;try{u=new URL(a.href,location.href)}catch(_){return}if(u.origin===location.origin&&u.pathname.startsWith('/to_dima/')&&(u.pathname!==location.pathname||u.search!==location.search)){setTimeout(()=>{if(!e.defaultPrevented)show()},0);}},false);
 })();
