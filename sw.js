@@ -52,3 +52,5 @@ self.addEventListener('fetch',event=>{const u=new URL(event.request.url);let n=s
 // 2027 New Year celebration: authenticated, temporary and isolated from other sites.
 
 // 2027 seasonal animation stylesheet remains authenticated under the existing CSP.
+
+// 2027 expanded seven-rose garden, butterfly passage and finale; refresh protected manifest.
