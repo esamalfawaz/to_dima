@@ -3,10 +3,12 @@
  const cfg=self.RELEASE_CONFIG,status=document.getElementById('status'),button=document.getElementById('google'),logout=document.getElementById('logout');
  const scope=new URL(cfg.scopePath,location.origin),allowed=new Set(['','index.html','admin.html','access.html','asem.html','cinema.html','diary.html','home.html','knowledge.html','fun.html','letters.html','our-dream.html','private-calendar.html']);
  const nativeApp=/\bAsemDiwanNative\/2\b/.test(navigator.userAgent);
+ if(nativeApp){button.hidden=true;document.title='ديوان عاصم';status.textContent='جاري فتح الديوان…';}
+ let nativeForm=null;
  const RETRY='private-release-retry-v1',FLOW='private-release-google-flow-v1',OLD_FLOW='dima-google-flow-v1',TAB='dima-private-tab-session-v1';
  function validPath(url){const u=new URL(url,scope);const name=u.pathname.startsWith(scope.pathname)?u.pathname.slice(scope.pathname.length):null;return u.origin===scope.origin&&allowed.has(name)?u:null;}
  function safeTarget(url){const u=validPath(url);if(!u)return new URL('',scope);const v=new URL(u.pathname,scope);if(u.searchParams.get('preview')==='asem'){v.searchParams.set('preview','asem');v.searchParams.set('from','site');if(u.pathname.endsWith('/private-calendar.html')&&u.searchParams.get('demoRole')==='viewer')v.searchParams.set('demoRole','viewer')}if(u.pathname.endsWith('/cinema.html')&&/^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get('v')||''))v.searchParams.set('v',u.searchParams.get('v'));if(['#cinemaChat','#locationViewer','#shareVisit'].includes(u.hash))v.hash=u.hash;return v;}
- function fail(msg){status.textContent=msg;button.disabled=false;}
+ function fail(msg){status.textContent=msg;button.disabled=false;if(nativeForm)nativeForm.hidden=false;}
  if(window.top!==window.self||location.origin!==cfg.allowedOrigin){button.hidden=true;fail('المحتوى مغلق.');return;}
  if(!navigator.serviceWorker||!window.supabase){button.hidden=true;fail('يلزم متصفح يدعم الحماية.');return;}
  const db=window.supabase.createClient(cfg.base,cfg.anonKey,{auth:{flowType:'pkce',detectSessionInUrl:false,persistSession:true,autoRefreshToken:true,storageKey:cfg.storageKey}});
@@ -22,8 +24,8 @@
  function clearTab(){sessionStorage.removeItem(TAB);sessionStorage.removeItem(RETRY);sessionStorage.removeItem(FLOW);sessionStorage.removeItem(OLD_FLOW);}
  async function lock(){clearTab();try{await workerMessage({type:'CLEAR'})}catch(_){}}
  async function unlock(session){if(!session?.access_token||!session.user?.id)throw Error('no session');
- const actual=await db.auth.getUser(session.access_token);if(actual.error||actual.data?.user?.id!==session.user.id)throw Error('identity verification failed');
- const resp=await fetch(cfg.base+'/rest/v1/cinema_chat_members_v1?select=user_id,seat&user_id=eq.'+encodeURIComponent(session.user.id),{headers:{apikey:cfg.anonKey,Authorization:'Bearer '+session.access_token},cache:'no-store',redirect:'error',credentials:'omit'});
+ if(nativeForm){nativeForm.hidden=true;status.textContent='جاري استعادة جلستك…';}
+ const [actual,resp]=await Promise.all([db.auth.getUser(session.access_token),fetch(cfg.base+'/rest/v1/cinema_chat_members_v1?select=user_id,seat&user_id=eq.'+encodeURIComponent(session.user.id),{headers:{apikey:cfg.anonKey,Authorization:'Bearer '+session.access_token},cache:'no-store',redirect:'error',credentials:'omit'})]);if(actual.error||actual.data?.user?.id!==session.user.id)throw Error('identity verification failed');
  if(!resp.ok)throw Error('member verification failed');const rows=await resp.json(),m=rows.find(x=>x.user_id===session.user.id&&['dima','asem'].includes(x.seat));if(!m||(nativeApp&&m.seat!=='asem'))throw Error('not approved');
  const expires=Math.min(Number(session.expires_at)*1000,Date.now()+3600000);if(!(expires>Date.now()+5000))throw Error('expired');
  const result=await workerMessage({type:'AUTH',token:session.access_token});if(!result?.ok||result.seat!==m.seat)throw Error('asset permission denied');
@@ -41,7 +43,7 @@
    const main=document.querySelector('main'), heading=main.querySelector('h1'), intro=main.querySelector('p');
    heading.textContent='ديوان عاصم';intro.textContent='مساحتك الخاصة .. سجل دخولك بالبريد المعتمد ورمز التحقق.';
    button.hidden=true;
-   const form=document.createElement('form');form.id='nativeOtp';form.autocomplete='off';
+   const form=document.createElement('form');form.id='nativeOtp';form.autocomplete='off';form.hidden=true;nativeForm=form;
    const emailLabel=document.createElement('label');emailLabel.textContent='بريدك الالكتروني';emailLabel.htmlFor='nativeEmail';
    const email=document.createElement('input');email.id='nativeEmail';email.type='email';email.required=true;email.autocomplete='email';email.dir='ltr';email.placeholder='name@example.com';
    const request=document.createElement('button');request.type='button';request.textContent='ارسال رمز الدخول';
@@ -68,7 +70,7 @@
      verifying=true;requestState();verify.disabled=true;status.textContent='جاري التحقق…';
      try{const result=await db.auth.verifyOtp({email:sentEmail,token,type:'email'});if(result.error)throw result.error;
        code.value='';target=safeTarget('admin.html');await unlock(result.data.session);
-     }catch(error){await lock();try{await db.auth.signOut({scope:'local'})}catch(_){}status.textContent='الرمز غير صحيح أو انتهت صلاحيته أو الحساب غير مصرح له. حاول مرة ثانية.';}
+     }catch(error){await lock();try{await db.auth.signOut({scope:'local'})}catch(_){}fail('الرمز غير صحيح أو انتهت صلاحيته أو الحساب غير مصرح له. حاول مرة ثانية.');}
      finally{verifying=false;verify.disabled=false;requestState();}
    });
  }
@@ -79,6 +81,6 @@
  navigator.serviceWorker.addEventListener('message',async e=>{if(e.data?.type==='LOGOUT_SIGNAL'){clearTab();try{await db.auth.signOut({scope:'local'})}catch(_){}location.replace(scope.href)}});
  try{
    if(callback){await workerMessage({type:'CLEAR'});sessionStorage.removeItem(RETRY);if(here.searchParams.has('error')||!here.searchParams.get('code'))throw Error('OAuth callback failed');const r=await db.auth.exchangeCodeForSession(here.searchParams.get('code'));if(r.error)throw r.error;await unlock(r.data.session);}
-   else{const r=await db.auth.getSession();const previous=sessionStorage.getItem(RETRY);if(r.data?.session){logout.hidden=false;if(previous&&(!nativeApp||(Date.now()-Number(previous)>=0&&Date.now()-Number(previous)<15000))){sessionStorage.removeItem(RETRY);fail(nativeApp?'تعذر فتح الديوان مؤقتا. أعد فتح التطبيق أو سجل الدخول مجددا.':'تعذر فتح المحتوى المحمي. اضغطي للدخول مجددًا.');return;}await unlock(r.data.session);}}
+   else{const r=await db.auth.getSession();const previous=sessionStorage.getItem(RETRY);if(r.data?.session){logout.hidden=false;if(previous&&(!nativeApp||(Date.now()-Number(previous)>=0&&Date.now()-Number(previous)<15000))){sessionStorage.removeItem(RETRY);fail(nativeApp?'تعذر فتح الديوان مؤقتا. أعد فتح التطبيق أو سجل الدخول مجددا.':'تعذر فتح المحتوى المحمي. اضغطي للدخول مجددًا.');return;}await unlock(r.data.session);}else if(nativeForm){nativeForm.hidden=false;status.textContent='سجل دخولك بالبريد المعتمد.';}}
  }catch(_){await lock();fail('هذا الحساب غير مصرح له، أو انتهت الجلسة.');}
 })().catch(()=>{document.getElementById('status').textContent='تعذر تشغيل الحماية. المحتوى مغلق.';});
