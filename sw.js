@@ -5,7 +5,7 @@ let auth=null,epoch=0,manifest=null,manifestPending=null;
 // Only public ciphertext is cached in volatile worker memory; never decrypted responses, keys, or user data.
 const encryptedCache=new Map(),encryptedInflight=new Map();let encryptedBytes=0;const MAX_CACHE_BYTES=16*1024*1024,MAX_OBJECT_BYTES=3*1024*1024;
 const NO_STORE={'Cache-Control':'no-store, private, max-age=0','Pragma':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
-const PUBLIC=new Set(['diwan-royal-door.webp','diwan-royal-foyer.webp','diwan-wish-paper.webp','diwan-royal-gifts.webp','diwan-butterflies.webp','diwan-client.css','diwan-client.js','gate.js','gate.css','bootstrap.html','sw.js','release-config.js','supabase-sdk.js','sealed-manifest.json','404.html']);
+const PUBLIC=new Set(['diwan-royal-table.webp','diwan-royal-nook.webp','diwan-royal-door.webp','diwan-royal-foyer.webp','diwan-wish-paper.webp','diwan-royal-gifts.webp','diwan-butterflies.webp','diwan-client.css','diwan-client.js','gate.js','gate.css','bootstrap.html','sw.js','release-config.js','supabase-sdk.js','sealed-manifest.json','404.html']);
 const MIME=new Set(['text/html; charset=utf-8','text/javascript; charset=utf-8','text/css; charset=utf-8','application/manifest+json','application/json','image/webp','image/png','image/jpeg','image/svg+xml','image/gif','image/x-icon','font/woff','font/woff2','font/ttf','font/otf','audio/mpeg','audio/ogg','audio/wav','audio/mp4','video/mp4','video/webm','text/plain; charset=utf-8']);
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 const scopePath=u=>u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)?u.pathname.slice(SCOPE.pathname.length):null;

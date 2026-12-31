@@ -338,14 +338,18 @@
       "mime": "text/javascript; charset=utf-8"
     },
     "newyear-2027.js": {
-      "object": "b7fa4e594d2b44bd6c968d44bb05db8c.bin",
+      "object": "a11173e0b721dbfdc8866bb01a2c226a.bin",
       "mime": "text/javascript; charset=utf-8",
       "encoding": "base64"
     },
     "newyear-2027.css": {
-      "object": "bed5f1db94cdf78d7d48aa82bde71399.bin",
+      "object": "ea8cfbd06330981b64a7c06511b3f295.bin",
       "mime": "text/css; charset=utf-8",
       "encoding": "base64"
+    },
+    "diwan-hala-drawing.webp": {
+      "object": "1b7b4b57c3e3acff34399ff0c0f91c74.bin",
+      "mime": "image/webp"
     }
   }
 }
