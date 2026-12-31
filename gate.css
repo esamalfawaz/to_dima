@@ -2,3 +2,10 @@ body{margin:0;background:#f7eddd;color:#452c3b;font:18px system-ui}main{max-widt
 button{display:block;width:100%;margin:.8rem 0}p{line-height:1.8}#localNotice{font-size:.85rem;opacity:.6}
 
 [hidden]{display:none!important}
+
+#nativeOtp{display:grid;gap:.55rem;background:#fff9f0;border:1px solid #d5b78e;border-radius:18px;padding:1.1rem;margin:1.2rem 0;box-shadow:0 12px 30px #54273a12}
+#nativeOtp label{font-size:.96rem;color:#63334b;font-weight:700}
+#nativeOtp input{box-sizing:border-box;width:100%;min-height:48px;padding:.7rem;border:1px solid #c9a77d;background:#fffefd;border-radius:10px;color:#402635;font:inherit}
+#nativeOtp button{margin:.35rem 0;border-radius:12px;min-height:48px}
+#nativeOtp button:disabled{opacity:.55}
+#nativeOtp input:focus{outline:2px solid #9d677b;outline-offset:2px}
