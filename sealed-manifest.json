@@ -341,6 +341,11 @@
       "object": "f1164fe73ce5cd5ab54538e2c620d89e.bin",
       "mime": "text/javascript; charset=utf-8",
       "encoding": "base64"
+    },
+    "newyear-2027.css": {
+      "object": "aa17582e9d084990ba6940263136fb3f.bin",
+      "mime": "text/css; charset=utf-8",
+      "encoding": "base64"
     }
   }
 }
