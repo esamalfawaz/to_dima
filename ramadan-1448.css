@@ -100,3 +100,48 @@ html.ramadan-season :where(.rn-dialog,.rn-root) button:disabled{cursor:default}
 .rn-prayer-strip small{grid-column:1/-1;font-size:10px;color:#cbb492}
 @media(min-width:700px){.rn-menu a,.rn-menu button{min-height:180px}}
 @media(prefers-reduced-motion:reduce){.rn-menu :is(a,button):before{transition:none!important}}
+/* Ramadan-exclusive atmosphere: no fireworks, butterflies, or New Year controls. */
+html.ramadan-season :is(.ny27-fireworks,.ny27-atmosphere,.ny27-fx,.ny27-doorlight,.ny27-welcome-particle,.ny27-butterfly,.ny27-petal,.ny27-comet,#ny27-banner,#ny27-demo,#ny27-garden-nav,.diwan-butterfly){display:none!important;animation:none!important}
+html.ramadan-season :is(.ny27-arrive,.ny27-reveal,.ny27-garden-enter,.ny27-garden-select){animation:none!important}
+html.ramadan-season .rn-menu [data-scene="rose"]{--scene:url("ramadan-tile-rose.webp")}
+html.ramadan-season .rn-menu [data-scene="prayer"]{--scene:url("ramadan-tile-prayer.webp")}
+html.ramadan-season .rn-menu [data-scene="diary"]{--scene:url("ramadan-tile-diary.webp")}
+html.ramadan-season .rn-menu [data-scene="cinema"]{--scene:url("ramadan-tile-cinema.webp")}
+html.ramadan-season .rn-menu [data-scene="compass"]{--scene:url("ramadan-tile-compass.webp")}
+html.ramadan-season .rn-menu [data-scene="wax"]{--scene:url("ramadan-tile-wax.webp")}
+.rn-night-ambience{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;opacity:.7}
+.rn-live-fanous{position:absolute;top:-2px;width:42px;display:block;transform-origin:50% 0;animation:rn-lantern-sway 7s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px #f8c66d60)}
+.rn-live-fanous svg{display:block;width:100%;height:auto;overflow:visible}
+.rn-fanous-chain{stroke:#edd095;fill:none;stroke-width:1.3;stroke-dasharray:3 2}
+.rn-fanous-metal{fill:#c69641;stroke:#ffe8ad;stroke-width:1.5}
+.rn-fanous-edge{fill:none;stroke:#f8dca0;stroke-width:1.4}
+.rn-fanous-glass{fill:#ffc973;stroke:#d9ae58;stroke-width:1.1;animation:rn-lantern-glow 3.8s ease-in-out infinite alternate}
+@keyframes rn-lantern-sway{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+@keyframes rn-lantern-glow{0%{fill:#d9a34c;filter:drop-shadow(0 0 3px #ffc36f)}100%{fill:#fff0b0;filter:drop-shadow(0 0 8px #ffcf75)}}
+.rn-hanging-0{left:1%;animation-delay:-2s;top:-11px}.rn-hanging-1{right:1%;animation-delay:-1s;top:-18px}.rn-hanging-2{left:7%;top:-33px;width:30px;opacity:.6;animation-delay:-4s}.rn-hanging-3{right:8%;top:-36px;width:29px;opacity:.6;animation-delay:-3s}
+.rn-drifting-light{position:absolute;left:var(--x);top:var(--y);font-size:14px;font-style:normal;color:#ffe7aa;opacity:.38;text-shadow:0 0 9px #f8c671;animation:rn-drift var(--duration) ease-in-out var(--delay) infinite alternate}
+@keyframes rn-drift{0%{transform:translate(0,0);opacity:.14}50%{opacity:.65}100%{transform:translate(8px,-14px);opacity:.29}}
+.rn-loader-lamps{position:absolute;inset:0;pointer-events:none;z-index:3}
+.rn-loader-lamps .rn-live-fanous{width:clamp(66px,16vw,120px);top:0;filter:drop-shadow(0 0 12px #f9d17a)}
+.rn-loader-0{left:4%;animation-delay:-1s}.rn-loader-1{right:4%;animation-delay:-3s}.rn-loader-2{left:20%;top:-50px!important;width:clamp(45px,11vw,70px)!important;animation-delay:-4s}.rn-loader-3{right:20%;top:-45px!important;width:clamp(45px,11vw,70px)!important;animation-delay:-2s}
+.rn-touch-light{position:fixed;z-index:2147483500;pointer-events:none;color:#ffe8ab;font-style:normal;font-size:20px;text-shadow:0 0 8px #ffd177,0 0 16px #ffdc97;animation:rn-rise 1.15s ease-out var(--delay) forwards}
+@keyframes rn-rise{0%{opacity:.9;transform:scale(.6)}45%{opacity:1;transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.45)) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6)}}
+.rn-future-link{display:block;width:100%;margin:15px 0 0;padding:12px;border:1px solid #d8b97688;border-radius:15px;background:linear-gradient(100deg,#553243,#203f3d);color:#ffe8b7;font:inherit;cursor:pointer}
+.rn-prayer-corner{background:linear-gradient(145deg,#173f38f7,#102e33f5)!important}
+.rn-dua-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.rn-dua-button{font:inherit;font-weight:700;font-size:14px;color:#f5e5c8;background:linear-gradient(150deg,#285a50,#15362f);border:1px solid #c9a76c78;border-radius:19px 19px 9px 9px;padding:14px 7px;cursor:pointer}
+.rn-dua-button:before{content:"☾";display:block;color:#f7d59b;font-size:22px;line-height:1.1;margin-bottom:6px}
+.rn-wish-corner{background:linear-gradient(90deg,#301e29e8,#192c2ce5),url("ramadan-tile-wax.webp") center/cover!important}
+.rn-wish-input{width:100%;display:block;resize:vertical;padding:14px;border-radius:15px;margin:10px 0 12px;text-align:right;line-height:1.8;font:inherit;font-size:17px}
+.rn-wish-dialog .rn-button{margin:6px 4px}.rn-wish-dialog small{display:block;margin:6px 0}
+.rn-royal-welcome .rn-dialog-art{height:178px;background-image:linear-gradient(0deg,#2c2029,transparent 80%),url("ramadan-tile-wax.webp");background-position:center 40%}
+.rn-royal-welcome .rn-dialog-inner{background:linear-gradient(145deg,#fff0d5,#efd2ad);color:#4d2b27;border:1px solid #d7b47a;border-radius:22px;margin:0 12px 13px;padding:18px;text-align:right;box-shadow:0 12px 40px #0005}
+.rn-royal-welcome .rn-dialog-inner h2{text-align:center;color:#6a2932!important;text-shadow:none}
+.rn-royal-welcome .rn-dialog-inner .rn-eyebrow{text-align:center;color:#9c682c!important}
+.rn-royal-welcome .rn-dialog-inner p:not(.rn-eyebrow){color:#432622!important;line-height:2.05;font-size:17px}
+.rn-royal-welcome .rn-dialog-inner .rn-button{display:block;margin-inline:auto}
+.rn-dialog[open].rn-royal-welcome{animation:rn-welcome-paper .65s ease-out}
+@keyframes rn-welcome-paper{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+.rn-lantern.unlocked:hover,.rn-lantern.opened{box-shadow:0 0 16px #f4d59844,inset 0 0 14px #f1c97429;transition:box-shadow .3s}
+@media(max-width:520px){.rn-night-ambience{opacity:.4}.rn-live-fanous{width:31px}.rn-hanging-2,.rn-hanging-3{display:none}.rn-drifting-light{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.rn-night-ambience,.rn-loader-lamps,.rn-touch-light{display:none!important}.rn-royal-welcome,.rn-live-fanous,.rn-fanous-glass{animation:none!important}}
