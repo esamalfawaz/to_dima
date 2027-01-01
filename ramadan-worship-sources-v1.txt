@@ -1,0 +1,47 @@
+Quran: official Tanzil Quran Text Uthmani edition, 1.1. Source XML: https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=xml&marks=true&sajdah=true&tatweel=true&agree=true
+SHA256: e5c9e74f68c9db99db5140e0f85ce74515461be85767eb8e67a4ae0fd696816f
+Text verified against official text export, 114 surahs, 6236 ayat, separate basmala on 112 surahs. Text is unaltered.
+
+# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
+#====================================================================
+#
+#  Tanzil Quran Text (Uthmani, Version 1.1)
+#  Copyright (C) 2007-2027 Tanzil Project
+#  License: Creative Commons Attribution 3.0
+#
+#  This copy of the Quran text is carefully produced, highly 
+#  verified and continuously monitored by a group of specialists 
+#  at Tanzil Project.
+#
+#  TERMS OF USE:
+#
+#  - Permission is granted to copy and distribute verbatim copies 
+#    of this text, but CHANGING IT IS NOT ALLOWED.
+#
+#  - This Quran text can be used in any website or application, 
+#    provided that its source (Tanzil Project) is clearly indicated, 
+#    and a link is made to tanzil.net to enable users to keep
+#    track of changes.
+#
+#  - This copyright notice shall be included in all verbatim copies 
+#    of the text, and shall be reproduced appropriately in all files 
+#    derived from or containing substantial portion of this text.
+#
+#  Please check updates at: http://tanzil.net/updates/
+#
+#====================================================================
+
+Adhkar references (primary collections):
+https://sunnah.com/abudawud:5082
+https://sunnah.com/abudawud:5088
+https://sunnah.com/muslim:2692
+https://sunnah.com/abudawud:5068
+https://sunnah.com/muslim:2726a
+https://sunnah.com/muslim:591
+https://sunnah.com/muslim:596a
+https://sunnah.com/abudawud:1522
+https://sunnah.com/bukhari:5017
+https://sunnah.com/bukhari:2311
+https://sunnah.com/bukhari:6324
+https://sunnah.com/muslim:2715
+https://sunnah.com/bukhari:5362

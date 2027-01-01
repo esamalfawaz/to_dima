@@ -96,26 +96,110 @@
     markGreet(state.start);
     modal('اول رمضان النا ❤️','يا حبي العظيم ..\nاليوم اول رمضان النا واحنا سوا .. والله لو بقدر اتمنى امنية وحدة بهالشهر ما رح اتمنى اشي اغلى من انه ربنا يجمعني فيكي بالحلال. نفسي ييجي رمضان الجاي وانا اصحيكي عالسحور ببيتنا .. ونستنى اذان المغرب سوا .. وتقعدي جنبي بعد الافطار وتحكيلي عن يومك وانا اتطلع بعيونك واحمد الله انك حلالي.\nحبيبتي .. اذا تعبتي او ضاق صدرك من اي اشي تذكري انه في واحد بحبك من كل قلبه وبدعيلك بكل خير .. وبدي اضل سند الك بكل لحظة حلوة وصعبة.\nانتي من اجمل النعم اللي ربنا رزقني فيها .. يا رب يحفظلي قلبك وضحكتك ويكتب النا سنين طويلة من الحب والراحة والستر.\nكل رمضان وانتي حبي العظيم وملكة قلبي .. بحبك حب ما بعرف اوصفلك ياه ❤️\nمن قلبي الك ..',source,null,'welcome');
   }
-  function scrollToNode(selector){const n=qs(selector);if(!n)return;try{n.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}catch(_){n.scrollIntoView()}}
-  function menuEntry(icon,title,detail,target,scene){const link=target[0]!=='#';const a=make(link?'a':'button');a.dataset.scene=scene;if(link)a.href=pageURL(target);else{a.type='button';a.addEventListener('click',()=>scrollToNode(target))}a.append(svg(icon),make('strong','',title),make('small','',detail));return a}
-  function menu(){const s=make('section','rn-root rn-section');s.id='rn-menu';const head=make('div','rn-section-heading');head.append(make('h2','','ابواب قصرنا'),make('span','','افتحي اللي بتحبيه'));s.append(head);const g=make('div','rn-menu');
-    [
-      ['heart','نور لقلبك','المشاعر','#feelingsView','rose'],
-      ['moon','فوانيس الحب','رسالة كل يوم','#rn-lanterns','lantern'],
-      ['arch','موعد مع الطمأنينة','مواقيت الصلاة','#ammanPrayerTitle','prayer'],
-      ['book','دفتر ليالي رمضان','مساحتك الخاصة','diary.html','diary'],
-      ['envelope','رسالة من قلبك','اكتبي اللي بخاطرك','letters.html','letter'],
-      ['book','مجلس المعرفة','نتعلم سوا','knowledge.html','book'],
-      ['cup','ليالي بعد الافطار','العاب ومرح','fun.html','iftar'],
-      ['film','سهرتنا الدافية','سينما حبنا','cinema.html','cinema'],
-      ['calendar','راحة بالك','مفكرتك الخاصة','private-calendar.html','key'],
-      ['heart','اطمني علي','موقع وحالة الهاتف','#locationViewer','compass'],
-      ['envelope','رسالتي الك','الظرف الملكي','#royalLetterButton','wax'],
-      ['moon','ايام حبنا','ذكرياتنا الحلوة','#rn-love-anchor','courtyard']
-    ].forEach(x=>{if(x[3].startsWith('#')&&!['#rn-lanterns','#rn-love-anchor'].includes(x[3])&&!qs(x[3]))return;g.append(menuEntry(...x))});
-    s.append(g);
-    if(qs('#futureTile')){const future=make('button','rn-future-link','رسالة من مستقبلنا .. افتحي حكاية من بكرا ♡');future.type='button';future.addEventListener('click',()=>{const target=qs('#futureTile button,#futureTile a');if(target)target.click();else scrollToNode('#futureTile')});s.append(future)}
-    return s;
+  // Keep the actual authenticated sections and event listeners in their original DOM.
+  // Seasonal navigation reveals a single room, hiding sibling branches via CSS only.
+  const ROOM_DEFS=[
+    {key:'quran',icon:'book',title:'نور القرآن',detail:'اقرئي من المصحف',scene:'quran',targets:['#rn-quran-room']},
+    {key:'adhkar',icon:'moon',title:'حصن قلبك',detail:'اذكار الصباح والمساء وغيرها',scene:'adhkar',targets:['#rn-adhkar-room']},
+    {key:'prayers',icon:'arch',title:'موعد مع الطمأنينة',detail:'مواقيت الصلاة',scene:'prayer',targets:['.amman-prayer','#ammanPrayerTitle']},
+    {key:'dua',icon:'arch',title:'مجلس الدعاء',detail:'دعوات طيبة من القلب',scene:'dua',targets:['#rn-dua-room']},
+    {key:'tasbeeh',icon:'lantern',title:'سبحة من نور',detail:'ذِكر هادي وبراحتك',scene:'tasbeeh',targets:['#rn-tasbeeh-room']},
+    {key:'kindness',icon:'heart',title:'خير صغير',detail:'فكرة لطيفة كل يوم',scene:'kindness',targets:['#rn-kindness-room']},
+    {key:'feelings',icon:'heart',title:'نور لقلبك',detail:'مشاعرك وآيات تطمنك',scene:'rose',targets:['#feelingsView','#messageView']},
+    {key:'future',icon:'heart',title:'رسالة من المستقبل',detail:'ذكرى من بكرا',scene:'future',targets:['#futureTile','#messageView']},
+    {key:'location',icon:'heart',title:'اطمني علي',detail:'موقع وحالة الهاتف',scene:'compass',targets:['#locationViewer']},
+    {key:'envelope',icon:'envelope',title:'رسالة عاصم الك',detail:'عشرين رسالة رمضانية',scene:'wax',targets:['#rn-envelope-room']},
+    {key:'lanterns',icon:'moon',title:'فوانيس الحب',detail:'رسالة كل يوم',scene:'lantern',targets:['#rn-lanterns']},
+    {key:'wish',icon:'lantern',title:'فانوس امنيتك',detail:'امنية الك وحدك',scene:'wish',targets:['#rn-wish-room']}
+  ];
+  const roomByKey=k=>ROOM_DEFS.find(r=>r.key===k);
+  let routeHost=null,roomHeader=null,routeObserver=null,routeKey=null,homeFocus=null,portal=null,routeTimer=0,routeBackHandler=null,envelopeCleanup=null,envelopeLoading=null,worshipLoading=null,worshipCleanups=new Map();
+  function roomNodes(room){
+    const n=[];
+    for(const selector of room?.targets||[]){let target=qs(selector);if(!target)continue;
+      if(room.key==='prayers'&&target.matches('#ammanPrayerTitle'))target=target.closest('.amman-prayer')||target;
+      if(!n.some(el=>el===target||el.contains(target)))n.push(target)}
+    return n;
+  }
+  function clearRouteFlags(){if(!routeHost)return;routeHost.querySelectorAll('.rn-route-hidden').forEach(n=>n.classList.remove('rn-route-hidden'));routeHost.querySelectorAll('.rn-route-branch').forEach(n=>n.classList.remove('rn-route-branch'));}
+  function revealBranches(parent,keep){for(const child of parent.children){if(keep.has(child)){child.classList.remove('rn-route-hidden');continue;}
+    const branch=[...keep].some(n=>child.contains(n));if(branch){child.classList.remove('rn-route-hidden');child.classList.add('rn-route-branch');revealBranches(child,keep)}else child.classList.add('rn-route-hidden');}}
+  function resetReading(){if(document.body.classList.contains('royal-reading')){const back=qs('#backBtn');if(back)back.click();}}
+  function routeVisibility(){if(!routeHost||!state)return;clearRouteFlags();let keep=[];
+    if(routeKey){const room=roomByKey(routeKey);keep=[roomHeader,...roomNodes(room)];}
+    else{keep=Array.from(routeHost.querySelectorAll(':scope > .rn-palace,:scope > .rn-prayer-strip,:scope > #rn-menu,:scope > .rn-preview-ribbon,:scope > .masthead,:scope > .account-entry,:scope > #visitSharingOffer,:scope > #visitSharingBadge,:scope > #shareVisit,:scope > #installDimaPanel'));}
+    revealBranches(routeHost,new Set(keep.filter(Boolean)));document.documentElement.classList.toggle('rn-inside-room',!!routeKey);
+  }
+  function roomHead(room){const h=make('header','rn-root rn-room-header');h.dataset.scene=room.scene;const back=make('button','rn-room-back','‹  ارجعي للقصر');back.type='button';back.addEventListener('click',()=>exitRoom());h.append(back);const copy=make('div','rn-room-heading');copy.append(make('small','','قصر ليالي رمضان'),make('h1','',room.title),make('p','',room.detail));h.append(copy);h.tabIndex=-1;return h;}
+  function loadEnvelopeModule(){
+    if(window.RamadanEnvelope?.mount)return Promise.resolve(window.RamadanEnvelope);
+    if(envelopeLoading)return envelopeLoading;
+    if(!qs('link[data-rn-envelope-css]')){const css=make('link');css.rel='stylesheet';css.href=new URL('ramadan-envelope-v1.css?v=1',ROOT).href;css.dataset.rnEnvelopeCss='1';document.head.append(css);}
+    envelopeLoading=new Promise((ok,fail)=>{const sc=make('script');sc.src=new URL('ramadan-envelope-v1.js?v=1',ROOT).href;sc.async=true;sc.onload=()=>window.RamadanEnvelope?.mount?ok(window.RamadanEnvelope):fail(Error('envelope unavailable'));sc.onerror=()=>{sc.remove();fail(Error('envelope unavailable'))};document.head.append(sc)}).catch(e=>{envelopeLoading=null;throw e});
+    return envelopeLoading;
+  }
+  function showEnvelope(){const host=qs('#rn-envelope-room');if(!host||envelopeCleanup)return;if(host.querySelector('.rn-envelope-pending'))return;
+    host.replaceChildren(make('p','rn-envelope-pending','لحظة .. بنجهزلك الظرف'));
+    loadEnvelopeModule().then(api=>{if(!host.isConnected||!state)return;host.replaceChildren();envelopeCleanup=api.mount(host,{preview,start:state.start})||(()=>{});}).catch(()=>{if(!host.isConnected)return;host.replaceChildren(make('p','','ما فتح الظرف هسا .. جربي مرة ثانية.'));const b=make('button','rn-button','حاولي مرة ثانية');b.type='button';b.addEventListener('click',()=>showEnvelope());host.append(b)});
+  }
+  function loadWorshipModule(){
+    if(window.RamadanWorship?.mount)return Promise.resolve(window.RamadanWorship);
+    if(worshipLoading)return worshipLoading;
+    if(!qs('link[data-rn-worship-css]')){const css=make('link');css.rel='stylesheet';css.href=new URL('ramadan-worship-v1.css?v=1',ROOT).href;css.dataset.rnWorshipCss='1';document.head.append(css);}
+    worshipLoading=new Promise((ok,fail)=>{const sc=make('script');sc.src=new URL('ramadan-worship-v1.js?v=1',ROOT).href;sc.async=true;sc.onload=()=>window.RamadanWorship?.mount?ok(window.RamadanWorship):fail(Error('worship unavailable'));sc.onerror=()=>{sc.remove();fail(Error('worship unavailable'))};document.head.append(sc)}).catch(e=>{worshipLoading=null;throw e});
+    return worshipLoading;
+  }
+  function showWorship(kind){const host=qs('#rn-'+kind+'-room');if(!host||worshipCleanups.has(kind)||host.querySelector('.rn-worship-pending'))return;
+    host.replaceChildren(make('p','rn-worship-pending','لحظة .. بنجهزلك المساحة'));
+    loadWorshipModule().then(api=>{if(!host.isConnected||!state)return;host.replaceChildren();worshipCleanups.set(kind,api.mount(host,{kind,preview})||(()=>{}));}).catch(()=>{if(!host.isConnected)return;host.replaceChildren(make('p','','ما فتح القسم هسا .. جربي مرة ثانية.'));const b=make('button','rn-button','حاولي مرة ثانية');b.type='button';b.addEventListener('click',()=>showWorship(kind));host.append(b)});
+  }
+  function showRoom(key,{push=false,focus=true}={}){
+    if(!routeHost)return;const room=roomByKey(key);if(!room||room.url)return;
+    if(!roomNodes(room).length){modal('هاي الغرفة لسا بتجهز','ارجعي للقصر وجربي كمان شوي.',homeFocus);return;}
+    if(routeKey&&routeKey!==key)resetReading();
+    routeKey=key;roomHeader?.remove();roomHeader=roomHead(room);routeHost.prepend(roomHeader);
+    if(push&&typeof history!=='undefined'){try{history.pushState({...((history.state&&typeof history.state==='object')?history.state:{}),rnRoom:key},'',location.href)}catch(_){}}
+    routeVisibility();
+    if(key==='envelope')showEnvelope();if(key==='quran'||key==='adhkar')showWorship(key);
+    if(key==='future'){const b=qs('#futureTile button,#futureTile a');if(b&&!qs('#futureTile').hidden)setTimeout(()=>{if(routeKey==='future')b.click()},70)}
+    if(focus){try{window.scrollTo({top:0,behavior:'instant'});roomHeader.focus({preventScroll:true})}catch(_){}}
+  }
+  function showHome(restoreFocus=true){
+    if(!routeHost)return;resetReading();routeKey=null;roomHeader?.remove();roomHeader=null;routeVisibility();
+    if(restoreFocus&&homeFocus?.isConnected){try{homeFocus.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}catch(_){}}
+  }
+  function exitRoom(){
+    if(typeof history!=='undefined'&&history.state?.rnRoom===routeKey){try{history.back();return}catch(_){}}
+    showHome();
+  }
+  function setupRoutes(host){
+    routeHost=host;routeObserver=new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length))routeVisibility()});routeObserver.observe(host,{childList:true});
+    routeBackHandler=e=>{if(!routeHost||!state)return;const key=e.state?.rnRoom;if(key&&roomByKey(key)&&!roomByKey(key).url)showRoom(key,{focus:true});else showHome();};
+    window.addEventListener('popstate',routeBackHandler);
+    const initial=(typeof history!=='undefined')?history.state?.rnRoom:null;
+    if(initial&&roomByKey(initial)&&!roomByKey(initial).url)showRoom(initial,{focus:false});else showHome(false);
+  }
+  function teardownRoutes(){
+    clearTimeout(routeTimer);portal?.remove();portal=null;routeObserver?.disconnect();routeObserver=null;if(routeBackHandler)window.removeEventListener('popstate',routeBackHandler);routeBackHandler=null;
+    if(envelopeCleanup){try{envelopeCleanup()}catch(_){}envelopeCleanup=null;}for(const f of worshipCleanups.values())try{f()}catch(_){}worshipCleanups.clear();roomHeader?.remove();roomHeader=null;clearRouteFlags();document.documentElement.classList.remove('rn-inside-room');routeHost=null;routeKey=null;homeFocus=null;
+  }
+  function animateDoor(room,source,complete){
+    if(portal)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){complete();return;}
+    const cover=make('div','rn-root rn-door-portal');cover.dataset.scene=room.scene;cover.setAttribute('aria-hidden','true');
+    const stage=make('div','rn-portal-stage'),l=make('div','rn-door-leaf rn-door-left'),r=make('div','rn-door-leaf rn-door-right');stage.append(l,r);cover.append(stage);
+    document.body.append(cover);portal=cover;homeFocus=source;
+    const open=()=>cover.classList.add('rn-portal-open');requestAnimationFrame(()=>requestAnimationFrame(open));
+    routeTimer=setTimeout(()=>{if(portal!==cover)return;complete();cover.classList.add('rn-portal-done');setTimeout(()=>{cover.remove();if(portal===cover)portal=null},160)},430);
+  }
+  function menuEntry(room){
+    const link=!!room.url;const a=make(link?'a':'button','rn-door-card');a.dataset.scene=room.scene;a.dataset.room=room.key;if(link)a.href=pageURL(room.url);else a.type='button';
+    const frame=make('span','rn-door-arch');frame.setAttribute('aria-hidden','true');const ornament=make('span','rn-door-ornament');ornament.setAttribute('aria-hidden','true');const crest=svg(room.icon);crest.className='rn-door-crest';
+    const label=make('span','rn-door-label');label.append(make('strong','',room.title),make('small','',room.detail));a.append(frame,ornament,crest,label);
+    a.addEventListener('click',e=>{if(link&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button===1))return;e.preventDefault();homeFocus=a;animateDoor(room,a,()=>{if(link)location.assign(a.href);else showRoom(room.key,{push:true})})});return a;
+  }
+  function menu(){const s=make('section','rn-root rn-section');s.id='rn-menu';const head=make('div','rn-section-heading');head.append(make('h2','','ابواب قصرنا'),make('span','','كل باب اله عالمه'));s.append(head);const g=make('div','rn-menu');
+    for(const room of ROOM_DEFS){if(room.key==='future'&&!qs('#futureTile'))continue;if(room.key==='feelings'&&!qs('#feelingsView'))continue;if(room.key==='location'&&!qs('#locationViewer'))continue;g.append(menuEntry(room))}
+    s.append(g);return s;
   }
   function lanternGarden(){
     const s=make('section','rn-root rn-section');s.id='rn-lanterns';const h=make('div','rn-section-heading');h.append(make('h2','','حديقة الثلاثين فانوس'),make('span','', 'اليوم '+arabic(state.day)));s.append(h);
@@ -127,19 +211,19 @@
     for(let d=1;d<=state.length;d++){const b=make('button','rn-lantern'+(d<=state.day?' unlocked':'')+(opened.has(d)?' opened':''));b.type='button';b.disabled=d>state.day;b.setAttribute('aria-label','فانوس اليوم '+arabic(d)+(b.disabled?'، لم يحن موعده':''));b.append(svg('lantern'),make('span','',arabic(d)));b.addEventListener('click',()=>{if(d>state.day)return;opened.add(d);saveOpened(opened);b.classList.add('opened');update();modal('فانوس اليوم '+arabic(d),CONTENT[d-1],b)});grid.append(b)}update();
     s.append(make('p','rn-note','اختياري وبراحتك .. الفوانيس للبهجة والراحة، مش تحدي عبادة ولا متابعة.'));return s;
   }
-  function palace(){const s=make('section','rn-root rn-palace');for(let i=0;i<4;i++)s.append(make('i','rn-star','✦'));const body=make('div','rn-palace-content');body.append(make('span','rn-seal','☾'),make('p','rn-eyebrow','رمضان ١٤٤٨ هـ  •  اليوم '+arabic(state.day)),make('h1','','قصر ليالي رمضان'),make('p','','يا حبي العظيم .. خلي هالشهر يكون نور لقلوبنا، وكل ليلة ذكرى حلوة تجمعنا.'));const actions=make('div','rn-palace-actions');const a=make('button','rn-button','ادخلي قصرك');a.type='button';a.addEventListener('click',()=>scrollToNode('#rn-menu'));actions.append(a);if(state.day===1){const g=make('button','rn-button secondary','رسالة اول رمضان');g.type='button';g.addEventListener('click',()=>opening(g));actions.append(g)}body.append(actions);s.append(body);return s}
+  function palace(){const s=make('section','rn-root rn-palace');const body=make('div','rn-palace-content');body.append(make('span','rn-seal','☾'),make('p','rn-eyebrow','رمضان ١٤٤٨ هـ  •  اليوم '+arabic(state.day)),make('h1','','قصر ليالي رمضان'),make('p','','يا حبي العظيم .. خلي بيتك بهالشهر مليان قرآن وذكر وسكينة .. والله يجمع قلبينا على الخير والمحبة.'));const actions=make('div','rn-palace-actions');const a=make('button','rn-button','ادخلي قصرك');a.type='button';a.addEventListener('click',()=>{const target=qs('#rn-menu');if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}});actions.append(a);if(state.day===1){const g=make('button','rn-button secondary','رسالة اول رمضان');g.type='button';g.addEventListener('click',()=>opening(g));actions.append(g)}body.append(actions);s.append(body);return s}
   function prayerStrip(){const source=qs('#ammanPrayerGrid');if(!source)return null;const card=make('div','rn-root rn-prayer-strip');card.setAttribute('aria-label','وقت الفجر والافطار في عمان');for(const [period,label,prayer] of [['suhoor','الفجر · انتهاء السحور','Fajr'],['iftar','المغرب · الافطار','Maghrib']]){const cell=make('div');cell.dataset.period=period;const value=make('strong','','—');value.dataset.prayer=prayer;cell.append(make('p','',label),value);card.append(cell)}card.append(make('small','','من مواقيت الصلاة الموجودة بالموقع · توقيت الأردن'));const sync=()=>{for(const el of card.querySelectorAll('strong[data-prayer]')){const from=source.querySelector('[data-prayer="'+el.dataset.prayer+'"] time');el.textContent=from?.textContent?.trim()||'—'}};sync();prayerObserver=new MutationObserver(sync);prayerObserver.observe(source,{childList:true,characterData:true,subtree:true});return card}
   function seasonalPrayer(){const target=qs('.amman-prayer');if(!target)return;const note=make('p','rn-root rn-note','🌙 اوقات الافطار والسحور حسب مواقيت عمّان المعروضة هون .. اتبعي الاذان المحلي اذا كان مختلف.');target.append(note);roots.push(note)}
   function decorativeFanous(){const l=make('span','rn-live-fanous');l.setAttribute('aria-hidden','true');l.innerHTML='<svg viewBox="0 0 50 88" aria-hidden="true"><path class="rn-fanous-chain" d="M25 0v17"/><circle cx="25" cy="21" r="4" class="rn-fanous-edge"/><path class="rn-fanous-metal" d="M10 37 16 29h18l6 8-4 3H14Z"/><path class="rn-fanous-glass" d="M13 40h24l-3 32H16Z"/><path class="rn-fanous-edge" d="M13 40h24l-3 32H16Z M18 41l1 30m13-30-1 30M25 40v32M15 48l10-6 10 6-10 10-10-10m2 15 8-7 8 7-8 7-8-7"/><path class="rn-fanous-metal" d="M15 72h20l4 6H11Z"/><path class="rn-fanous-edge" d="M25 78v5m-4 0h8"/></svg>';return l}
   function atmosphere(){
     const layer=make('div','rn-root rn-night-ambience');layer.setAttribute('aria-hidden','true');
     for(let i=0;i<4;i++){const v=decorativeFanous();v.classList.add('rn-hanging-'+i);layer.append(v)}
-    for(let i=0;i<9;i++){const v=make('i','rn-drifting-light',i%4===0?'☾':i%3===0?'✧':'·');v.style.setProperty('--x',((i*29+5)%96)+'%');v.style.setProperty('--y',((i*17+8)%90)+'%');v.style.setProperty('--delay',(-i*1.1)+'s');v.style.setProperty('--duration',(8+i%4*2)+'s');layer.append(v)}
+
     document.body.append(layer);roots.push(layer);
     const splash=qs('#diwan-loading');if(splash){const lamps=make('div','rn-loader-lamps');lamps.setAttribute('aria-hidden','true');for(let i=0;i<4;i++){const f=decorativeFanous();f.classList.add('rn-loader-'+i);lamps.append(f)}splash.append(lamps);roots.push(lamps)}
   }
-  function touch(e){if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden||document.querySelectorAll('.rn-touch-light').length>12)return;
-    for(let i=0;i<3;i++){const b=make('i','rn-touch-light',i===0?'☾':'✦');b.setAttribute('aria-hidden','true');b.style.left=(e.clientX-9)+'px';b.style.top=(e.clientY-9)+'px';b.style.setProperty('--dx',(-18+i*18)+'px');b.style.setProperty('--dy',(-35-i*8)+'px');b.style.setProperty('--delay',(i*.025)+'s');document.body.append(b);setTimeout(()=>b.remove(),1200)}
+  function touch(e){if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden||document.querySelectorAll('.rn-touch-light').length>20)return;
+    for(let i=0;i<5;i++){const b=make('i','rn-touch-light',i%2===0?'✦':'✧');b.setAttribute('aria-hidden','true');b.style.left=(e.clientX-6)+'px';b.style.top=(e.clientY-6)+'px';const ang=2*Math.PI*i/5+.4;const distance=16+4*(i%3);b.style.setProperty('--dx',Math.round(Math.cos(ang)*distance)+'px');b.style.setProperty('--dy',Math.round(Math.sin(ang)*distance-22)+'px');b.style.setProperty('--delay',(i*.025)+'s');b.style.setProperty('--star-color',['#ffe2a0','#f7c7d6','#f7eed0','#cdebf2','#f8dca7'][i]);document.body.append(b);setTimeout(()=>b.remove(),1000)}
   }
   const PRAYERS=[
    ['راحة القلب','يا رب املأ قلوبنا سكينة، وابعد عنا كل ما يثقلها، واجعل لنا من كل تعب راحة ومن كل ضيق فرجا.'],
@@ -149,21 +233,61 @@
    ['قبول رمضان','يا رب تقبل منا ما استطعنا من الخير في رمضان، واعنا على ذكرك وشكرك وحسن عبادتك، واغفر لنا تقصيرنا.'],
    ['دعاء لبكرا','يا رب اجعل القادم من ايامنا اجمل مما نتمنى، وارزقنا رضاك ثم راحة البال والفرح.']
   ];
-  function prayerCorner(){const s=make('section','rn-root rn-section rn-prayer-corner');const h=make('div','rn-section-heading');h.append(make('h2','','مجلس الدعاء'),make('span','','لحظة هدوء لقلبك'));s.append(h,make('p','','اختاري دعوة حلوة من قلبك قبل الافطار او بأي وقت بتحبيه .. كل اشي هون الك وبراحتك.'));const list=make('div','rn-dua-grid');for(const [title,dua] of PRAYERS){const b=make('button','rn-dua-button',title);b.type='button';b.addEventListener('click',()=>modal(title,dua,b));list.append(b)}s.append(list);return s}
-  function wishCorner(){const s=make('section','rn-root rn-section rn-wish-corner');const h=make('div','rn-section-heading');h.append(make('h2','','فانوس امنيتك'),make('span','','خصوصيتك محفوظة'));s.append(h,make('p','','اكتبي امنية بتتمنيها بهالشهر واحفظيها بورقة من نور على تلفونك. ما بتنرسل ولا بتنرفع للموقع.'));const b=make('button','rn-button','اكتبي امنيتك');b.type='button';b.addEventListener('click',()=>wish(b));s.append(b);return s}
+  function tasbeehRoom(){
+    const s=make('section','rn-root rn-section rn-tasbeeh-room');s.id='rn-tasbeeh-room';
+    const header=make('div','rn-section-heading');header.append(make('h2','','لحظة ذكر'),make('span','','من غير عدّ اجباري'));s.append(header,make('p','','اختاري الذكر اللي بتحبيه .. اذا حبيتي استخدمي السبحة للعد، واذا ما بدك عادي. ما بنحفظ ولا بنشارك عدّك مع حدا.'));
+    const list=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله'];const select=make('div','rn-dhikr-choices');const button=make('button','rn-bead-press');button.type='button';const count=make('strong','',arabic(0));count.setAttribute('aria-live','polite');const word=make('b','',list[0]);button.append(word,count,make('small','','اضغطي على السبحة'));let current=0,n=0;
+    for(let i=0;i<list.length;i++){const q=make('button','rn-dua-button',list[i]);q.type='button';q.setAttribute('aria-pressed',String(i===0));q.addEventListener('click',()=>{current=i;n=0;word.textContent=list[i];count.textContent=arabic(n);for(const el of select.children)el.setAttribute('aria-pressed',String(el===q))});select.append(q)}
+    button.addEventListener('click',()=>{n++;count.textContent=arabic(n);button.classList.remove('rn-bead-pulse');void button.offsetWidth;button.classList.add('rn-bead-pulse')});const reset=make('button','rn-button secondary','تصفير العداد');reset.type='button';reset.addEventListener('click',()=>{n=0;count.textContent=arabic(0)});s.append(select,button,reset);return s;
+  }
+  const KINDNESS=[
+    'اذا بتقدري، احكي كلمة طيبة لحد بتحبيه اليوم .. يمكن تكون اجمل اشي بيومه.',
+    'اسألي عن شخص غالي ما حكيتي معه من فترة .. حتى رسالة قصيرة بتدخل السرور لقلبه.',
+    'ساعدي حد من اهلك بشغلة صغيرة لو عندك طاقة، وخليها بمودة وبدون تعب.',
+    'اذا تيسر، قدمي تمرة او كوب مي لشخص قبل الافطار .. الخير بالاشياء الصغيرة كمان.',
+    'ادعي لشخص بتحبيه من قلبك .. بدون ما تحتاجي تحكيله.',
+    'اختاري كلمة شكر لطيفة لشخص ساعدك، حتى لو كان اشي بسيط.',
+    'خذي وقتك وارتاحي، وكوني رحيمة بنفسك مثل ما انتي رحيمة بغيرك.',
+    'اذا حبيتي، شاركي لقمة حلوة مع اهلك او جار محتاج بطريقة تناسبك.',
+    'اقرئي شي مفيد او اسمعي كلمة طيبة، وشاركي معناها مع اللي بتحبي.',
+    'اكتبي لنفسك شغلة حلوة شكرتي ربنا عليها اليوم، وخليها بينك وبين ربنا.',
+    'لو عندك فرصة، خلي مكانك مرتب لشخص رح يستخدمه بعدك .. هاي لفتة حلوة.',
+    'احكي مع اهلك بوقت هادي واسمعيهم من غير استعجال.',
+    'اسمحي لنفسك اليوم بكلمة تشجيع بدل اللوم .. انتي بتستاهلي الحنية.',
+    'لو بتقدري، ساعدي شخص بمعلومة مفيدة او دلّيه على اشي بحتاجه.',
+    'تذكري نعمة بسيطة حواليكي واشكري ربنا عليها بالطريقة اللي بتريحيك.',
+    'اذا كان في زعل بسيط بينك وبين شخص بتحبيه، خذي فرصة للهدوء والصلح اذا مناسب الك.',
+    'اعملي لحد غالي كوب مي او اشي بسيط يحبه من غير ما يطلب.',
+    'اختاري شي ما بتحتاجيه وفكري مين ممكن ينتفع فيه، اذا بتحبي تتبرعي فيه بعدين.',
+    'خلي كلامك اليوم لين وهادي .. حتى مع نفسك لما تتعبي.',
+    'ابعثي كلمة دعاء طيبة لامك او حدا من اهلك، اذا حبيتي.',
+    'اذا شفتي شي ممكن يأذي اللي بيمر، ابعديه اذا كان آمن الك.',
+    'اتركي لحظة هدوء بعيدة عن التلفون اذا بتحبي .. خذي نفس واطمني.',
+    'اذا حد حكى معك عن تعبه، اسمعيه بدون حكم وبحسب طاقتك.',
+    'فكري بشي صغير بفرّح طفل او شخص كبير بالعمر، اذا كانت الفرصة مناسبة.',
+    'اجلسي دقيقة مع اهلك او اتصلي بحد اشتقتيله، من غير ما تضغطي حالك.',
+    'لو اشتريتي شي وكان ممكن تشاركي منه، خلي جزء لحد بتحبيه اذا تيسر.',
+    'احفظي كلمة طيبة قيلت الك اليوم، ومرّري مثلها لغيرك وقت ما بتحبي.',
+    'تمني الخير لحد ما بتعرفيه .. كل واحد عنده حكاية ما بنعرفها.',
+    'اذا في اشي حلو عملتيه هالشهر، احمدي ربنا عليه بهدوء ومن غير مقارنة.',
+    'استقبلي اخر ليلة من الشهر بدعوة طيبة لنفسك ولأهلك وللي بتحبيهم.'
+  ];
+  function kindnessRoom(){const s=make('section','rn-root rn-section rn-kindness-room');s.id='rn-kindness-room';const h=make('div','rn-section-heading');h.append(make('h2','','خير صغير لقلبك'),make('span','','فكرة اليوم'));s.append(h,make('p','','مش واجب ولا تحدي .. بس فكرة حلوة اذا بتحبي تعمليها وبحسب ظروفك.'));const card=make('div','rn-kindness-note',KINDNESS[(state.day-1)%KINDNESS.length]);s.append(card,make('p','rn-note','الله يبارك بكل خير بتقدري عليه يا حبي العظيم.'));return s}
+  function prayerCorner(){const s=make('section','rn-root rn-section rn-prayer-corner');s.id='rn-dua-room';const h=make('div','rn-section-heading');h.append(make('h2','','مجلس الدعاء'),make('span','','لحظة هدوء لقلبك'));s.append(h,make('p','','اختاري دعوة حلوة من قلبك قبل الافطار او بأي وقت بتحبيه .. كل اشي هون الك وبراحتك.'));const list=make('div','rn-dua-grid');for(const [title,dua] of PRAYERS){const b=make('button','rn-dua-button',title);b.type='button';b.addEventListener('click',()=>modal(title,dua,b));list.append(b)}s.append(list);return s}
+  function wishCorner(){const s=make('section','rn-root rn-section rn-wish-corner');s.id='rn-wish-room';const h=make('div','rn-section-heading');h.append(make('h2','','فانوس امنيتك'),make('span','','خصوصيتك محفوظة'));s.append(h,make('p','','اكتبي امنية بتتمنيها بهالشهر واحفظيها بورقة من نور على تلفونك. ما بتنرسل ولا بتنرفع للموقع.'));const b=make('button','rn-button','اكتبي امنيتك');b.type='button';b.addEventListener('click',()=>wish(b));s.append(b);return s}
   function wish(source){modal('امنيتي في رمضان','اكتبيها لنفسك .. الله يكتبلك فيها الخير ❤️',source,null,'wish');const body=qs('.rn-dialog-inner',dialog), textarea=make('textarea','rn-wish-input');textarea.maxLength=400;textarea.rows=5;textarea.placeholder='يا رب ..';textarea.setAttribute('aria-label','امنيتك الخاصة');const save=make('button','rn-button','احفظي الورقة صورة');save.type='button';save.disabled=true;const msg=make('small','rn-note','');msg.setAttribute('role','status');body.insertBefore(textarea,body.lastChild);body.insertBefore(save,body.lastChild);body.insertBefore(msg,body.lastChild);
     textarea.addEventListener('input',()=>{save.disabled=!textarea.value.trim()});save.addEventListener('click',async()=>{if(!textarea.value.trim())return;save.disabled=true;try{await saveWishPNG(textarea.value.trim());msg.textContent='جهزت صورتك .. شوفي التنزيلات على تلفونك.'}catch(_){msg.textContent='ما قدرنا نحفظها من هالمتصفح .. جربي مرة ثانية.'}finally{save.disabled=!textarea.value.trim()}});
   }
   async function saveWishPNG(value){const c=make('canvas');c.width=1080;c.height=1430;const g=c.getContext('2d');if(!g)throw Error('canvas');const pic=new Image();pic.src=new URL('ramadan-palace-1448.webp',ROOT).href;await new Promise((ok,fail)=>{pic.onload=ok;pic.onerror=fail;if(pic.complete&&pic.naturalWidth)ok()});g.drawImage(pic,0,0,c.width,c.height);const grad=g.createLinearGradient(0,80,0,c.height);grad.addColorStop(0,'rgba(6,28,31,.25)');grad.addColorStop(1,'rgba(6,28,31,.95)');g.fillStyle=grad;g.fillRect(0,0,c.width,c.height);g.strokeStyle='#e7bd78';g.lineWidth=4;g.strokeRect(40,40,1000,1350);g.fillStyle='#ffe2ae';g.textAlign='center';g.direction='rtl';g.font='bold 72px Georgia, serif';g.fillText('امنيتي في رمضان',540,300);g.fillStyle='#fff4d9';g.font='bold 44px Arial, sans-serif';const lines=[];for(const paragraph of value.split(/\n/)){let line='';for(const word of paragraph.split(/\s+/)){const fresh=line?line+' '+word:word;if(g.measureText(fresh).width>850&&line){lines.push(line);line=word}else line=fresh}lines.push(line)}const size=Math.min(60,Math.floor(720/Math.max(1,lines.length)));g.font=''+Math.min(44,size-7)+'px Arial, sans-serif';for(let i=0;i<lines.length;i++)g.fillText(lines[i],540,485+i*size,850);g.font='38px Georgia, serif';g.fillStyle='#f4ce8e';g.fillText('يا رب اكتب لي الخير',540,1320);const blob=await new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error('png')),'image/png'));const url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download='امنيتي-في-رمضان.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
-  function clean(){if(dialog?.open)dialog.close();roots.forEach(x=>x.remove());roots=[];dialog=null;document.documentElement.classList.remove('ramadan-season');style?.remove();style=null;previewObserver?.disconnect();previewObserver=null;prayerObserver?.disconnect();prayerObserver=null;legacyStyleObserver?.disconnect();legacyStyleObserver=null;if(sparkHandler)document.removeEventListener('pointerup',sparkHandler);sparkHandler=null;lastDay=-1}
+  function clean(){teardownRoutes();if(dialog?.open)dialog.close();roots.forEach(x=>x.remove());roots=[];dialog=null;document.documentElement.classList.remove('ramadan-season');style?.remove();style=null;previewObserver?.disconnect();previewObserver=null;prayerObserver?.disconnect();prayerObserver=null;legacyStyleObserver?.disconnect();legacyStyleObserver=null;if(sparkHandler)document.removeEventListener('pointerup',sparkHandler);sparkHandler=null;lastDay=-1}
   async function paint(next){if(!next){if(lastDay!==-1)clean();state=null;return;}if(lastDay===next.day&&state?.length===next.length)return;if(lastDay!==-1)clean();state=next;lastDay=next.day;
-    style=qs('link[data-rn-preloaded]')||make('link');style.rel='stylesheet';style.href=new URL('ramadan-1448.css?v=3',ROOT).href;if(!style.isConnected)document.head.append(style);document.documentElement.classList.add('ramadan-season');document.documentElement.classList.remove('ny27-active','ny27-inner');legacyStyleObserver=new MutationObserver(()=>{const root=document.documentElement;if(root.classList.contains('ramadan-season')&&(root.classList.contains('ny27-active')||root.classList.contains('ny27-inner')))root.classList.remove('ny27-active','ny27-inner')});legacyStyleObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});atmosphere();
+    style=qs('link[data-rn-preloaded]')||make('link');style.rel='stylesheet';style.href=new URL('ramadan-1448.css?v=4',ROOT).href;if(!style.isConnected)document.head.append(style);document.documentElement.classList.add('ramadan-season');document.documentElement.classList.remove('ny27-active','ny27-inner');legacyStyleObserver=new MutationObserver(()=>{const root=document.documentElement;if(root.classList.contains('ramadan-season')&&(root.classList.contains('ny27-active')||root.classList.contains('ny27-inner')))root.classList.remove('ny27-active','ny27-inner')});legacyStyleObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});atmosphere();
     const host=qs('main.shell,main.wrap,main,.shell,.wrap')||document.body;
     if(preview){const ribbon=make('div','rn-root rn-preview-ribbon','معاينة رمضان لعاصم فقط · لا تُفعّل المفاجأة لديما');host.prepend(ribbon);roots.push(ribbon);keepPreviewLinks();previewObserver=new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length||m.type==='attributes'))keepPreviewLinks()});previewObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}
-    if(home){const anchor=qs('.royal-hero,.hero');const p=palace(),m=menu(),garden=lanternGarden(),prayers=prayerStrip(),duas=prayerCorner(),wish=wishCorner();const timeline=qs('[data-love-timeline]');if(timeline&&!timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}else if(timeline&&timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}
-      const nodes=prayers?[p,prayers,m,garden,duas,wish]:[p,m,garden,duas,wish];if(anchor){anchor.before(...nodes)}else host.prepend(...nodes);roots.push(...nodes);seasonalPrayer();
+    if(home){const anchor=qs('.royal-hero,.hero');const p=palace(),m=menu(),garden=lanternGarden(),prayers=prayerStrip(),duas=prayerCorner(),wish=wishCorner(),envelope=make('section','rn-root rn-section rn-envelope-room');envelope.id='rn-envelope-room';const quran=make('section','rn-root rn-section rn-worship-room'),adhkar=make('section','rn-root rn-section rn-worship-room'),tasbeeh=tasbeehRoom(),kindness=kindnessRoom();quran.id='rn-quran-room';adhkar.id='rn-adhkar-room';const timeline=qs('[data-love-timeline]');if(timeline&&!timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}else if(timeline&&timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}
+      const nodes=prayers?[p,prayers,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness]:[p,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness];if(anchor){anchor.before(...nodes)}else host.prepend(...nodes);roots.push(...nodes);seasonalPrayer();setupRoutes(host);
       if(state.day===1&&!greetSeen(state.start)){setTimeout(()=>{const show=()=>{if(state?.day===1&&document.visibilityState==='visible'&&!greetSeen(state.start))opening(qs('.rn-palace .rn-button'))};const old=qs('#ny27-dialog[open]');if(old)old.addEventListener('close',show,{once:true});else show()},1500)}
-    }else{const b=make('div','rn-root rn-tiny-banner');b.append(make('span','','☾ ليالي رمضان • اليوم '+arabic(state.day)));const a=make('a','','ارجعي للقصر');a.href=pageURL('index.html');b.append(a);host.prepend(b);roots.push(b)}
+    }else{const match=ROOM_DEFS.find(r=>r.url===PAGE);const b=make('header','rn-root rn-room-header rn-external-room');b.dataset.scene=match?.scene||'courtyard';const a=make('a','rn-room-back','‹  ارجعي للقصر');a.href=pageURL('index.html');b.append(a);const copy=make('div','rn-room-heading');copy.append(make('small','','قصر ليالي رمضان • اليوم '+arabic(state.day)),make('h1','',match?.title||'ليالي رمضان'),make('p','',match?.detail||'مساحتك الدافية'));b.append(copy);host.prepend(b);roots.push(b)}
     sparkHandler=touch;document.addEventListener('pointerup',sparkHandler,{passive:true});
   }
   function applyClock(config) {

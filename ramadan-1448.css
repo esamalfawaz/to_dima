@@ -145,3 +145,79 @@ html.ramadan-season .rn-menu [data-scene="wax"]{--scene:url("ramadan-tile-wax.we
 .rn-lantern.unlocked:hover,.rn-lantern.opened{box-shadow:0 0 16px #f4d59844,inset 0 0 14px #f1c97429;transition:box-shadow .3s}
 @media(max-width:520px){.rn-night-ambience{opacity:.4}.rn-live-fanous{width:31px}.rn-hanging-2,.rn-hanging-3{display:none}.rn-drifting-light{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.rn-night-ambience,.rn-loader-lamps,.rn-touch-light{display:none!important}.rn-royal-welcome,.rn-live-fanous,.rn-fanous-glass{animation:none!important}}
+/* Dedicated rooms: original DOM remains alive, but the palace is no longer one long scrolling list. */
+html.ramadan-season .rn-route-hidden{display:none!important}
+html.ramadan-season .rn-route-branch{display:contents!important}
+html.ramadan-season .rn-room-header{display:flex!important;box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;min-height:clamp(205px,53vw,320px);margin:12px 0 20px;border:2px solid #d6b06b;border-radius:36px 36px 20px 20px;background:linear-gradient(0deg,#081f26f0 0%,#092a2d99 58%,#0a222e22),var(--scene,url("ramadan-palace-1448.webp")) center 40%/cover no-repeat;box-shadow:0 18px 55px #0007,inset 0 0 0 4px #e3b36c33;align-items:flex-end;justify-content:center;padding:55px 16px 22px;max-width:100%;text-align:center;color:#fff1da!important;outline:none!important}
+html.ramadan-season .rn-room-header:before{content:"";position:absolute;inset:8px;border:1px solid #f8dba78c;border-radius:28px 28px 13px 13px;pointer-events:none}
+.rn-room-heading{position:relative;z-index:1}
+.rn-room-heading small{font-size:11px;color:#f5ddaa;letter-spacing:.05em}
+html.ramadan-season .rn-room-heading h1{font-family:Georgia,'Aref Ruqaa','Noto Naskh Arabic',serif;font-weight:800;color:#ffedc7!important;font-size:clamp(30px,8vw,45px);line-height:1.2;margin:10px 0 5px;text-shadow:0 2px 18px #000,0 0 20px #ffe2935a}
+.rn-room-heading p{margin:8px 0 4px;font-size:15px;color:#f4e1c2!important}
+.rn-room-back{position:absolute;z-index:3;top:16px;right:16px;display:inline-flex;align-items:center;gap:4px;background:#09272bd9!important;color:#fbe7b7!important;border:1px solid #e1c281;border-radius:99px;padding:8px 14px;text-decoration:none;font:700 13px/1.5 inherit;cursor:pointer;box-shadow:0 4px 10px #0006}
+.rn-room-back:focus-visible{outline:2px solid #ffe2a0!important;outline-offset:3px}
+html.ramadan-season.rn-inside-room .rn-room-header{animation:rn-room-arrive .35s ease-out}
+@keyframes rn-room-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.ramadan-season .rn-room-header[data-scene="rose"]{--scene:url("ramadan-tile-rose.webp")}
+html.ramadan-season .rn-room-header[data-scene="prayer"]{--scene:url("ramadan-tile-prayer.webp")}
+html.ramadan-season .rn-room-header[data-scene="diary"]{--scene:url("ramadan-tile-diary.webp")}
+html.ramadan-season .rn-room-header[data-scene="cinema"]{--scene:url("ramadan-tile-cinema.webp")}
+html.ramadan-season .rn-room-header[data-scene="compass"]{--scene:url("ramadan-tile-compass.webp")}
+html.ramadan-season .rn-room-header[data-scene="wax"]{--scene:url("ramadan-tile-wax.webp")}
+html.ramadan-season .rn-room-header[data-scene="letter"]{--scene:url("ramadan-tile-letter.webp")}
+html.ramadan-season .rn-room-header[data-scene="lantern"]{--scene:url("ramadan-tile-lantern.webp")}
+html.ramadan-season .rn-room-header[data-scene="book"]{--scene:url("ramadan-tile-book.webp")}
+html.ramadan-season .rn-room-header[data-scene="iftar"]{--scene:url("ramadan-tile-iftar.webp")}
+html.ramadan-season .rn-room-header[data-scene="key"]{--scene:url("ramadan-tile-key.webp")}
+html.ramadan-season .rn-room-header[data-scene="courtyard"]{--scene:url("ramadan-tile-courtyard.webp")}
+html.ramadan-season .rn-room-header[data-scene="dua"]{--scene:url("ramadan-tile-dua.webp")}
+html.ramadan-season .rn-room-header[data-scene="wish"]{--scene:url("ramadan-tile-wish.webp")}
+html.ramadan-season .rn-room-header[data-scene="future"]{--scene:url("ramadan-tile-future.webp")}
+html.ramadan-season .rn-menu [data-scene="dua"]{--scene:url("ramadan-tile-dua.webp")}
+html.ramadan-season .rn-menu [data-scene="wish"]{--scene:url("ramadan-tile-wish.webp")}
+html.ramadan-season .rn-menu [data-scene="future"]{--scene:url("ramadan-tile-future.webp")}
+html.ramadan-season .rn-wish-corner{background:linear-gradient(90deg,#301e29e8,#192c2ce5),url("ramadan-tile-wish.webp") center/cover!important}
+/* Crowned, double-leaf doorway framing around each unique room artwork. */
+html.ramadan-season .rn-menu{gap:14px}
+html.ramadan-season .rn-menu .rn-door-card{position:relative;isolation:isolate;overflow:visible;display:flex;flex-direction:column;justify-content:flex-end;gap:0;align-items:stretch;min-height:clamp(166px,45vw,208px);padding:0;border:3px solid #cfab6a;border-radius:48% 48% 12px 12px;background:#172f2c!important;box-shadow:0 0 0 1px #ffe5ae66,0 0 0 4px #132823,0 8px 18px #0008,inset 0 0 0 3px #fff0b95c;perspective:640px;transition:box-shadow .24s,transform .24s;text-decoration:none}
+html.ramadan-season .rn-menu .rn-door-card:before{position:absolute;z-index:-2;inset:3px;border-radius:47% 47% 8px 8px;overflow:hidden;background:linear-gradient(180deg,#081a1b11,transparent 28%,#071f24a6 75%,#071c20),var(--scene) center 35%/cover no-repeat;content:""}
+html.ramadan-season .rn-menu .rn-door-card:after{content:none}
+.rn-door-arch{pointer-events:none;position:absolute;inset:4px;border-radius:46% 46% 8px 8px;border:1px solid #ffe3a49c;box-shadow:inset 0 0 0 3px #241c143b;z-index:-1}
+.rn-door-ornament{pointer-events:none;position:absolute;top:6px;left:50%;width:28px;height:28px;border-radius:4px 12px;transform:translateX(-50%) rotate(45deg);border:1px solid #e7c38b;background:radial-gradient(circle,#e6c07688,#44321a9c 45%,#40261677 60%,#ffe9ad9c 68%,#30251488 73%);box-shadow:0 0 9px #e5bd7488;opacity:.85}
+.rn-door-ornament:after{content:"";position:absolute;inset:6px;border:1px solid #ffe3a0;border-radius:50%}
+html.ramadan-season .rn-door-card .rn-door-crest{position:absolute;z-index:2;top:17px;right:10px;width:28px;height:28px;border:1px solid #ebcf8d;border-radius:50%;display:grid;place-items:center;background:#09242ed0}
+.rn-door-crest svg{width:16px;height:16px;stroke:#ffde9f}
+.rn-door-label{position:relative;display:block;width:100%;text-align:center;padding:9px 5px 10px;border-radius:0 0 9px 9px;border-top:1px solid #dab774a6;background:linear-gradient(180deg,#0a2b2cd9,#061f23f7);box-shadow:inset 0 -1px 0 #b7935270}
+.rn-door-label:before,.rn-door-label:after{content:"";position:absolute;top:-6px;width:12px;height:10px;border-radius:60%;border:1px solid #efc980;background:#8b5f27;box-shadow:0 1px 4px #000}.rn-door-label:before{left:12px}.rn-door-label:after{right:12px}
+.rn-door-label strong,.rn-door-label small{display:block}.rn-door-label small{margin-top:4px;font-size:11px!important}
+html.ramadan-season .rn-menu .rn-door-card:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #ffe8b9,0 0 0 4px #2f4e45,0 12px 30px #0007,0 0 19px #ebc67433}
+html.ramadan-season .rn-menu .rn-door-card:active{transform:scale(.98)}
+.rn-door-portal{position:fixed;inset:0;z-index:2147483500;background:#071c24e9;display:grid;place-items:center;pointer-events:none;transition:opacity .16s ease-out}
+.rn-portal-stage{position:relative;width:min(88vw,560px);aspect-ratio:1;perspective:950px;overflow:visible;border:1px solid #e7bd77;border-radius:24px;background:linear-gradient(0deg,#071f24b3,#133f3a44),url("ramadan-palace-1448.webp") center/cover;box-shadow:0 0 75px #f7c97736;transform:scale(.92);transition:transform .43s ease}
+.rn-door-leaf{position:absolute;top:0;bottom:0;width:50%;background-image:url("ramadan-tile-royal-door.webp");background-repeat:no-repeat;background-size:200% 100%;backface-visibility:hidden;transition:transform .44s cubic-bezier(.24,.65,.26,.99),opacity .44s;will-change:transform}
+.rn-door-left{left:0;transform-origin:left center;background-position:0 0;border-radius:24px 0 0 24px}.rn-door-right{right:0;transform-origin:right center;background-position:100% 0;border-radius:0 24px 24px 0}
+.rn-portal-open .rn-portal-stage{transform:scale(1.04)}
+.rn-portal-open .rn-door-left{transform:rotateY(-91deg);opacity:.72}.rn-portal-open .rn-door-right{transform:rotateY(91deg);opacity:.72}
+.rn-portal-done{opacity:0}
+.rn-touch-light{font-size:clamp(11px,3vw,17px);color:var(--star-color,#ffe2a0)!important;text-shadow:0 0 7px var(--star-color,#ffe2a0);animation:rn-tiny-stars .92s ease-out var(--delay) forwards;z-index:2147483499}
+@keyframes rn-tiny-stars{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:.92;transform:translate(calc(var(--dx)*.25),calc(var(--dy)*.2)) scale(1)}65%{opacity:.7}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.45)}}
+html.ramadan-season :is(.rn-star,.rn-drifting-light){display:none!important;animation:none!important}
+@media(min-width:700px){html.ramadan-season .rn-menu .rn-door-card{min-height:190px}}
+@media(max-width:390px){html.ramadan-season .rn-menu{gap:11px}.rn-door-label strong{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){.rn-door-portal,.rn-touch-light{display:none!important}.rn-room-header,.rn-door-card{animation:none!important;transition:none!important}}
+html.ramadan-season .rn-menu .rn-door-card>.rn-door-arch{display:block;position:absolute;inset:4px;width:auto;height:auto;border-radius:46% 46% 8px 8px;background:none;border:1px solid #ffe3a49c;box-shadow:inset 0 0 0 3px #241c143b;z-index:-1}
+html.ramadan-season .rn-menu .rn-door-card>.rn-door-ornament{display:block;position:absolute;top:6px;left:50%;right:auto;width:28px;height:28px;border-radius:4px 12px;transform:translateX(-50%) rotate(45deg);border:1px solid #e7c38b;background:radial-gradient(circle,#e6c07688,#44321a9c 45%,#40261677 60%,#ffe9ad9c 68%,#30251488 73%)}
+.rn-room-back{font:inherit;font-size:13px;font-weight:700}
+html.ramadan-season :is(.rn-menu .rn-door-card,.rn-room-header)[data-scene="quran"]{--scene:url("ramadan-tile-quran.webp")}
+html.ramadan-season :is(.rn-menu .rn-door-card,.rn-room-header)[data-scene="adhkar"]{--scene:url("ramadan-tile-adhkar.webp")}
+html.ramadan-season :is(.rn-menu .rn-door-card,.rn-room-header)[data-scene="tasbeeh"]{--scene:url("ramadan-tile-tasbeeh.webp")}
+html.ramadan-season :is(.rn-menu .rn-door-card,.rn-room-header)[data-scene="kindness"]{--scene:url("ramadan-tile-kindness.webp")}
+.rn-dhikr-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.rn-dhikr-choices button[aria-pressed=true]{border-color:#fee4a7!important;background:linear-gradient(135deg,#785b38,#396653)!important;box-shadow:0 0 0 1px #efcf8d}
+.rn-bead-press{display:grid;place-items:center;gap:8px;width:min(100%,270px);aspect-ratio:1;min-height:240px;margin:24px auto 18px;padding:20px;color:#ffeab6;background:radial-gradient(circle at 50% 35%,#46654b,#123d34 60%,#0b2627);border:8px dotted #d9ad68;border-radius:50%;box-shadow:0 0 0 2px #ffe1a1,inset 0 0 28px #d6ad6455,0 14px 36px #0005;cursor:pointer;touch-action:manipulation;font:inherit;transition:transform .2s}
+.rn-bead-press b{font-size:22px;align-self:end}.rn-bead-press strong{font-size:59px;color:#ffe7a9;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 0 15px #f9cf8355}.rn-bead-press small{color:#e4cba6}
+.rn-bead-pulse{animation:rn-bead-pulse .32s ease-out}@keyframes rn-bead-pulse{50%{transform:scale(.98);box-shadow:0 0 0 3px #ffe1a1,inset 0 0 42px #d6ad6499,0 10px 28px #0003}}
+.rn-kindness-room{background:linear-gradient(140deg,#16413deb,#102d32ed),url("ramadan-tile-kindness.webp") center/cover!important}
+.rn-kindness-note{margin:16px 0;border:1px solid #e2c284;border-radius:18px;background:linear-gradient(145deg,#fff0d5,#e8cba3);padding:20px 16px;color:#463222!important;font-size:20px;line-height:1.9;text-align:center;box-shadow:0 8px 20px #0004}
+.rn-worship-room{padding:clamp(10px,3vw,20px)}
+@media(prefers-reduced-motion:reduce){.rn-bead-pulse{animation:none!important}}
