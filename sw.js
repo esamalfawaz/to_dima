@@ -68,3 +68,5 @@ self.addEventListener('fetch',event=>{const u=new URL(event.request.url);let n=s
 // Royal stationery artwork is public and contains no personal wish data.
 
 // Admin-only royal letter studio release, 2027-01-01.
+
+// Royal crown letter and long-message pagination, 2027-01-01.
