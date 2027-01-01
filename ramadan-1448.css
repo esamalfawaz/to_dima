@@ -1,0 +1,85 @@
+/* Seasonal theme is scoped to authenticated Dima-facing pages; no default theme changes. */
+html.ramadan-season{color-scheme:dark;--rn-ink:#f7ead5;--rn-muted:#d2bfa5;--rn-gold:#e6c078;--rn-lamp:#ffeab5;--rn-surface:#123a39;--rn-rose:#ca8495;--rn-bg:#071f24;background:#071f24!important;scroll-behavior:smooth}
+html.ramadan-season body{color:var(--rn-ink)!important;background:radial-gradient(ellipse at 50% 0%,#174d48 0%,transparent 50%),linear-gradient(155deg,#061b21,#102d2e 40%,#241b2e 100%)!important;min-height:100vh;isolation:isolate}
+html.ramadan-season body:before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;opacity:.16;background-image:repeating-linear-gradient(45deg,transparent 0 27px,#d0ac66 28px,transparent 29px 55px),repeating-linear-gradient(-45deg,transparent 0 27px,#d0ac66 28px,transparent 29px 55px);mask-image:linear-gradient(transparent,#000 38%,transparent);animation:none!important}
+html.ramadan-season body:after{content:none!important}
+html.ramadan-season :where(.shell,.wrap){width:min(100% - 24px,1100px);margin-inline:auto}
+html.ramadan-season :where(.masthead,.top,.account-entry,.royal-section-head,.amman-prayer-head,.location-header){color:var(--rn-ink)!important}
+html.ramadan-season :where(.masthead,.top){background:linear-gradient(90deg,#123b38,#0d2329)!important;border:1px solid #b8945966!important;border-radius:19px!important;padding:12px!important;box-shadow:0 9px 28px #0004!important}
+html.ramadan-season :where(.royal-brand strong,.mast-brand strong,.royal-section-head h2,.royal-world h2,.royal-section-head span,.hero h1,.hero h2,.eyebrow,.amman-prayer h2,.location-header h2,main>h1,.panel h2,.card h2,.card h3,.top h1,.top h2){color:var(--rn-lamp)!important;text-shadow:0 1px 10px #e5bb6840}
+html.ramadan-season :where(.royal-hero,.hero,.love-section,.royal-world,.royal-tile,.journal-corner,.feeling-btn,.feelings-grid>button,.amman-prayer,.location-card,.share-visit,.verse-card,.letter-card,.card,.panel,.daily,.book-shell,.cinema-chat,.header-card,.dima-style-gallery,.visit-sharing-badge){background:linear-gradient(140deg,#174943ee,#0b282aee)!important;border-color:#c5a27388!important;color:var(--rn-ink)!important;box-shadow:0 10px 32px #0004,inset 0 0 0 1px #f5d3a415!important;border-radius:22px!important}
+html.ramadan-season :where(.royal-hero,.royal-world,.love-section,.amman-prayer,.location-card,.share-visit,.verse-card,.letter-card,.card,.panel,.daily,.cinema-chat,.dima-style-gallery){border:1px solid #c5a27366!important}
+html.ramadan-season :where(.royal-hero,.hero,.royal-world,.love-section,.amman-prayer,.location-card,.share-visit,.verse-card,.letter-card,.card,.panel,.cinema-chat){position:relative;overflow-wrap:anywhere}
+html.ramadan-season :where(.royal-hero,.royal-world,.love-section,.amman-prayer,.location-card,.verse-card,.letter-card,.card,.panel) :where(p,small,span,label,legend){color:inherit}
+html.ramadan-season :where(.muted,.intro,.soft-note,.royal-tile-copy small,.amman-prayer-source,.phone-hint,.verse-ref,.eyebrow){color:var(--rn-muted)!important}
+html.ramadan-season :where(.royal-icon,.royal-tile-arrow,.royal-seal,.ornament){color:var(--rn-gold)!important;stroke:currentColor}
+html.ramadan-season :where(.royal-tile,.journal-corner,.feeling-btn,.feelings-grid>button){border:1px solid #d8ad6766!important;transition:translate .25s,box-shadow .25s!important}
+html.ramadan-season :where(.royal-tile,.journal-corner,.feeling-btn,.feelings-grid>button):hover{translate:0 -3px;box-shadow:0 10px 25px #0006,0 0 20px #d6a96740!important}
+html.ramadan-season :where(.royal-tile-copy strong,.journal-corner strong,.feeling-btn,.feelings-grid>button){color:#fff3da!important}
+html.ramadan-season :where(.primary-btn,.royal-cta,.back-btn,.location-actions button,.location-header button,.account-entry-link,.map-link,.back,.tabs button){color:#2c2215!important;border:1px solid #e9c981!important;background:linear-gradient(135deg,#f8e7b3,#d0a15d)!important;box-shadow:0 6px 18px #0003!important}
+html.ramadan-season :where(.verse,.personal-message,#secretLetter,.royal-open-paper,.paper){color:#4a2826!important}
+html.ramadan-season :where(.verse-card,.letter-card,.royal-open-paper,.paper){background:linear-gradient(150deg,#fff2d7,#e9c99f)!important;color:#4a2826!important;border-color:#ab7f42!important}
+html.ramadan-season :where(.verse-card,.letter-card,.royal-open-paper,.paper) :where(p,small,span,h1,h2,h3,legend,label){color:#4a2826!important}
+html.ramadan-season :where(.verse-card a,.letter-card a,.paper a){color:#6f342d!important}
+html.ramadan-season :where(input:not([type=checkbox]):not([type=radio]),textarea,select){background:#f8ecd8!important;color:#2c2723!important;border-color:#a88a58!important}
+html.ramadan-season :where(.phone-presence,.amman-prayer-next,.amman-prayer-grid li,.care-grid>*):not([hidden]){background:#092e32!important;color:var(--rn-ink)!important;border-color:#c5a27377!important}
+html.ramadan-season :where([hidden]){display:none!important}
+html.ramadan-season a:focus-visible,html.ramadan-season button:focus-visible{outline:3px solid #f9d995!important;outline-offset:4px}
+.rn-root,.rn-root *{box-sizing:border-box}
+.rn-root{position:relative;color:var(--rn-ink);font-family:inherit;isolation:isolate}
+.rn-palace{position:relative;overflow:hidden;min-height:clamp(400px,108vw,560px);margin:16px 0 22px;border-radius:36px 36px 24px 24px;border:1px solid #e6c078a0;background:#092629 url("ramadan-palace-1448.webp") center 42%/cover no-repeat;display:flex;align-items:flex-end;justify-content:center;text-align:center;box-shadow:0 22px 80px #0008,inset 0 0 0 7px #18170f40}
+.rn-palace:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,#09262900 25%,#071c2260 45%,#071c22ed 86%,#071c22);pointer-events:none}
+.rn-palace:after{content:"";position:absolute;inset:12px;border:1px solid #e9bf724f;border-radius:27px 27px 17px 17px;pointer-events:none}
+.rn-palace-content{position:relative;z-index:2;padding:22px 20px 40px;max-width:570px}
+.rn-eyebrow{font-size:12px;letter-spacing:.12em;color:#f6d498!important;font-weight:800;margin:0 0 12px}
+.rn-palace h1{color:#ffe8b6!important;font-weight:800;font-size:clamp(33px,8.5vw,66px);line-height:1.18;margin:0;text-shadow:0 4px 18px #000,0 0 32px #fedb8a60;font-family:Georgia,'Noto Naskh Arabic','Aref Ruqaa',serif}
+.rn-palace p:not(.rn-eyebrow){color:#fff1dc!important;font-size:clamp(14px,3.8vw,19px);line-height:1.8;margin:12px 0 19px;text-shadow:0 1px 9px #000}
+.rn-button{appearance:none;border-radius:99px;border:1px solid #f8dca0;cursor:pointer;background:linear-gradient(120deg,#f9e5ac,#d3a257);color:#30220e!important;font:inherit;font-weight:800;padding:11px 18px;box-shadow:0 6px 25px #0004;transition:transform .2s}
+.rn-button:hover{transform:translateY(-2px)}.rn-button.secondary{color:#fff2d7!important;background:#142f30;border-color:#c0a06d}
+.rn-palace-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.rn-seal{display:block;margin:0 auto 8px;width:58px;height:58px;border:1px solid #f3d394;border-radius:50%;font-size:34px;line-height:55px;color:#ffe4a0!important;background:#0b302c88;box-shadow:0 0 25px #edcc8044}
+.rn-star{position:absolute;pointer-events:none;color:#ffeabb;font-size:13px;z-index:1;animation:rn-twinkle 4s ease-in-out infinite;text-shadow:0 0 9px #ffe4a4}
+.rn-star:nth-of-type(1){left:14%;top:28%;animation-delay:1s}.rn-star:nth-of-type(2){left:73%;top:18%;animation-delay:1.9s}.rn-star:nth-of-type(3){left:81%;top:47%;animation-delay:.5s}.rn-star:nth-of-type(4){left:22%;top:53%;animation-delay:2.8s}
+@keyframes rn-twinkle{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1.3)}}
+.rn-section{margin:18px 0 26px;border:1px solid #caab7055;border-radius:24px;background:linear-gradient(140deg,#143b3aee,#0c272bee);padding:20px;box-shadow:0 14px 44px #0003}
+.rn-section-heading{display:flex;justify-content:space-between;align-items:end;gap:8px;margin-bottom:16px}
+.rn-section-heading h2{color:#ffe1a8!important;font-size:clamp(22px,5vw,32px);margin:0;line-height:1.4}
+.rn-section-heading span{color:#d9c39e!important;font-size:12px;white-space:nowrap}
+.rn-section p{color:#e7d7c4!important;line-height:1.75}
+.rn-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.rn-menu a,.rn-menu button{border:1px solid #d1b17766;background:linear-gradient(145deg,#1f5148,#143b39);color:#fff1dc!important;border-radius:17px;padding:13px 9px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font:inherit;cursor:pointer;min-height:103px;box-shadow:inset 0 1px 0 #f6e1aa30}
+.rn-menu a:nth-child(3n+2),.rn-menu button:nth-child(3n+2){background:linear-gradient(145deg,#563041,#302638)}
+.rn-menu svg{width:31px;height:31px;fill:none;stroke:#f5d28e;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #f4cc7840)}
+.rn-menu strong{font-size:15px;color:#fff2d8!important}.rn-menu small{font-size:11px;color:#d8c2a6!important}
+.rn-lanterns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.rn-lantern{background:#0b272a;border:1px solid #a68b5970;border-radius:15px;padding:7px 0;color:#f6d9a4;display:flex;align-items:center;flex-direction:column;gap:3px;font:inherit;cursor:pointer;min-width:0;touch-action:manipulation}
+.rn-lantern svg{width:26px;height:34px;stroke:#e7b95e;fill:#6e4924;stroke-width:1.5;transition:filter .4s,fill .4s}
+.rn-lantern.unlocked svg{fill:#f9e29b;filter:drop-shadow(0 0 7px #f8b85e)}
+.rn-lantern.opened{border-color:#dfbf87;box-shadow:inset 0 0 11px #f9d79740}.rn-lantern[disabled]{opacity:.38;cursor:default}
+.rn-lantern span{font-size:12px;font-weight:bold}.rn-lantern:focus-visible{outline:2px solid #fff2c1}
+.rn-progress{display:flex;align-items:center;gap:12px;color:#e4c48b!important;font-size:12px}
+.rn-track{height:7px;border-radius:50px;background:#071f22;overflow:hidden;flex:1}.rn-fill{height:100%;display:block;background:linear-gradient(90deg,#e5b763,#f4dba2);border-radius:inherit;transition:width .35s}
+.rn-tiny-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 15px;margin:12px 0 18px;background:linear-gradient(100deg,#183a39,#513041);border:1px solid #d5ac6577;border-radius:16px;color:#ffe5b6!important;font-size:14px}
+.rn-tiny-banner a{color:#f9dda5!important;text-decoration:none;font-weight:800}
+.rn-dialog{border:1px solid #dcb875;color:#fff3e1;background:linear-gradient(160deg,#123f3a,#152728 65%,#4a2738);border-radius:30px;max-width:min(92vw,550px);width:100%;padding:0;box-shadow:0 26px 90px #0008;max-height:85vh;overflow:auto;direction:rtl}
+.rn-dialog::backdrop{background:#061012d9;backdrop-filter:blur(8px)}
+.rn-dialog-art{height:160px;background:linear-gradient(0deg,#123b38,transparent 80%),url("ramadan-palace-1448.webp") center 24%/cover;border-radius:29px 29px 0 0}
+.rn-dialog-inner{padding:10px 24px 24px;text-align:center}.rn-dialog h2{margin:5px 0 12px;font:800 30px/1.45 Georgia,'Noto Naskh Arabic',serif;color:#ffe5a9!important}
+.rn-dialog p{font-size:17px;line-height:2;white-space:pre-line;color:#f7e9d4!important}
+.rn-dialog-close{position:absolute;z-index:2;top:10px;left:10px;width:38px;height:38px;border-radius:50%;border:1px solid #dfbe83;background:#14292dee;color:#fff0d6;font-size:25px;cursor:pointer}
+.rn-has-spark{position:fixed;z-index:10000;pointer-events:none;width:8px;height:8px;background:#fce3a9;border-radius:50%;box-shadow:0 0 12px #f6ba60;animation:rn-spark .72s ease-out forwards}
+@keyframes rn-spark{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.rn-preview-ribbon{position:relative;z-index:2;margin:6px 0 12px;border-radius:9px;padding:8px;text-align:center;background:#f6e5b9;color:#3a2b18;font-size:12px;font-weight:bold}
+.rn-note{font-size:12px!important;opacity:.8}
+@media(min-width:700px){.rn-palace{min-height:630px;background-position:center 45%}.rn-menu{grid-template-columns:repeat(4,minmax(0,1fr))}.rn-lanterns{grid-template-columns:repeat(10,minmax(0,1fr))}.rn-section{padding:26px}}
+@media(max-width:380px){.rn-section{padding:14px}.rn-menu{gap:8px}.rn-palace-content{padding-inline:12px}.rn-lanterns{gap:5px}}
+@media(prefers-reduced-motion:reduce){html.ramadan-season{scroll-behavior:auto}.rn-root *,.rn-has-spark,.rn-star{animation:none!important;transition:none!important}.rn-has-spark{display:none}}
+/* The real loading screen keeps its duration and logic, but gets the Ramadan visual. */
+html.ramadan-season #diwan-loading{background:linear-gradient(180deg,#09292b22,#061d23c9),url("ramadan-palace-1448.webp") center/cover!important;color:#fff1d5!important}
+html.ramadan-season .diwan-loading-card{background:linear-gradient(140deg,#194742ed,#102b2bea)!important;border-color:#e5bf7f!important;box-shadow:0 0 0 6px #d8ba6440,0 20px 60px #0008!important}
+html.ramadan-season .diwan-loading-emblem,html.ramadan-season .diwan-loading-card h2{color:#f8e0a8!important}
+html.ramadan-season .diwan-loading-card p,html.ramadan-season .diwan-loading-card small{color:#f8e8d0!important}
+html.ramadan-season .diwan-loading-stars{filter:hue-rotate(20deg)}
+html.ramadan-season :where(.royal-tile,.journal-corner,.feelings-grid>button,.rn-menu a,.rn-menu button){min-width:0}
+html.ramadan-season .rn-dialog[open]{display:block!important}
+html.ramadan-season :where(.rn-dialog,.rn-root) button:disabled{cursor:default}
