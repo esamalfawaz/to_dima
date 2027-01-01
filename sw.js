@@ -66,3 +66,5 @@ self.addEventListener('fetch',event=>{const u=new URL(event.request.url);let n=s
 // 2026-12-31: royal illustrated wish stationery, local PNG.
 
 // Royal stationery artwork is public and contains no personal wish data.
+
+// Admin-only royal letter studio release, 2027-01-01.
