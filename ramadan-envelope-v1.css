@@ -139,3 +139,102 @@
   .rde .rde-letter{padding:18px 12px 26px}.rde .rde-envelope{min-height:80px}
 }
 @media(prefers-reduced-motion:reduce){.rde .rde-flap,.rde .rde-paper-motion,.rde .rde-letter{transition:none!important;animation:none!important}}
+
+/* v2 royal folded stationery: photo front and matching dimensional folds.
+   Explicit ink rules beat the seasonal root's .rn-section p!important. */
+.rde .rde-stage{
+  padding:76px clamp(9px,3vw,26px) 23px;gap:17px;border-radius:22px;
+  background:
+    radial-gradient(ellipse at 50% -10%,#4a5b3b88,transparent 49%),
+    radial-gradient(ellipse at 50% 65%,#49202a5f,transparent 68%),
+    linear-gradient(145deg,#172e27,#0c201e 65%,#201417);
+  border-color:#b88f50;box-shadow:0 14px 40px #0006,inset 0 0 32px #090f0caf,0 0 0 3px #c19b552e;
+}
+.rde .rde-stage::before{inset:6px;border:1px solid #e5bb7255;border-radius:16px}
+.rde .rde-moon{width:84px;top:7px;filter:drop-shadow(0 0 12px #ffca7055)}
+.rde .rde-lantern{filter:drop-shadow(0 8px 13px #ffc9778a)}
+.rde .rde-object{width:min(100%,485px)}
+.rde .rde-envelope{
+  aspect-ratio:1.5;border-radius:5px;box-shadow:0 16px 28px #0007;
+}
+.rde .rde-envelope::after{
+  content:"";position:absolute;z-index:6;inset:0;border-radius:5px;
+  background:url("ramadan-envelope-royal-v2.webp") center/100% 100% no-repeat;
+  opacity:1;pointer-events:none;transition:opacity .20s ease .74s;
+}
+.rde.rde-open .rde-envelope::after{opacity:0;transition:opacity .16s ease}
+.rde .rde-envelope::before{
+  content:"";position:absolute;z-index:4;inset:7px;border:1px solid #e8bb6b99;border-top:0;
+  border-radius:1px 1px 4px 4px;pointer-events:none;box-shadow:inset 2px -2px 0 #bd915436;
+}
+.rde .rde-back{
+  background:
+    repeating-linear-gradient(112deg,#f7d3a910 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at 50% 5%,#67313b,#42131d 65%,#280c15);
+  box-shadow:0 8px 19px #020806ad,inset 0 0 0 1px #d5a26099;
+}
+.rde .rde-fold-left{background:repeating-linear-gradient(126deg,#fdc5a30b 0 1px,transparent 1px 3px),linear-gradient(149deg,#9a454b,#6a222c 60%,#45131e)}
+.rde .rde-fold-right{background:repeating-linear-gradient(47deg,#fbd3a80b 0 1px,transparent 1px 3px),linear-gradient(227deg,#85363e,#5a1c28 60%,#3a111b)}
+.rde .rde-fold-bottom{background:repeating-linear-gradient(120deg,#eabf9f0e 0 1px,transparent 1px 3px),radial-gradient(ellipse at 48% 0%,#8a3841,#5c1e2c 61%,#42131f)}
+.rde .rde-bottom-emboss{bottom:10px;font-size:21px;color:#dabb7a;text-shadow:0 1px 1px #260b11}
+.rde .rde-flap{height:65%;transform:perspective(900px) rotateX(0deg)}
+.rde .rde-face-outside{
+  clip-path:polygon(0 0,100% 0,100% 26%,50% 100%,0 26%);
+  background:
+    radial-gradient(ellipse at 50% 90%,transparent 0 23%,#67232d33 46%),
+    url("ramadan-envelope-royal-v2.webp") top center/100% 153.846% no-repeat,
+    linear-gradient(155deg,#8e3a42,#601b2b);
+}
+.rde .rde-face-inside{
+  clip-path:polygon(0 0,100% 0,100% 26%,50% 100%,0 26%);
+  background:
+    repeating-linear-gradient(45deg,#c58d454a 0 1px,transparent 1px 9px),
+    repeating-linear-gradient(-45deg,#c58d454a 0 1px,transparent 1px 9px),
+    radial-gradient(ellipse at 50% 95%,#b98a4f,#5a2130 65%,#421321);
+  box-shadow:inset 0 0 12px #936539;
+}
+.rde .rde-seal{
+  top:73%;width:clamp(44px,15vw,74px);border-color:#ecca80;
+  color:#ffdf9b;box-shadow:inset 0 0 0 3px #7a512553,inset 0 3px 5px #ffe4a6a8,0 4px 8px #260b14a0;
+  background:radial-gradient(circle at 29% 27%,#ffe5aa,#c68c3b 47%,#8b5826 80%);
+}
+.rde.rde-open .rde-flap{transform:perspective(900px) rotateX(179deg)}
+/* Keep the lower edge of the moving letter at the envelope seam: it never floats. */
+.rde .rde-paper-motion{margin:0 2%;z-index:2}
+.rde .rde-paper-mask{display:flex;flex-direction:column;justify-content:flex-end;min-height:0;overflow:hidden;padding:0 1px}
+.rde .rde-stage .rde-letter{
+  flex:none;align-self:stretch;
+  background:#fff8e7!important;
+  background-image:radial-gradient(ellipse at 50% 0%,#fffdf6,#fff8e7 84%,#f8edcd)!important;
+  border:1px solid #aa813b;border-radius:5px 5px 0 0;
+  padding:24px clamp(16px,4vw,26px) 39px;
+  color:#291b12!important;-webkit-text-fill-color:#291b12!important;
+  box-shadow:0 5px 13px #30130870,inset 0 0 16px #bca07020;
+}
+.rde .rde-stage .rde-letter::before{inset:7px;border:1px solid #af843f;border-radius:2px}
+.rde .rde-stage .rde-letter::after{inset:10px;border:1px solid #dbbc78;border-radius:2px}
+.rde .rde-stage .rde-letter .rde-paper-ornament{color:#956c2d!important;-webkit-text-fill-color:#956c2d!important;text-shadow:none!important}
+.rde .rde-stage .rde-letter .rde-paper-title{
+  color:#6b2833!important;-webkit-text-fill-color:#6b2833!important;text-shadow:none!important;
+  font:700 clamp(24px,6vw,32px)/1.4 var(--rde-display);margin:5px 0 8px;
+}
+.rde .rde-stage .rde-letter .rde-letter-text{
+  color:#27180f!important;-webkit-text-fill-color:#27180f!important;text-shadow:none!important;
+  opacity:1!important;filter:none!important;
+  font:600 clamp(18px,4.5vw,23px)/1.85 "Noto Naskh Arabic",Cairo,Tahoma,Arial,serif;
+  margin:0;padding:0;word-spacing:normal;letter-spacing:normal;overflow-wrap:anywhere;
+}
+.rde .rde-stage .rde-letter .rde-paper-signature{
+  color:#6b2833!important;-webkit-text-fill-color:#6b2833!important;text-shadow:none!important;
+  font:700 18px/1.4 var(--rde-display);
+}
+.rde .rde-paper-rule{background:linear-gradient(90deg,transparent,#ad7d32,transparent);width:86%;margin-bottom:11px}
+.rde .rde-hint{background:linear-gradient(140deg,#f4dda8,#be8a3f);color:#392217!important;-webkit-text-fill-color:#392217!important;border-color:#f2d9a1;box-shadow:0 4px 13px #0005;font-weight:800}
+.rde .rde-hint span{color:#6e2b31!important;-webkit-text-fill-color:#6e2b31!important}
+@media(max-width:420px){
+  .rde .rde-stage{padding:68px 8px 17px;gap:13px}
+  .rde .rde-paper-motion{margin:0 1%}
+  .rde .rde-stage .rde-letter{padding:23px 15px 33px}
+  .rde .rde-stage .rde-letter .rde-letter-text{font-size:18px;line-height:1.8}
+}
+@media(prefers-reduced-motion:reduce){.rde .rde-envelope::after{transition:none!important}}

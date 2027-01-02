@@ -29,3 +29,11 @@
 .rw-module .rw-source{margin:15px 0;text-align:center;font-size:.86rem;color:var(--rw-soft)}
 .rw-module .rw-notice{max-width:100%;font:12px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
 @media(max-width:500px){.rw-module{border-radius:18px;padding:10px}.rw-module .rw-tab{flex-basis:30%}.rw-module .rw-reading{padding:12px}.rw-module .rw-dhikr,.rw-module .rw-verses,.rw-module .rw-verse-inline{font-size:1.28rem;line-height:2.2}.rw-module .rw-list{max-height:190px}}
+
+/* Keep the reading area near the start of a small screen. Advanced controls
+   remain immediately available and retain their current selections. */
+.rw-module .rw-advanced{border-top:1px solid #d9b77548;padding-top:5px}
+.rw-module .rw-advanced>summary{font-size:1rem;font-weight:700;color:var(--rw-gold);min-height:44px;padding:8px 3px;cursor:pointer}
+.rw-module .rw-advanced[open]>.rw-input{margin-bottom:6px}
+.rw-module .rw-controls .rw-tabs{margin-block:2px}
+.rw-module .rw-controls .rw-tabs .rw-btn{flex:1 1 105px}

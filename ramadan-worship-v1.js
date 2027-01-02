@@ -44,9 +44,9 @@ const adhkar=[
 function mount(host, {kind='quran', preview=false}={}) {
  if(!(host instanceof Element))throw new TypeError('host required');
  const root=node('section','rw-module');root.dir='rtl';root.lang='ar';host.append(root);
- let dead=false;
+ let dead=false, restartedCleanup=null;
  const live=()=>!dead&&root.isConnected;
- const cleanup=()=>{dead=true;root.remove();};
+ const cleanup=()=>{dead=true;root.remove();if(restartedCleanup){restartedCleanup();restartedCleanup=null;}};
  const title=node('h2','rw-title',kind==='quran'?'نور القرآن':'سكينة الذكر');
  root.append(title);
  if(kind==='adhkar'){
@@ -97,13 +97,13 @@ function mount(host, {kind='quran', preview=false}={}) {
   const menu=node('select','rw-input');menu.setAttribute('aria-label','اختيار السورة');
   const start=node('select','rw-input');start.setAttribute('aria-label','بداية القراءة');
   const length=node('select','rw-input');length.setAttribute('aria-label','عدد الآيات');
-  [['all','السورة كاملة'],['5','٥ آيات'],['10','١٠ آيات'],['20','٢٠ آية']].forEach(([v,label])=>{const o=node('option','',label);o.value=v;length.append(o);});
+  [['all','حتى آخر السورة'],['5','٥ آيات'],['10','١٠ آيات'],['20','٢٠ آية']].forEach(([v,label])=>{const o=node('option','',label);o.value=v;length.append(o);});
   let current=1, selected=null;
   function updateList(){
     const q=normalized(search.value);const matches=d.surahs.filter(s=>!q||normalized(s.name).includes(q)||s.number.toString()===q);
     list.replaceChildren();
     if(!matches.length)list.append(node('p','rw-small','لم يتم العثور على سورة بهذا الاسم.'));
-    else matches.forEach(s=>{const b=btn(ar(s.number)+' · '+s.name,()=>{menu.value=s.number;load(s.number);search.value='';list.replaceChildren();},'rw-surahpick');list.append(b);});
+    else matches.forEach(s=>{const b=btn(ar(s.number)+' · '+s.name,()=>{menu.value=s.number;load(s.number);search.value='';list.replaceChildren();advanced.open=false;},'rw-surahpick');list.append(b);});
   }
   search.addEventListener('input',()=>{if(search.value.trim())updateList();else list.replaceChildren();});
   d.surahs.forEach(s=>{const o=node('option','',ar(s.number)+' · '+s.name+' ('+ar(s.count)+' آية)');o.value=s.number;menu.append(o);});
@@ -112,7 +112,8 @@ function mount(host, {kind='quran', preview=false}={}) {
   const next=btn('السورة التالية',()=>{if(current<114)load(current+1);});
   nav.append(prev,next);
   const options=node('div','rw-options');options.append(start,length);
-  controls.append(search,list,menu,nav,node('p','rw-small','اختاري موضع البداية وعدد الآيات من هذه السورة.'),options);
+  const advanced=node('details','rw-advanced');advanced.append(node('summary','','بحث واختيار ورد قصير'),search,list,node('p','rw-small','اختاري موضع البداية وعدد الآيات من هذه السورة.'),options);
+  controls.append(menu,nav,advanced);
   root.append(controls,textArea);
   function render(){
       if(!selected||!live())return;
@@ -141,7 +142,7 @@ function mount(host, {kind='quran', preview=false}={}) {
   menu.addEventListener('change',()=>load(+menu.value));start.addEventListener('change',render);length.addEventListener('change',render);
   source(root,d);
   load(1);
- }).catch(()=>{if(live()){status.replaceChildren('تعذر تحميل فهرس القرآن. ',btn('إعادة فتح القارئ',()=>{cleanup();mount(host,{kind,preview});}),link('قراءة القرآن على Tanzil','https://tanzil.net/'));}});
+ }).catch(()=>{if(live()){status.replaceChildren('تعذر تحميل فهرس القرآن. ',btn('إعادة فتح القارئ',()=>{dead=true;root.remove();restartedCleanup=mount(host,{kind,preview});}),link('قراءة القرآن على Tanzil','https://tanzil.net/'));}});
  return cleanup;
 }
 window.RamadanWorship=Object.freeze({mount});
