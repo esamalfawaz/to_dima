@@ -618,3 +618,5 @@ html.ramadan-season .rn-physical-book .rn-book-running-head{padding-left:34px}
 html.ramadan-season .rn-bookmark-status{font-size:11px;color:#ebd6b2!important;text-align:center;line-height:1.5;margin:8px 0 4px}
 html.ramadan-season .rn-bookmark-status[hidden]{display:none!important}
 html.ramadan-season .rn-book-stage.rn-book-turning .rn-bookmark-ribbon{pointer-events:none}
+
+html.ramadan-season .rn-sahaba-scopes{margin:0 0 12px;gap:6px}html.ramadan-season .rn-sahaba-scopes .rn-sahaba-filter{min-height:44px;padding:9px 5px;font-weight:800;letter-spacing:0;font-size:clamp(11px,3.4vw,14px)}html.ramadan-season .rn-sahaba-scopes .rn-sahaba-filter[aria-pressed=true]{background:linear-gradient(145deg,#e8c789,#bd954f)!important;color:#23362b!important;border-color:#eac98f!important}
