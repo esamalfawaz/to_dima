@@ -552,3 +552,69 @@ html.ramadan-season .rn-book-bar{position:sticky;top:max(73px,calc(env(safe-area
 html.ramadan-season .rn-book-bar .rn-sahaba-return{min-height:42px;padding:8px 12px;font-size:14px}
 html.ramadan-season .rn-book-running-head{scroll-margin-top:137px}
 @media(max-width:350px){html.ramadan-season .rn-book-paper{padding-inline:13px!important}.rn-book-bar-title{font-size:11px!important}}
+
+/* V14: one real-proportion bound paper leaf, with an Arabic (right-hand) spine. */
+html.ramadan-season .rn-physical-book{max-width:590px;width:100%;min-width:0;perspective:none}
+html.ramadan-season .rn-physical-book .rn-book-bar{gap:7px;flex-wrap:wrap}
+html.ramadan-season .rn-physical-book .rn-sahaba-return{font-size:12px;min-height:42px;padding:8px 10px}
+html.ramadan-season .rn-physical-book .rn-book-bar-title{flex:1;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+html.ramadan-season .rn-book-sound{font:inherit;font-size:12px;color:#f9dfb1!important;background:#281e19!important;border:1px solid #91764b!important;border-radius:8px;min-height:40px;min-width:65px;padding:6px 8px;cursor:pointer}
+html.ramadan-season .rn-book-sound[aria-pressed=false]{color:#cfbfa8!important;background:#49382b!important}
+html.ramadan-season .rn-book-stage{--rn-leaf-height:clamp(340px,66vh,635px);--rn-leaf-height:clamp(340px,66dvh,635px);height:var(--rn-leaf-height);position:relative;direction:rtl;min-width:0;max-width:100%;isolation:isolate;overflow:hidden;perspective:1250px;perspective-origin:100% 50%;touch-action:pan-y;margin:8px 0 0;border-radius:5px 9px 9px 5px;background:linear-gradient(90deg,#60422c 0,#775337 3%,#36261e 5%,#3a271d 100%)!important;border:1px solid #7e674a;box-shadow:0 16px 34px #0008,0 2px 4px #0006}
+html.ramadan-season .rn-book-stage::before{content:"";position:absolute;inset:5px 5px 3px 2px;border-radius:2px 5px 5px 2px;background:repeating-linear-gradient(0deg,#d6c6a6 0px,#d6c6a6 1px,#f2e6cd 1px,#f2e6cd 2px,#b5a27f 2px,#b5a27f 3px);box-shadow:inset -4px 0 12px #624c3060;pointer-events:none}
+html.ramadan-season .rn-book-stage:focus-visible{outline:3px solid #e6c58c;outline-offset:3px}
+html.ramadan-season .rn-physical-book .rn-book-leaf,html.ramadan-season .rn-book-measure{position:absolute;inset:5px 5px 9px 11px;min-width:0;min-height:0;width:auto;height:auto;transform:none;animation:none!important}
+html.ramadan-season .rn-book-measure{visibility:hidden;pointer-events:none;z-index:-1}
+html.ramadan-season .rn-physical-book .rn-book-paper{width:100%;height:100%;max-height:none;min-height:0;box-sizing:border-box;margin:0!important;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:clamp(12px,3.5vw,27px) clamp(15px,4vw,34px) 12px!important;border:1px solid #d0c2a5!important;border-radius:2px 3px 4px 3px!important;color:#352c24!important;background:linear-gradient(90deg,#ad977419,transparent 5%,transparent 86%,#92744912 94%,#55402a33 99%,#9e88602d),radial-gradient(ellipse at 40% 10%,#fffef4,#faf2dc 75%,#efe4ca)!important;box-shadow:inset -7px 0 15px #735a4130,inset 1px 0 3px #ecd9b869,0 2px 3px #5039204f;overflow:hidden}
+html.ramadan-season .rn-physical-book .rn-book-running-head{font-size:11px;color:#7f6e57!important;padding:0 0 5px;border-bottom:1px solid #b9aa8e;gap:5px;line-height:1.35;min-width:0}
+html.ramadan-season .rn-physical-book .rn-book-running-head span{color:#7f6e57!important}
+html.ramadan-season .rn-book-reading-body{margin:0!important;padding:0 0 2px!important;min-height:0!important;max-height:100%;overflow:hidden;box-sizing:border-box;display:block;text-align:right;font-family:'Noto Naskh Arabic','Amiri',Tahoma,Arial,sans-serif}
+html.ramadan-season .rn-physical-book .rn-book-reading-body h3{font-family:'Noto Naskh Arabic','Amiri',Tahoma,serif;font-weight:700;font-size:clamp(20px,5.5vw,28px);color:#433323!important;line-height:1.56;margin:1px 0 13px;text-align:center;overflow-wrap:anywhere}
+html.ramadan-season .rn-physical-book .rn-book-chapter-number{font-family:'Noto Naskh Arabic',Tahoma,serif;font-size:11px;line-height:1.4;color:#786549!important;text-align:center;margin:4px 0 5px}
+html.ramadan-season .rn-physical-book .rn-book-reading-body p{font-family:'Noto Naskh Arabic','Amiri',Tahoma,Arial,sans-serif!important;font-size:clamp(16px,4.4vw,19px)!important;font-weight:400!important;line-height:1.94!important;color:#352c24!important;text-align:right;margin:0 0 .78em!important;text-indent:.85em;white-space:pre-wrap;overflow-wrap:anywhere;orphans:2;widows:2}
+html.ramadan-season .rn-physical-book .rn-book-reading-body p:last-child{margin-bottom:0!important}
+html.ramadan-season .rn-physical-book .rn-book-reading-body .rn-book-continued-paragraph{text-indent:0}
+html.ramadan-season .rn-physical-book .rn-book-continuation h3{font-size:clamp(17px,4.4vw,23px);margin:0 0 10px;color:#63543f!important}
+html.ramadan-season .rn-physical-book .rn-book-continuation .rn-book-chapter-number{margin:2px 0 3px}
+html.ramadan-season .rn-physical-book .rn-book-footer{padding:4px 0 0;line-height:1.2;font-size:11px;color:#857356!important;border-top:1px solid #cabb9f}
+html.ramadan-season .rn-physical-book .rn-book-footer span{color:#857356!important}
+html.ramadan-season .rn-physical-book .rn-book-cover{height:100%;min-height:0;width:100%;max-width:none;margin:0!important;box-sizing:border-box;gap:12px;padding:clamp(19px,5vw,38px);border:1px solid #755e46;border-radius:3px 5px 6px 4px!important;overflow:hidden;align-content:center;justify-items:center;background:repeating-linear-gradient(90deg,#fff0 0 2px,#ffffff07 2px 3px),repeating-linear-gradient(0deg,#0000 0 2px,#0000000b 2px 3px),linear-gradient(90deg,#4b3227,#654936 6%,#6b503d 87%,#3d2b23 95%,#6d513b 98%,#4c3026)!important;box-shadow:inset 0 0 25px #2c2019aa,inset -13px 0 18px #261b176e}
+html.ramadan-season .rn-physical-book .rn-book-cover::before{inset:12px 19px 12px 12px;border:1px solid #ba9e774f;box-shadow:none;border-radius:2px}
+html.ramadan-season .rn-physical-book .rn-book-cover h2{font:700 clamp(25px,7.4vw,38px)/1.4 'Noto Naskh Arabic','Amiri',Tahoma,serif;color:#f0e0c1!important;text-shadow:0 1px 1px #2c2019}
+html.ramadan-season .rn-physical-book .rn-book-cover p{font-size:14px;color:#ead7b4!important;line-height:1.6}
+html.ramadan-season .rn-physical-book .rn-book-cover-series{font-size:13px;letter-spacing:.04em;color:#d6c5a7!important}
+html.ramadan-season .rn-physical-book .rn-book-cover .rn-book-volume{font-size:12px;color:#e0c9a3!important}
+html.ramadan-season .rn-physical-book .rn-book-cover .rn-book-ornament{font-size:21px;margin:3px;color:#ceb18a!important}
+html.ramadan-season .rn-physical-book .rn-book-cover .rn-book-open,html.ramadan-season .rn-physical-book .rn-book-cover .rn-book-resume{min-height:43px;font-size:14px;max-width:235px;margin:2px 0;background:#f5e4c3!important;color:#563d2b!important;border:1px solid #a78c64!important;box-shadow:0 2px 4px #1a140d4a}
+html.ramadan-season .rn-physical-book .rn-book-cover .rn-book-resume{background:#79573b!important;color:#f1dfbb!important}
+html.ramadan-season .rn-book-tools{display:grid;gap:8px;margin-top:13px}
+html.ramadan-season .rn-book-tools[hidden]{display:none!important}
+html.ramadan-season .rn-book-tools .rn-book-nav{margin:0;gap:9px;direction:rtl}
+html.ramadan-season .rn-book-tools .rn-book-nav button{font-size:14px;min-height:45px}
+html.ramadan-season .rn-book-tools .rn-book-progress{height:4px;margin:0 0 3px}
+html.ramadan-season .rn-book-tools .rn-sahaba-sources{margin:0!important;padding:3px 11px;background:#f4e6cc!important;color:#503a26!important;border-color:#bba483}
+html.ramadan-season .rn-book-tools .rn-sahaba-sources summary{font-size:13px;min-height:36px;color:#644c31!important}
+html.ramadan-season .rn-book-tools .rn-book-chapter-list{max-height:240px;overflow:auto}
+html.ramadan-season .rn-book-turn-sheet{position:absolute;inset:5px 5px 9px 11px;z-index:20;transform-origin:right center;transform-style:preserve-3d;pointer-events:none;will-change:transform;backface-visibility:visible;--rn-leaf-turn:650ms}
+html.ramadan-season .rn-book-sheet-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d;border-radius:3px;overflow:hidden;box-shadow:-9px 7px 22px #4f392d72}
+html.ramadan-season .rn-book-sheet-front{transform:translateZ(.5px)}
+html.ramadan-season .rn-book-sheet-back{transform:rotateY(180deg) translateZ(.5px);background:linear-gradient(90deg,#e3d8bc,#f6ecd4 25%,#faf4e2 80%,#d1c1a0)}
+html.ramadan-season .rn-book-sheet-grain{position:absolute;inset:6%;background:repeating-linear-gradient(0deg,transparent 0 21px,#ac9b7920 22px 23px,transparent 24px 30px);opacity:.37}
+html.ramadan-season .rn-book-sheet-curl{position:absolute;inset:0;pointer-events:none;backface-visibility:hidden;transform:translateZ(1.5px);background:linear-gradient(90deg,#fffdf359 0%,#d0b7952b 12%,transparent 36%,#50361c15 70%,#291a0d55 100%);mix-blend-mode:multiply;opacity:0;animation:rnPhysicalCurl var(--rn-leaf-turn) ease-in-out forwards}
+html.ramadan-season .rn-book-turning-next{animation:rnPhysicalNext var(--rn-leaf-turn) cubic-bezier(.27,.56,.25,1) forwards}
+html.ramadan-season .rn-book-turning-back{animation:rnPhysicalBack var(--rn-leaf-turn) cubic-bezier(.18,.62,.21,1) forwards}
+@keyframes rnPhysicalNext{0%{transform:rotateY(0deg) skewY(0deg);filter:brightness(1)}20%{transform:rotateY(23deg) skewY(-1deg);filter:brightness(1.035)}52%{transform:rotateY(82deg) skewY(-2deg);filter:brightness(.84)}76%{transform:rotateY(132deg) skewY(-1deg);filter:brightness(.96)}100%{transform:rotateY(179deg);filter:brightness(1)}}
+@keyframes rnPhysicalBack{0%{transform:rotateY(179deg)}30%{transform:rotateY(125deg) skewY(1deg);filter:brightness(.9)}55%{transform:rotateY(72deg) skewY(2deg);filter:brightness(.87)}80%{transform:rotateY(19deg) skewY(1deg);filter:brightness(1.04)}100%{transform:rotateY(0deg);filter:brightness(1)}}
+@keyframes rnPhysicalCurl{0%,100%{opacity:0}15%{opacity:.50}40%,65%{opacity:1}88%{opacity:.48}}
+html.ramadan-season .rn-book-stage.rn-book-turning .rn-book-leaf{box-shadow:inset -12px 0 14px #4e37214a}
+@media(max-width:350px){html.ramadan-season .rn-book-stage{--rn-leaf-height:clamp(330px,65dvh,575px)}html.ramadan-season .rn-physical-book .rn-book-reading-body p{font-size:16px!important;line-height:1.85!important}html.ramadan-season .rn-physical-book .rn-book-paper{padding-inline:12px!important}html.ramadan-season .rn-physical-book .rn-book-bar-title{font-size:11px}html.ramadan-season .rn-book-sound{font-size:11px;min-width:57px;padding:6px}html.ramadan-season .rn-physical-book .rn-sahaba-return{font-size:11px;padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){html.ramadan-season .rn-book-turn-sheet{display:none!important;animation:none!important}html.ramadan-season .rn-book-sheet-curl{animation:none!important}}
+/* A real hanging cloth ribbon; filled red when the currently-open leaf is marked. */
+html.ramadan-season .rn-bookmark-ribbon{position:absolute;top:0;left:23px;width:30px;min-height:43px;height:43px;padding:3px 2px 10px;margin:0;border:0!important;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);z-index:8;cursor:pointer;color:#fff7e8!important;font-size:18px;background:linear-gradient(90deg,#984c57,#a86a70 24%,#a0525d 80%,#743d4b)!important;box-shadow:2px 2px 4px #0006;filter:drop-shadow(1px 2px 2px #4f3629aa)}
+html.ramadan-season .rn-bookmark-ribbon[hidden]{display:none!important}
+html.ramadan-season .rn-bookmark-ribbon.rn-bookmark-marked{height:53px;background:linear-gradient(90deg,#6f2034,#982e48 26%,#7e1e35 82%,#561c2c)!important}
+html.ramadan-season .rn-bookmark-ribbon:focus-visible{outline:none;filter:drop-shadow(0 0 3px #ab742c) brightness(1.28)}
+html.ramadan-season .rn-physical-book .rn-book-running-head{padding-left:34px}
+html.ramadan-season .rn-bookmark-status{font-size:11px;color:#ebd6b2!important;text-align:center;line-height:1.5;margin:8px 0 4px}
+html.ramadan-season .rn-bookmark-status[hidden]{display:none!important}
+html.ramadan-season .rn-book-stage.rn-book-turning .rn-bookmark-ribbon{pointer-events:none}
