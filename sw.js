@@ -45,9 +45,8 @@ async function ramadanEarlyTheme(){
 }
 function addRamadanAdminPreview(source){
  if(source.includes('id="ramadanAdminPreview"'))return source;
- const link='<a id="ramadanAdminPreview" class="admin-visit" href="index.html?preview=asem&amp;from=site&amp;ramadan=preview" style="background:#563c20;color:#fff6dd;border:1px solid #c9a45c"><span aria-hidden="true">☾</span> <span>معاينة رمضان الجديدة</span></a>';
- const current=/<a\b[^>]*\bhref=(["'])index\.html\?preview=asem&(?:amp;)?from=site\1[^>]*>[\s\S]*?<\/a>/i;
- if(current.test(source))return source.replace(current,anchor=>link+'\n'+anchor);
+ const link='<a id="ramadanAdminPreview" href="index.html?preview=asem&amp;from=site&amp;ramadan=preview" aria-label="معاينة رمضان الجديدة" style="display:flex;align-items:center;justify-content:center;gap:8px;width:auto;box-sizing:border-box;margin:10px 0 14px;padding:14px 12px;border-radius:14px;background:linear-gradient(135deg,#563c20,#2d4a3e);color:#fff6dd;border:1px solid #c9a45c;font-weight:bold;text-decoration:none;text-align:center"><span aria-hidden="true">☾</span> <span>معاينة رمضان الجديدة</span></a>';
+ if(/<main\b[^>]*>/i.test(source))return source.replace(/<main\b[^>]*>/i,main=>main+link);
  return source.replace(/<body(?:\s[^>]*)?>/i,body=>body+'<nav aria-label="معاينات الديوان" style="padding:12px;text-align:center">'+link+'</nav>');
 }
 function preloadRamadanHTML(source){
