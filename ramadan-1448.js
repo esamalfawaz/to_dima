@@ -178,7 +178,7 @@
     if(window.RamadanWorship?.mount)return Promise.resolve(window.RamadanWorship);
     if(worshipLoading)return worshipLoading;
     if(!qs('link[data-rn-worship-css]')){const css=make('link');css.rel='stylesheet';css.href=new URL('ramadan-worship-v15.css',ROOT).href;css.dataset.rnWorshipCss='1';document.head.append(css);}
-    worshipLoading=new Promise((ok,fail)=>{const sc=make('script');sc.src=new URL('ramadan-worship-v18.js',ROOT).href;sc.async=true;sc.onload=()=>window.RamadanWorship?.mount?ok(window.RamadanWorship):fail(Error('worship unavailable'));sc.onerror=()=>{sc.remove();fail(Error('worship unavailable'))};document.head.append(sc)}).catch(e=>{worshipLoading=null;throw e});
+    worshipLoading=new Promise((ok,fail)=>{const sc=make('script');sc.src=new URL('ramadan-worship-v19.js',ROOT).href;sc.async=true;sc.onload=()=>window.RamadanWorship?.mount?ok(window.RamadanWorship):fail(Error('worship unavailable'));sc.onerror=()=>{sc.remove();fail(Error('worship unavailable'))};document.head.append(sc)}).catch(e=>{worshipLoading=null;throw e});
     return worshipLoading;
   }
   let studyLoading=null;
