@@ -514,3 +514,41 @@ html.ramadan-season .rn-sahaba-return{scroll-margin-top:75px}
  html.ramadan-season .rn-sahaba-room .rn-sahaba-name{min-height:74px}
 }
 @media(max-width:350px){html.ramadan-season .rn-sahaba-filter{font-size:12px}.rn-sahaba-name-copy strong{font-size:15px}.rn-sahaba-cover h2{font-size:25px!important}.rn-sahaba-chapter p{font-size:16px!important}}
+
+/* Private Ramadan reading room: individual book covers and turnable leaves. */
+html.ramadan-season .rn-sahaba-book{width:100%;max-width:780px;margin-inline:auto;direction:rtl;perspective:1800px}
+html.ramadan-season .rn-book-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}
+html.ramadan-season .rn-book-bar-title{color:#e8d5b4!important;font-size:13px;min-width:0;text-align:left}
+html.ramadan-season .rn-book-leaf{min-width:0;transform-origin:right center}
+html.ramadan-season .rn-book-cover{min-height:420px;max-width:570px;margin:8px auto 22px;padding:42px 20px 32px;border:3px double #c69e58;border-radius:10px 24px 24px 10px;overflow:hidden;box-shadow:inset -13px 0 18px #080a08a0,inset 0 0 0 6px #8e713b66,0 8px 0 #b8945f,0 11px 0 #e4c996,0 15px 0 #9b784a,0 22px 32px #0008;position:relative;background:radial-gradient(ellipse at 50% 30%,#c39a5342,transparent 69%),repeating-linear-gradient(45deg,#d1b27608 0 2px,transparent 2px 28px),linear-gradient(145deg,#12352e,#293734 58%,#482c3a)!important;align-content:center}
+html.ramadan-season .rn-book-cover:before{content:"";position:absolute;inset:14px;border:1px solid #d7b97b;box-shadow:inset 0 0 0 3px #95754126;pointer-events:none;border-radius:6px 17px 17px 6px}
+html.ramadan-season .rn-book-cover .rn-book-crown{font-size:45px;color:#eec987!important;text-shadow:0 0 18px #e1b75d70}
+html.ramadan-season .rn-book-cover .rn-book-volume{color:#f6dab1!important;font-size:13px;line-height:1.8}
+html.ramadan-season .rn-book-cover .rn-book-ornament{color:#ddb97b!important;font-size:31px;margin:5px}
+html.ramadan-season .rn-book-cover .rn-book-open,html.ramadan-season .rn-book-cover .rn-book-resume{min-height:48px;width:min(100%,275px);position:relative;z-index:1}
+html.ramadan-season .rn-book-paper{position:relative;scroll-margin-top:76px;border:1px solid #b98f55;border-radius:9px 19px 19px 9px!important;padding:clamp(15px,4vw,32px) clamp(18px,5vw,43px)!important;background:linear-gradient(90deg,#d2a97b54,transparent 7%,transparent 94%,#a5753b28),radial-gradient(ellipse at 30% 0,#fff8e9,#f5e4c5 70%,#e8cca0)!important;box-shadow:inset -6px 0 14px #9b6c2b33,inset 0 0 0 4px #b38c4f22,0 4px 0 #cfab76,0 8px 0 #e3c79d,0 12px 24px #0007;overflow:hidden}
+html.ramadan-season .rn-book-running-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#725231!important;font-size:12px;line-height:1.5;scroll-margin-top:85px;padding-bottom:8px;border-bottom:1px solid #bfa16b;overflow-wrap:anywhere}
+html.ramadan-season .rn-book-running-head span:last-child{white-space:nowrap;flex-shrink:0}
+html.ramadan-season .rn-book-progress{display:block;width:100%;height:5px;margin:10px 0 14px;accent-color:#8a4a40}
+html.ramadan-season .rn-book-toc{margin-bottom:22px}
+html.ramadan-season .rn-book-chapter-list{margin:0;padding-inline-start:25px}
+html.ramadan-season .rn-book-chapter-link{background:transparent!important;box-shadow:none!important;color:#6b342e!important;border:0!important;text-align:right;padding:7px 2px;min-height:44px;width:100%;line-height:1.5;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+html.ramadan-season .rn-book-chapter-link[aria-current=page]{font-weight:700;text-decoration:underline}
+html.ramadan-season .rn-book-chapter{padding:0 0 16px;border:0;min-height:250px;margin:8px 0}
+html.ramadan-season .rn-book-chapter-number{font-size:12px;letter-spacing:.02em;color:#87623a!important;text-align:center;margin:8px 0}
+html.ramadan-season .rn-book-chapter h3{text-align:center;font-family:'Aref Ruqaa','Noto Naskh Arabic',Georgia,serif;font-size:clamp(23px,5.8vw,33px);margin-bottom:17px}
+html.ramadan-season .rn-book-chapter p{margin-bottom:1.15em!important;line-height:2.1;text-align:right}
+html.ramadan-season .rn-book-footer{display:flex;justify-content:space-between;color:#986e37!important;border-top:1px solid #ba9255;padding:12px 0;align-items:center}
+html.ramadan-season .rn-book-paper .rn-sahaba-sources{margin-top:9px}
+html.ramadan-season .rn-book-nav{gap:8px;margin-top:18px}
+html.ramadan-season .rn-book-nav button{padding:10px 4px;min-height:46px;font-size:clamp(12px,3.5vw,16px);white-space:normal;line-height:1.4}
+html.ramadan-season .rn-book-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes rnBookNext{from{opacity:.45;transform:rotateY(-12deg) translateX(-5px)}to{opacity:1;transform:none}}
+@keyframes rnBookBack{from{opacity:.45;transform:rotateY(10deg) translateX(5px)}to{opacity:1;transform:none}}
+html.ramadan-season .rn-book-turn-next{animation:rnBookNext .32s ease-out}
+html.ramadan-season .rn-book-turn-back{animation:rnBookBack .32s ease-out}
+@media(prefers-reduced-motion:reduce){html.ramadan-season .rn-book-leaf{animation:none!important}}
+html.ramadan-season .rn-book-bar{position:sticky;top:max(73px,calc(env(safe-area-inset-top) + 64px));z-index:15;border:1px solid #b98f55;border-radius:14px;padding:5px 8px;background:#193c34f7;box-shadow:0 4px 12px #0004;backdrop-filter:blur(5px)}
+html.ramadan-season .rn-book-bar .rn-sahaba-return{min-height:42px;padding:8px 12px;font-size:14px}
+html.ramadan-season .rn-book-running-head{scroll-margin-top:137px}
+@media(max-width:350px){html.ramadan-season .rn-book-paper{padding-inline:13px!important}.rn-book-bar-title{font-size:11px!important}}
