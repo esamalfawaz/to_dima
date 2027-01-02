@@ -76,11 +76,11 @@
     lantern:'<path d="M9 3h6M12 1v2M6 8l3-5h6l3 5H6Zm1 0 1 12h8l1-12M8 20l-2 2h12l-2-2M12 9v10" />'
   };
   const svg=(name) => {const l=document.createElement('span');l.setAttribute('aria-hidden','true');l.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+iconPaths[name]+'</svg>';return l};
-  const mem={opened:new Set(),seen:false};
+  const mem={opened:new Set(),seen:false,seenStart:null};
   function openedSet(){if(preview)return mem.opened;try{const a=JSON.parse(localStorage.getItem(STORAGE)||'[]');return new Set(Array.isArray(a)?a.filter(x=>Number.isInteger(x)&&x>=1&&x<=30):[])}catch(_){return new Set()}}
   function saveOpened(set){if(preview){mem.opened=set;return;}try{localStorage.setItem(STORAGE,JSON.stringify([...set]))}catch(_){}}
-  function greetSeen(start){if(preview)return mem.seen;try{return localStorage.getItem(SEEN)===start}catch(_){return false}}
-  function markGreet(start){if(preview){mem.seen=true;return;}try{localStorage.setItem(SEEN,start)}catch(_){}}
+  function greetSeen(start){if(preview)return mem.seen;if(mem.seenStart===start)return true;try{return localStorage.getItem(SEEN)===start}catch(_){return false}}
+  function markGreet(start){if(preview){mem.seen=true;return;}mem.seenStart=start;try{localStorage.setItem(SEEN,start)}catch(_){}}
   function pageURL(p){const u=new URL(p,ROOT);if(preview){u.searchParams.set('preview','asem');u.searchParams.set('from','site');u.searchParams.set('ramadan','preview')}return u.href}
   function keepPreviewLinks(root=document){if(!preview)return;for(const a of root.querySelectorAll('a[href]')){try{const h=a.getAttribute('href');if(!h||h.startsWith('#'))continue;const url=new URL(h,location.href);if(url.origin===ROOT.origin&&url.pathname.startsWith(ROOT.pathname)&&ALLOWED.has(url.pathname.slice(ROOT.pathname.length))){url.searchParams.set('preview','asem');url.searchParams.set('from','site');url.searchParams.set('ramadan','preview');if(a.href!==url.href)a.href=url.href}}catch(_){}}}
   let dialog, trigger, state, roots=[], style=null, lastDay=-1, previewObserver, prayerObserver, legacyStyleObserver, sparkHandler, boundaryTimer=0, lastConfig=null;
@@ -92,9 +92,17 @@
     if(afterClose)dialog.addEventListener('close',afterClose,{once:true});
     if(typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal();}else dialog.setAttribute('open','');try{x.focus({preventScroll:true});dialog.scrollTop=0}catch(_){x.focus()}
   }
-  function opening(source){if(!state||state.day!==1)return;
-    markGreet(state.start);
+  function opening(source){if(!state||state.day!==1||(!preview&&season(lastConfig,Date.now())?.day!==1))return;
     modal('اول رمضان النا ❤️','يا حبي العظيم ..\nاليوم اول رمضان النا واحنا سوا .. والله لو بقدر اتمنى امنية وحدة بهالشهر ما رح اتمنى اشي اغلى من انه ربنا يجمعني فيكي بالحلال. نفسي ييجي رمضان الجاي وانا اصحيكي عالسحور ببيتنا .. ونستنى اذان المغرب سوا .. وتقعدي جنبي بعد الافطار وتحكيلي عن يومك وانا اتطلع بعيونك واحمد الله انك حلالي.\nحبيبتي .. اذا تعبتي او ضاق صدرك من اي اشي تذكري انه في واحد بحبك من كل قلبه وبدعيلك بكل خير .. وبدي اضل سند الك بكل لحظة حلوة وصعبة.\nانتي من اجمل النعم اللي ربنا رزقني فيها .. يا رب يحفظلي قلبك وضحكتك ويكتب النا سنين طويلة من الحب والراحة والستر.\nكل رمضان وانتي حبي العظيم وملكة قلبي .. بحبك حب ما بعرف اوصفلك ياه ❤️\nمن قلبي الك ..',source,null,'welcome');
+    if(dialog?.open)markGreet(state.start);
+  }
+  // An overnight tab may be hidden during the initial delay. Retry on resume without rebuilding rooms.
+  let welcomeTimer=0;
+  function clearWelcome(){clearTimeout(welcomeTimer);welcomeTimer=0;}
+  function welcomeDue(){return home&&state?.day===1&&(preview||season(lastConfig,Date.now())?.day===1)&&!greetSeen(state.start);}
+  function requestWelcome(){
+    if(!welcomeDue()||document.hidden||document.visibilityState!=='visible'||welcomeTimer)return;
+    clearWelcome();welcomeTimer=setTimeout(()=>{welcomeTimer=0;if(!welcomeDue()||document.hidden||document.visibilityState!=='visible')return;if(qs('dialog[open]')){requestWelcome();return;}opening(routeKey?document.activeElement:qs('.rn-palace .rn-button'));},1500);
   }
   // Keep the actual authenticated sections and event listeners in their original DOM.
   // Seasonal navigation reveals a single room, hiding sibling branches via CSS only.
@@ -297,14 +305,14 @@
     textarea.addEventListener('input',()=>{save.disabled=!textarea.value.trim()});save.addEventListener('click',async()=>{if(!textarea.value.trim())return;save.disabled=true;try{await saveWishPNG(textarea.value.trim());msg.textContent='جهزت صورتك .. شوفي التنزيلات على تلفونك.'}catch(_){msg.textContent='ما قدرنا نحفظها من هالمتصفح .. جربي مرة ثانية.'}finally{save.disabled=!textarea.value.trim()}});
   }
   async function saveWishPNG(value){const c=make('canvas');c.width=1080;c.height=1430;const g=c.getContext('2d');if(!g)throw Error('canvas');const pic=new Image();pic.src=new URL('ramadan-palace-1448.webp',ROOT).href;await new Promise((ok,fail)=>{pic.onload=ok;pic.onerror=fail;if(pic.complete&&pic.naturalWidth)ok()});g.drawImage(pic,0,0,c.width,c.height);const grad=g.createLinearGradient(0,80,0,c.height);grad.addColorStop(0,'rgba(6,28,31,.25)');grad.addColorStop(1,'rgba(6,28,31,.95)');g.fillStyle=grad;g.fillRect(0,0,c.width,c.height);g.strokeStyle='#e7bd78';g.lineWidth=4;g.strokeRect(40,40,1000,1350);g.fillStyle='#ffe2ae';g.textAlign='center';g.direction='rtl';g.font='bold 72px Georgia, serif';g.fillText('امنيتي في رمضان',540,300);g.fillStyle='#fff4d9';g.font='bold 44px Arial, sans-serif';const lines=[];for(const paragraph of value.split(/\n/)){let line='';for(const word of paragraph.split(/\s+/)){const fresh=line?line+' '+word:word;if(g.measureText(fresh).width>850&&line){lines.push(line);line=word}else line=fresh}lines.push(line)}const size=Math.min(60,Math.floor(720/Math.max(1,lines.length)));g.font=''+Math.min(44,size-7)+'px Arial, sans-serif';for(let i=0;i<lines.length;i++)g.fillText(lines[i],540,485+i*size,850);g.font='38px Georgia, serif';g.fillStyle='#f4ce8e';g.fillText('يا رب اكتب لي الخير',540,1320);const blob=await new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error('png')),'image/png'));const url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download='امنيتي-في-رمضان.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
-  function clean(){teardownRoutes();if(dialog?.open)dialog.close();roots.forEach(x=>x.remove());roots=[];dialog=null;document.documentElement.classList.remove('ramadan-season');style?.remove();style=null;previewObserver?.disconnect();previewObserver=null;prayerObserver?.disconnect();prayerObserver=null;legacyStyleObserver?.disconnect();legacyStyleObserver=null;if(sparkHandler)document.removeEventListener('pointerup',sparkHandler);sparkHandler=null;lastDay=-1}
-  async function paint(next){if(!next){if(lastDay!==-1)clean();state=null;return;}if(lastDay===next.day&&state?.length===next.length)return;if(lastDay!==-1)clean();state=next;lastDay=next.day;
+  function clean(){clearWelcome();teardownRoutes();if(dialog?.open)dialog.close();roots.forEach(x=>x.remove());roots=[];dialog=null;document.documentElement.classList.remove('ramadan-season');style?.remove();style=null;previewObserver?.disconnect();previewObserver=null;prayerObserver?.disconnect();prayerObserver=null;legacyStyleObserver?.disconnect();legacyStyleObserver=null;if(sparkHandler)document.removeEventListener('pointerup',sparkHandler);sparkHandler=null;lastDay=-1}
+  async function paint(next){if(!next){if(lastDay!==-1)clean();state=null;return;}if(lastDay===next.day&&state?.length===next.length&&state?.start===next.start){requestWelcome();return;}if(lastDay!==-1)clean();state=next;lastDay=next.day;
     style=qs('link[data-rn-preloaded]')||make('link');style.rel='stylesheet';style.href=new URL('ramadan-1448.css?v=5',ROOT).href;if(!style.isConnected)document.head.append(style);document.documentElement.classList.add('ramadan-season');document.documentElement.classList.remove('ny27-active','ny27-inner');legacyStyleObserver=new MutationObserver(()=>{const root=document.documentElement;if(root.classList.contains('ramadan-season')&&(root.classList.contains('ny27-active')||root.classList.contains('ny27-inner')))root.classList.remove('ny27-active','ny27-inner')});legacyStyleObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});atmosphere();
     const host=qs('main.shell,main.wrap,main,.shell,.wrap')||document.body;
     if(preview){const ribbon=make('div','rn-root rn-preview-ribbon','معاينة رمضان لعاصم فقط · لا تُفعّل المفاجأة لديما');host.prepend(ribbon);roots.push(ribbon);keepPreviewLinks();previewObserver=new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length||m.type==='attributes'))keepPreviewLinks()});previewObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}
     if(home){const anchor=qs('.royal-hero,.hero');const p=palace(),m=menu(),garden=lanternGarden(),prayers=prayerStrip(),duas=prayerCorner(),wish=wishCorner(),envelope=make('section','rn-root rn-section rn-envelope-room');envelope.id='rn-envelope-room';const quran=make('section','rn-root rn-section rn-worship-room'),adhkar=make('section','rn-root rn-section rn-worship-room'),tasbeeh=tasbeehRoom(),kindness=kindnessRoom();quran.id='rn-quran-room';adhkar.id='rn-adhkar-room';const futureStatus=statusCard('rn-future-status','رسائل المستقبل'),locationStatus=statusCard('rn-location-status','اطمني علي');const timeline=qs('[data-love-timeline]');if(timeline&&!timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}else if(timeline&&timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}
       const nodes=prayers?[p,prayers,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness,futureStatus,locationStatus]:[p,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness,futureStatus,locationStatus];if(anchor){anchor.before(...nodes)}else host.prepend(...nodes);roots.push(...nodes);seasonalPrayer();setupRoutes(host);
-      if(state.day===1&&!greetSeen(state.start)){setTimeout(()=>{const show=()=>{if(state?.day===1&&document.visibilityState==='visible'&&!greetSeen(state.start))opening(qs('.rn-palace .rn-button'))};const old=qs('#ny27-dialog[open]');if(old)old.addEventListener('close',show,{once:true});else show()},1500)}
+      requestWelcome();
     }else{const match=ROOM_DEFS.find(r=>r.url===PAGE);const b=make('header','rn-root rn-room-header rn-external-room');b.dataset.scene=match?.scene||'courtyard';const a=make('a','rn-room-back','‹  ارجعي للقصر');a.href=pageURL('index.html');b.append(a);const copy=make('div','rn-room-heading');copy.append(make('small','','قصر ليالي رمضان • اليوم '+arabic(state.day)),make('h1','',match?.title||'ليالي رمضان'),make('p','',match?.detail||'مساحتك الدافية'));b.append(copy);host.prepend(b);roots.push(b)}
     sparkHandler=touch;document.addEventListener('pointerup',sparkHandler,{passive:true});
   }
@@ -326,6 +334,6 @@
     // Use only previously fetched official date if temporary connectivity fails.
     if(lastConfig)applyClock(lastConfig);
   }
-  const run=()=>{tick();if(!preview){setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})}};
+  const run=()=>{tick();if(!preview){setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(lastConfig)applyClock(lastConfig);tick()}})}};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();
