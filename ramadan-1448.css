@@ -441,3 +441,76 @@ html.ramadan-season #rn-menu .rn-door-card:hover{box-shadow:0 0 0 2px #f0ca87,0 
 html.ramadan-season[data-rn-room="hall"] .rn-room-header{background:linear-gradient(180deg,#141b2920,#14252d75 42%,#1b1a2bef 100%),var(--scene) center 38%/cover no-repeat}
 html.ramadan-season #rn-menu .rn-door-card:active .rn-door-ornament{box-shadow:0 0 0 3px #f5bc6255,0 0 19px #fbd18bbd}
 .rn-story-progress{white-space:nowrap}
+
+/* V12: responsive finishing pass, readable long letters, and the biography library. */
+html.ramadan-season .rn-sahaba-room [hidden]{display:none!important}
+html.ramadan-season .rn-root :is(button,a,input,select,textarea):focus-visible{outline:2px solid #ffe2a0;outline-offset:3px}
+html.ramadan-season #visitSharingOffer{margin-block:14px;line-height:1.65;padding:12px 16px!important}
+html.ramadan-season #visitSharingOffer button{min-height:42px}
+html.ramadan-season .rn-dialog{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#caa268 #193532}
+html.ramadan-season .rn-dialog-close{position:sticky;top:8px;inset-inline:auto;float:left;width:44px;height:44px;margin:8px 0 -52px 8px;z-index:12;line-height:1;display:grid;place-items:center;box-shadow:0 2px 8px #0009}
+html.ramadan-season .rn-royal-welcome .rn-dialog-art{background-image:linear-gradient(0deg,#2c2029,transparent 80%),url("ramadan-tile-letter.webp");background-position:center 36%}
+html.ramadan-season .rn-dialog[data-rn-scene="dua"] .rn-dialog-art{background:linear-gradient(0deg,#123b38,transparent 80%),url("ramadan-tile-dua.webp") center 45%/cover}
+html.ramadan-season .rn-dialog[data-rn-scene="wish"] .rn-dialog-art{background:linear-gradient(0deg,#123b38,transparent 80%),url("ramadan-tile-wish.webp") center 40%/cover}
+html.ramadan-season .rn-scroll-hint{margin:0 auto 14px;padding:7px 10px;border:1px solid #caa26880;border-radius:10px;color:#754c30;background:#fff5e2;text-align:center;font-size:12px;line-height:1.5;font-weight:600}
+html.ramadan-season #rn-menu .rn-door-label{min-height:68px;display:flex;flex-direction:column;justify-content:center;gap:3px;overflow-wrap:anywhere}
+html.ramadan-season #rn-menu .rn-door-label strong{line-height:1.45}
+html.ramadan-season #rn-menu .rn-door-label small{line-height:1.6}
+html.ramadan-season .rn-dhikr-choices button:last-child:nth-child(odd){grid-column:1/-1}
+html.ramadan-season #rn-quran-room .rw-module .rw-controls .rw-tabs{align-items:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+html.ramadan-season #rn-quran-room .rw-module .rw-controls .rw-tabs .rw-btn{min-width:0;min-height:48px;padding-inline:8px;display:grid;place-items:center;text-align:center}
+html.ramadan-season .rn-menu .rn-door-card[data-scene="sahaba"],html.ramadan-season .rn-room-header[data-scene="sahaba"]{--scene:url("ramadan-tile-sahaba-v12.webp")}
+html.ramadan-season .rn-room-header[data-scene="sahaba"]{background-position:center 34%}
+html.ramadan-season .rn-sahaba-room{padding:clamp(13px,3vw,24px);max-width:960px;width:100%;margin-inline:auto;box-sizing:border-box;overflow:visible}
+html.ramadan-season .rn-sahaba-room *{box-sizing:border-box;min-width:0}
+html.ramadan-season .rn-sahaba-intro{text-align:center;padding:8px 0 12px}
+html.ramadan-season .rn-sahaba-intro h2{font-family:'Aref Ruqaa','Noto Naskh Arabic',Georgia,serif;font-size:clamp(25px,6vw,38px);color:#ffe5b2!important;margin:10px 0}
+html.ramadan-season .rn-sahaba-intro p{font-size:15px;line-height:1.85;color:#f3dfc4!important;margin:0 auto;max-width:600px}
+html.ramadan-season .rn-sahaba-search{width:100%;min-height:50px;background:#fff0d7!important;color:#32281f!important;border:1px solid #d5b072;border-radius:14px;padding:10px 13px;font:inherit;font-size:16px;text-align:right}
+html.ramadan-season .rn-sahaba-search::placeholder{color:#775e48!important}
+html.ramadan-season .rn-sahaba-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+html.ramadan-season .rn-sahaba-filter{background:#1d3532!important;color:#ffe9bc!important;border:1px solid #ac8d5b;border-radius:11px;min-height:46px;padding:8px 4px;font:inherit;font-size:14px}
+html.ramadan-season .rn-sahaba-filter[aria-pressed="true"]{background:linear-gradient(135deg,#f6e1af,#caa36b)!important;color:#302316!important;font-weight:bold}
+html.ramadan-season .rn-sahaba-count{color:#ffe6b2!important;font-size:13px;margin:14px 0 9px}
+html.ramadan-season .rn-sahaba-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.ramadan-season .rn-sahaba-name{display:flex;align-items:center;gap:10px;border:1px solid #caab72a5;border-radius:15px;background:linear-gradient(150deg,#214434,#352838)!important;color:#fff1d4!important;padding:12px 10px;text-align:right;min-height:82px;cursor:pointer;width:100%;white-space:normal}
+html.ramadan-season .rn-sahaba-name:hover{border-color:#ffe0a1;box-shadow:0 5px 20px #0006}
+.rn-sahaba-monogram{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;border:1px solid #e5bd83;background:#bd9458;color:#2e2116!important;font-size:21px;font-weight:bold}
+html.ramadan-season .rn-sahaba-name-copy{flex:1 1 auto;overflow-wrap:anywhere}
+html.ramadan-season .rn-sahaba-name-copy strong{display:block;color:#ffe8ba!important;font-size:16px;line-height:1.6}
+html.ramadan-season .rn-sahaba-name-copy small{display:block;margin-top:2px;color:#e1cfb5!important;font-size:12px;line-height:1.5}
+html.ramadan-season .rn-sahaba-chevron{flex:0 0 12px;font-size:22px;color:#e7be78!important}
+html.ramadan-season .rn-sahaba-scope{margin-top:18px;text-align:center;line-height:1.7;font-size:13px}
+html.ramadan-season .rn-sahaba-article{scroll-margin-top:75px}
+html.ramadan-season .rn-sahaba-cover{scroll-margin-top:78px;position:relative;display:grid;justify-items:center;gap:6px;text-align:center;padding:38px 12px 28px;margin:10px 0 0;min-height:180px;border:1px solid #d0ab72;border-radius:20px 20px 0 0;background:radial-gradient(ellipse at 50% 0%,#c39a5345,transparent 62%),repeating-linear-gradient(45deg,transparent 0 36px,#d1b2760a 36px 38px),repeating-linear-gradient(-45deg,transparent 0 36px,#d1b2760a 36px 38px),linear-gradient(145deg,#173c33,#38283a)}
+html.ramadan-season .rn-sahaba-cover span{color:#f3d99d!important;font-size:13px}
+html.ramadan-season .rn-sahaba-cover h2{margin:0;color:#fff1cc!important;font-size:clamp(25px,6vw,44px);font-family:'Aref Ruqaa','Noto Naskh Arabic',Georgia,serif;line-height:1.5;text-shadow:0 2px 6px #000}
+html.ramadan-season .rn-sahaba-cover p{margin:0;color:#fff1d4!important;font-size:15px;line-height:1.6}
+html.ramadan-season .rn-sahaba-paper{background:linear-gradient(140deg,#fff4dd,#f2ddb9)!important;color:#40271d!important;border:1px solid #d0ab72;border-top:0;border-radius:0 0 20px 20px;padding:clamp(15px,4vw,30px);box-shadow:inset 0 0 0 3px #aa805522}
+html.ramadan-season .rn-sahaba-chapter{margin:0 0 20px;border:0;background:none!important;box-shadow:none!important;padding:0 0 16px;border-bottom:1px solid #ba925555}
+html.ramadan-season .rn-sahaba-chapter h3{margin:0 0 8px;color:#703140!important;font-size:clamp(18px,4.8vw,24px);line-height:1.65}
+html.ramadan-season .rn-sahaba-chapter p{color:#40271d!important;font-size:clamp(16px,4.4vw,20px);line-height:2.05;text-align:right;white-space:pre-line;overflow-wrap:break-word;margin:0}
+html.ramadan-season .rn-sahaba-sources{color:#452d20;border:1px solid #bb9259;border-radius:12px;padding:10px 12px;background:#fff9ed}
+html.ramadan-season .rn-sahaba-sources summary{cursor:pointer;color:#6e3b2e!important;font-weight:bold;min-height:40px;display:flex;align-items:center}
+html.ramadan-season .rn-sahaba-sources ul{margin:6px 0;padding-inline-start:20px;line-height:1.9}
+html.ramadan-season .rn-sahaba-sources a{color:#613a25!important;text-decoration:underline;overflow-wrap:anywhere}
+html.ramadan-season .rn-sahaba-read-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+html.ramadan-season .rn-sahaba-read-nav button:disabled{opacity:.55}
+html.ramadan-season .rn-sahaba-return{scroll-margin-top:75px}
+@media(max-width:699px){
+ html.ramadan-season .rn-hall-group[data-group="quran"] .rn-door-card:last-child:nth-child(odd){grid-column:1/-1;min-height:176px;border-radius:34% 34% 12px 12px}
+ html.ramadan-season .rn-hall-group[data-group="quran"] .rn-door-card:last-child:nth-child(odd):before{border-radius:33% 33% 8px 8px}
+ html.ramadan-season .rn-sahaba-list{grid-template-columns:1fr}
+}
+@media(min-width:700px){html.ramadan-season .rn-hall-group[data-group="quran"] .rn-door-card:last-child:nth-child(3n+1){grid-column:2}}
+@media(max-width:430px){
+ html.ramadan-season .rn-dialog{width:94vw;max-width:94vw;max-height:90vh;max-height:90dvh;border-radius:23px}
+ html.ramadan-season .rn-dialog-art{height:122px;border-radius:22px 22px 0 0}
+ html.ramadan-season .rn-royal-welcome .rn-dialog-art{height:126px}
+ html.ramadan-season .rn-royal-welcome .rn-dialog-inner{margin:0 8px 9px;padding:14px 13px;border-radius:17px}
+ html.ramadan-season .rn-royal-welcome .rn-dialog-inner p:not(.rn-eyebrow){font-size:16px;line-height:1.95}
+ html.ramadan-season .rn-dialog h2{font-size:25px;margin-bottom:8px}
+ html.ramadan-season #rn-menu .rn-door-label{min-height:66px;padding-inline:6px}
+ html.ramadan-season .rn-sahaba-room .rn-sahaba-name{min-height:74px}
+}
+@media(max-width:350px){html.ramadan-season .rn-sahaba-filter{font-size:12px}.rn-sahaba-name-copy strong{font-size:15px}.rn-sahaba-cover h2{font-size:25px!important}.rn-sahaba-chapter p{font-size:16px!important}}
