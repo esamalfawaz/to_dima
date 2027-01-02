@@ -32,36 +32,36 @@
     return {day:Math.floor((now-start)/MS)+1,length:days,start:config.officialStart};
   }
   const CONTENT=[
-    'يا حبي العظيم .. اول رمضان النا سوا، يا رب يجعله بداية لكل خير ويكتب النا بيت دافي يجمعنا على المحبة والرضا.',
-    'يا رب يطمّن قلبك بكل دعوة دعيتها وما حكيتيها لحدا .. انا بتمنى اشوفك مبسوطة بكل يوم.',
-    'حبيبتي .. امنيتي اليوم انه ضحكتك تضل منورة حياتنا مهما كانت الدنيا متعبة.',
-    'الله يجعل كل لحظة بهالشهر طمأنينة لقلبك .. خذي وقتك وارتاحي يا روحي، انتي غالية بكل حالاتك.',
-    'بتخيل اول سفرة افطار تجمعنا ببيتنا .. وبس تأذن المغرب اطالع بعيونك واحمد الله انك جنبي.',
-    'اليوم بدي اذكرك انه وجودك بحياتي نعمة ما بمل اني اشكر الله عليها.',
-    'يا رب كل دعوة بقلوبنا تصير حقيقة بيوم حلو .. واحنا سوا ومنحب بعض اكثر.',
-    'حتى بفترة انشغالي .. انتي بقلبي وبدعائي، والله يديم هالطمأنينة بيناتنا.',
-    'لو كنت جنبك هسا، كان جهزتلك افطارك وخلّيتك ترتاحي، وسمعت منك كيف كان يومك.',
-    'عشر ايام مروا .. وكل يوم بطلب من الله انه يقرّب المسافة بيننا ويبارك بحكايتنا.',
-    'يا رب جبر خاطر ما بعده حزن، وفرحة تسكن قلبك وتنسيكي تعب الدنيا.',
-    'ما بدي منك غير تكوني مرتاحة يا حبي .. راحتك نعمة بحمد الله عليها.',
-    'بتمنى نقرأ سوا اللي بنقدر عليه من القرآن، ونتعلم من بعض بمحبة وصبر.',
-    'بكل دعوة حلوة بهالشهر .. بتخيلنا بعد سنين نتذكر اول رمضان النا ونضحك من قلبنا.',
-    'نص الشهر تقريبا .. الله يتقبل منا كل خير ويجمعنا على اجمل الايام.',
-    'اذا كان يومك متعب، خلي هالفانوس يذكرك انه بعد العتمة في نور وانا دايما بتمنى لك الخير.',
-    'يا روحي .. بتمنى تكوني فخورة بنفسك حتى بالامور الصغيرة اللي بتعمليها كل يوم.',
-    'بدي قلوبنا تضل رحيمة ببعض .. ونكون سند لبعض في التعب والضحك والفرح.',
-    'يا رب اكتب لقلب حبيبتي الراحة، ولحياتنا البركة، ولخطواتنا الخير.',
-    'قربت الليالي الاخيرة .. يا رب يكتب النا من الخير اكثر مما اتمنى واتخيل.',
-    'بهالليالي المباركة بتمنى كل الخير لقلبك .. خذي اللي بتقدري عليه من العبادة والراحة بدون ضغط.',
-    'كل دعوة طيبة بتدعيها، بتمنى الله يرزقك اضعافها من السكينة والفرح.',
-    'حبيبتي .. اجمل امنية عندي اننا نكون بيت يسوده المودة والرحمة والستر.',
-    'يا رب احفظنا لبعض واجعل محبتنا طريق للخير، مش حمل على قلوبنا.',
-    'حتى لو خلص رمضان، بدي الحنية اللي تعلمناها فيه تضل معنا طول السنة.',
-    'كل ليلة فرصة جديدة للخير .. بتمنى لك قلب مطمئن ونوم هادي وابتسامة من القلب.',
-    'يا رب تقبل ما استطعنا من الخير، واغفر تقصيرنا، وارزقنا لحظات جميلة ما بتنتهي.',
-    'بتخيل ليلة العيد النا سوا، فوانيس مطفية شوي شوي، وبيتنا مليان بالحب والضحك.',
-    'قد ما تمنيت احكيلك كلمات حلوة، بضل في شي بقلبي اكبر من كل الكلام .. الله يحفظك يا حبي العظيم.',
-    'لو تم الشهر ثلاثين يوم .. يا رب يختمه النا بالخير ويخلي العيد بداية لفرح جديد.'
+    "يا حبي العظيم .. اول رمضان النا سوا وانا بحمد الله على اجمل نعمة دخلت حياتي .. قلبك الحلو يا ملكتي.",
+    "فيكي حنية بتخلي ابسط كلمة منك توصل لقلبي .. الله يحفظلي قلبك اللي كله خير.",
+    "يا روحي .. بعيني انتي اجمل ما بالدنيا بكل تفاصيلك .. حتى اللحظات اللي بتكوني فيها ساكتة.",
+    "بتعرفي شو بحب فيكي؟ احساسك بالناس وطيبة قلبك .. والله بحس الرحمة لابسة شكل انسان.",
+    "بتخيل اول افطار النا ببيتنا .. وانا شايف عيونك قدامي وبحمد ربنا على حلالي الحلو.",
+    "كل ما اتذكرك بحس الدنيا لسا فيها خير .. وجودك بحياتي من اجمل الاشياء اللي صارت معي.",
+    "يا رب كل امنية ببالك تصير فرحة بين ايديكي .. انتي بتستاهلي الخير كله يا عمري.",
+    "كل انشغالي بالدنيا ما بغير مكانك بقلبي .. انتي حبيبتي اللي بفتخر فيها وين ما كنت.",
+    "نفسي اجهزلك افطارك بنفسي .. واقعد جنبك نفطر براحتنا ونضحك على كل تفصيلة صغيرة.",
+    "عشر ايام مروا من رمضان .. وكل يوم بدعي ربنا يخليلي هالقلب اللي بحبه اكثر من كل شي.",
+    "يا رب ارزقها فرحة بقدر الحنية اللي بقلبها .. وافتح الها ابواب الخير والسكينة.",
+    "يا عيوني .. بحبك لذاتك .. بحب ضحكتك وصوتك وسكوتك .. وانتي دايما غالية علي.",
+    "بتخيلنا نقرأ القرآن سوا ونسمع صوت بعض .. يا رب تضل المحبة والسكينة بينا.",
+    "بتخيل بعد سنين نحكي عن اول رمضان النا وانا ماسك ايدك .. ونضحك على قديش كنا مشتاقين لبعض.",
+    "نص رمضان مر .. وانتي لسا احلى دعوة بقلبي .. الله يكتب النا ايام احلى من اللي بنتخيلها.",
+    "انتي يا حبي العظيم مثل ضو ناعم بليلة طويلة .. وجودك لحاله بيدفي القلب.",
+    "انا فخور فيكي وبطيبتك وبكل تفاصيلك .. من غير ما تحتاجي تثبتيلي اي اشي بالدنيا.",
+    "في حنية بصوتك ما بلاقيها عند حدا .. يا رب يديم بيننا هالمودة ويخلينا سند لبعض.",
+    "اللهم احفظ قلب حبيبتي الطيب .. واسعده بسعادة ما الها نهاية.",
+    "بهالليالي المباركة كل دعوة النا فيها بتحمل اسمك يا احلى اشي بعمري.",
+    "يا ملكتي .. الراحة والطمأنينة والفرح .. كلهم بتمنّاهم لقلبك بكل لحظة من حياتك.",
+    "الله يرزقك من الرحمة اكثر من الرحمة اللي بشوفها بعينيكي وبكل طيبة فيكي.",
+    "اجمل حلم عندي بيتنا الدافي .. بيت فيه صوتك وضحكتك وكل اشي بحبه فيكي.",
+    "بحب كيف وجودك بيخلي لتفاصيل الحياة الصغيرة معنى كبير .. والله انك نعمة بحمده عليها.",
+    "رمضان رح يخلص .. بس حبي الك ما اله موسم .. انتي ملكة قلبي بكل يوم وكل سنة.",
+    "يا رب كل ليلة تنامي فيها تكون هادية .. وتصحي على صباح فيه فرح بيلبق بعيونك.",
+    "يا رب تقبل منا وتفضل علينا برحمتك .. وتكتب لحبيبتي من السعادة اضعاف اللي بتتمناه.",
+    "بتخيل ليلة العيد .. وبيتنا مليان فوانيس وصوت ضحكتك .. يا رب يكتب النا هاللحظة.",
+    "كل الكلام الحلو بالدنيا قليل بحقك .. لانه اللي بحسه تجاه قلبك اكبر من اي رسالة.",
+    "الله يعيد علينا رمضان واحنا تحت سقف واحد .. كل عام وانتي حبي العظيم وملكة قلبي."
   ];
   // No Quranic text is fabricated or added here. Existing verified sections and private records are never rewritten.
   const iconPaths={
@@ -93,7 +93,7 @@
     if(typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal();}else dialog.setAttribute('open','');try{x.focus({preventScroll:true});dialog.scrollTop=0}catch(_){x.focus()}
   }
   function opening(source){if(!state||state.day!==1||(!preview&&season(lastConfig,Date.now())?.day!==1))return;
-    modal('اول رمضان النا ❤️','يا حبي العظيم ..\nاليوم اول رمضان النا واحنا سوا .. والله لو بقدر اتمنى امنية وحدة بهالشهر ما رح اتمنى اشي اغلى من انه ربنا يجمعني فيكي بالحلال. نفسي ييجي رمضان الجاي وانا اصحيكي عالسحور ببيتنا .. ونستنى اذان المغرب سوا .. وتقعدي جنبي بعد الافطار وتحكيلي عن يومك وانا اتطلع بعيونك واحمد الله انك حلالي.\nحبيبتي .. اذا تعبتي او ضاق صدرك من اي اشي تذكري انه في واحد بحبك من كل قلبه وبدعيلك بكل خير .. وبدي اضل سند الك بكل لحظة حلوة وصعبة.\nانتي من اجمل النعم اللي ربنا رزقني فيها .. يا رب يحفظلي قلبك وضحكتك ويكتب النا سنين طويلة من الحب والراحة والستر.\nكل رمضان وانتي حبي العظيم وملكة قلبي .. بحبك حب ما بعرف اوصفلك ياه ❤️\nمن قلبي الك ..',source,null,'welcome');
+    modal('اول رمضان النا ❤️','يا حبي العظيم ..\nاليوم اول رمضان النا واحنا سوا .. والله لو بقدر اتمنى امنية وحدة بهالشهر ما رح اتمنى اشي اغلى من انه ربنا يجمعني فيكي بالحلال. نفسي ييجي رمضان الجاي وانا اصحيكي عالسحور ببيتنا .. ونستنى اذان المغرب سوا .. وتقعدي جنبي بعد الافطار وتحكيلي عن يومك وانا اتطلع بعيونك واحمد الله انك حلالي.\nحبيبتي .. فيكي حنية ما بعرف الاقي مثلها بالدنيا .. بحس من كثر طيبة قلبك كأنك ملاك الرحمة بعيوني .. وكل ما اتذكرك بحمد ربنا انه رزقني بانسانه زيك. والله انك بعيني اجمل ما بالدنيا بكل تفاصيلك وكل حالاتك .. وانتي ملكة قلبي لانك انتي.\nيا رب احفظلي قلبها الحنون وضحكتها الحلوة .. وارزقها من السعادة والراحة اضعاف اللي بتتمناه .. واجمعنا ببيتنا الدافي بالحلال ونضل نحب بعض بكل يوم وكل سنة.\nكل رمضان وانتي حبي العظيم وملكة قلبي .. بحبك حب ما بعرف اوصفلك ياه ❤️\nمن قلبي الك ..',source,null,'welcome');
     if(dialog?.open)markGreet(state.start);
   }
   // An overnight tab may be hidden during the initial delay. Retry on resume without rebuilding rooms.
@@ -107,20 +107,20 @@
   // Keep the actual authenticated sections and event listeners in their original DOM.
   // Seasonal navigation reveals a single room, hiding sibling branches via CSS only.
   const ROOM_DEFS=[
-    {key:'quran',icon:'book',title:'نور القرآن',detail:'اقرئي من المصحف',scene:'quran',targets:['#rn-quran-room']},
+    {key:'quran',icon:'book',title:'نور القرآن',detail:'لحظة نور من كتاب الله',scene:'quran',targets:['#rn-quran-room']},
     {key:'adhkar',icon:'moon',title:'حصن قلبك',detail:'اذكار الصباح والمساء وغيرها',scene:'adhkar',targets:['#rn-adhkar-room']},
     {key:'prayers',icon:'arch',title:'موعد مع الطمأنينة',detail:'مواقيت الصلاة',scene:'prayer',targets:['.amman-prayer','#ammanPrayerTitle']},
     {key:'dua',icon:'arch',title:'مجلس الدعاء',detail:'دعوات طيبة من القلب',scene:'dua',targets:['#rn-dua-room']},
     {key:'tasbeeh',icon:'lantern',title:'سبحة من نور',detail:'ذِكر هادي وبراحتك',scene:'tasbeeh',targets:['#rn-tasbeeh-room']},
     {key:'stories',icon:'book',title:'مجلس قصص القرآن',detail:'حكايات وعبر من كتاب الله',scene:'stories',targets:['#rn-stories-room']},
-    {key:'planner',icon:'calendar',title:'مفكرة يومك',detail:'رتبي يومك الرمضاني براحتك',scene:'planner',targets:['#rn-planner-room']},
+    {key:'planner',icon:'calendar',title:'مفكرة يومك',detail:'مساحتك الصغيرة بكل حب',scene:'planner',targets:['#rn-planner-room']},
     {key:'table',icon:'cup',title:'مائدة رمضان',detail:'افكار للافطار والسحور',scene:'table',targets:['#rn-table-room']},
     {key:'kindness',icon:'heart',title:'خير صغير',detail:'كلمة حلوة كل يوم',scene:'kindness',targets:['#rn-kindness-room']},
-    {key:'feelings',icon:'heart',title:'نور لقلبك',detail:'مشاعرك وآيات تطمنك',scene:'rose',targets:['#feelingsView','#messageView']},
-    {key:'future',icon:'heart',title:'رسالة من المستقبل',detail:'٢٠ رسالة من مستقبلنا',scene:'future',targets:['#rn-future-status','#futureTile','#messageView']},
+    {key:'feelings',icon:'heart',title:'نور لقلبك',detail:'قلبك الحلو غالي علي بكل حالاته',scene:'rose',targets:['#feelingsView','#messageView']},
+    {key:'future',icon:'heart',title:'رسالة من المستقبل',detail:'حكايتنا الحلوة ببكرا يا ملكتي',scene:'future',targets:['#rn-future-status','#futureTile','#messageView']},
     {key:'location',icon:'heart',title:'اطمني علي',detail:'موقع عاصم وحالة هاتفه',scene:'compass',targets:['#rn-location-status','#locationViewer']},
-    {key:'envelope',icon:'envelope',title:'رسالة عاصم الك',detail:'عشرين رسالة رمضانية',scene:'wax',targets:['#rn-envelope-room']},
-    {key:'lanterns',icon:'moon',title:'فوانيس الحب',detail:'رسالة كل يوم',scene:'lantern',targets:['#rn-lanterns']},
+    {key:'envelope',icon:'envelope',title:'رسالة عاصم الك',detail:'عشرين كلمة حب لملكة قلبي',scene:'wax',targets:['#rn-envelope-room']},
+    {key:'lanterns',icon:'moon',title:'فوانيس الحب',detail:'هدية حب الك بكل يوم',scene:'lantern',targets:['#rn-lanterns']},
     {key:'wish',icon:'lantern',title:'فانوس امنيتك',detail:'امنية الك وحدك',scene:'wish',targets:['#rn-wish-room']}
   ];
   const HALL={key:'hall',title:'بهو قصرنا',detail:'كل باب اله حكاية .. اختاري اللي بتحبيه',scene:'courtyard',targets:['#rn-menu']};
@@ -166,7 +166,7 @@
     if(window.RamadanEnvelope?.mount)return Promise.resolve(window.RamadanEnvelope);
     if(envelopeLoading)return envelopeLoading;
     if(!qs('link[data-rn-envelope-css]')){const css=make('link');css.rel='stylesheet';css.href=new URL('ramadan-envelope-v1.css?v=2',ROOT).href;css.dataset.rnEnvelopeCss='1';document.head.append(css);}
-    envelopeLoading=new Promise((ok,fail)=>{const sc=make('script');sc.src=new URL('ramadan-envelope-v1.js?v=1',ROOT).href;sc.async=true;sc.onload=()=>window.RamadanEnvelope?.mount?ok(window.RamadanEnvelope):fail(Error('envelope unavailable'));sc.onerror=()=>{sc.remove();fail(Error('envelope unavailable'))};document.head.append(sc)}).catch(e=>{envelopeLoading=null;throw e});
+    envelopeLoading=new Promise((ok,fail)=>{const sc=make('script');sc.src=new URL('ramadan-envelope-v1.js?v=2',ROOT).href;sc.async=true;sc.onload=()=>window.RamadanEnvelope?.mount?ok(window.RamadanEnvelope):fail(Error('envelope unavailable'));sc.onerror=()=>{sc.remove();fail(Error('envelope unavailable'))};document.head.append(sc)}).catch(e=>{envelopeLoading=null;throw e});
     return envelopeLoading;
   }
   function showEnvelope(){const host=qs('#rn-envelope-room');if(!host||envelopeCleanup)return;if(host.querySelector('.rn-envelope-pending'))return;
@@ -237,7 +237,7 @@
   function menu(){
     const s=make('section','rn-root rn-section');s.id='rn-menu';
     const head=make('div','rn-section-heading rn-hall-title');head.append(make('h2','','ابواب قصرنا'),make('span','','اختاري عالمك'));s.append(head);
-    const welcome=make('div','rn-hall-welcome');const lamp=decorativeFanous();lamp.classList.add('rn-hall-welcome-lamp');const copy=make('div');copy.append(make('strong','','نورتي القصر يا حبي العظيم'),make('p','','هون كل شي الك .. وقت للقرآن والذكر، ووقت لراحتك، ووقت لحكايتنا الدافية.'));welcome.append(lamp,copy);s.append(welcome);
+    const welcome=make('div','rn-hall-welcome');const lamp=decorativeFanous();lamp.classList.add('rn-hall-welcome-lamp');const copy=make('div');copy.append(make('strong','','نورتي القصر يا حبي العظيم'),make('p','','هون قصرك يا ملكة قلبي .. كل باب فيه اشي حلو الك .. بكل الحب والدفا اللي بتستاهليهم.'));welcome.append(lamp,copy);s.append(welcome);
     const groups=[
       ['نور وعبادة','☾','اوقات هادية لقلبك',['quran','adhkar','prayers','dua','tasbeeh','stories']],
       ['يومك برمضان','✦','اشياء تخلي يومك اسهل',['planner','table','kindness']],
@@ -250,36 +250,36 @@
   }
   // Thirty distinct virtual keepsakes, paired with the existing daily love notes.
   const GIFTS=[
-    ['ياسمينة اول رمضان','يا رب تضل ريحة الياسمين تذكرنا باول رمضان النا.','❀'],
-    ['نجمة الطمأنينة','كل ما طليتي عالسما تذكري انك بقلبي ودعائي.','✦'],
-    ['وردة لضحكتك','هاي وردة الك .. لان ضحكتك اغلى علي من الدنيا.','❀'],
-    ['حضن من الكلام','لو المسافات بتحكي كان حكتلك قديش نفسي اطمن عليكي.','♡'],
-    ['مفتاح بيتنا الدافي','مفتاح صغير لحلم كبير .. بيتنا اللي يا رب يجمعنا بالحلال.','◇'],
-    ['شريط من الدهب','كل لحظة حلوة بيننا بدي احفظها كانها تذكار ما بننسى.','✧'],
-    ['بذرة ورد','كل يوم بتكبر محبتنا شوي .. يا رب يبارك فيها.','❀'],
-    ['فانوس السند','حتى يومك الصعب فيه قلب بتمنى يكون سند الك.','✦'],
-    ['كاسة من مشروبك المفضل','لو كنت جنبك كان جهزتلك مشروبك المفضل بالوقت اللي بتحبيه.','♡'],
-    ['عهد من القلب','وعدي الك اني اضل اسمعك وافهمك واقدر قلبك.','◇'],
-    ['ورقة دعوة','يا رب ارزق حبيبتي راحة الخاطر وكل خير بتمناه الها.','✧'],
-    ['نسمة ياسمين','خذي نفس وارتاحي يا روحي .. مش لازم تكوني قوية كل الوقت.','❀'],
-    ['ساعة هدوء','تذكار يذكرك ان راحتك غالية علي .. وخذي وقتك.','✦'],
-    ['ذكرى من بكرا','بتخيل كيف رح نضحك لما نتذكر اول رمضان النا سوا.','♡'],
-    ['جوهرة النص','نص الشهر مر .. كل يوم معك اله مكان خاص بقلبي.','◇'],
-    ['نور بعد العتمة','يا رب كل شي متعب يمر وتضلي بخير وامان.','✧'],
-    ['تاج صغير','انتي ملكة قلبي .. بكل حالاتك وحتى بابسط تفاصيلك.','❀'],
-    ['مرآة الحنية','بتمنى تعاملي حالك بنفس الحنية اللي بتستاهليها مني.','✦'],
-    ['وردة الامنيات','يا رب يحققلك اللي فيه خير لقلبك ودنيتك.','♡'],
-    ['باب للامل','القادم باذن الله فيه خير .. وخطواتنا تكون مع بعض.','◇'],
-    ['لؤلؤة الليالي','يا رب هالليالي تجيب لقلبك سكينة ما بعدها ضيق.','✧'],
-    ['رسالة بلا عنوان','بكل مكان بكون فيه .. بفكر فيكي وبشتاقلك.','❀'],
-    ['بيت المودة','نفسي بيتنا يكون مليان رحمة وحنية وضحك من القلب.','✦'],
-    ['عطر الوفاء','المحبة عندي مش كلام بس .. هي راحة ووفاء واحترام.','♡'],
-    ['دفتر لحظاتنا','كل يوم معك صفحة جديدة من حكايتنا الدافية.','◇'],
-    ['نجمة نوم هادي','يا رب تنامي وقلبك مرتاح وتفيقي على خبر بفرحك.','✧'],
-    ['صندوق الدعوات','كل الدعوات الحلوة اللي بقلوبنا يا رب يكتب النا خيرها.','❀'],
-    ['فانوس الفرح','بتخيل فرحتنا يوم يجمعنا بيت واحد تحت سقف واحد.','✦'],
-    ['تذكار الليالي الحلوة','يا رب تظل سكينة رمضان بقلوبنا حتى بعد ما يخلص.','♡'],
-    ['آخر فانوس من القلب','لو تم الشهر ثلاثين يوم .. هاي ذكرى صغيرة لكل ليالينا الحلوة.','◇']
+    ["ياسمينة اول رمضان","ريحة الياسمين بتشبه جمال التفاصيل اللي بحبها فيكي.","❀"],
+    ["نجمة الطمأنينة","نجمة صغيرة لعيونك اللي بتنور الدنيا بعيني.","✦"],
+    ["وردة لضحكتك","هاي وردة لضحكتك اللي بتسوى الدنيا عندي.","❀"],
+    ["حضن من الكلام","حضن من قلبي لقلبك الحنون .. كل الحب الك.","♡"],
+    ["مفتاح بيتنا الدافي","مفتاح لحلمنا الحلو .. بيت يجمعنا بالحلال.","◇"],
+    ["شريط من الدهب","شريط ذهب لذكرياتك اللي الها قيمة ما بتنوصف.","✧"],
+    ["بذرة ورد","وردة صغيرة لمحبتنا اللي بتكبر كل يوم.","❀"],
+    ["فانوس السند","يا رب تضل الحنية والامان حواليكي يا روحي.","✦"],
+    ["كاسة من مشروبك المفضل","مشروب من ايدي لحبيبتي .. يا رب نشربه سوا قريبا.","♡"],
+    ["عهد من القلب","عهد حب واحترام لقلبك اللي بحبه بكل حالاته.","◇"],
+    ["ورقة دعوة","دعوة خاصة الك .. الله يسعدك سعادة تليق بطيبتك.","✧"],
+    ["نسمة ياسمين","نسمة ياسمين لروحك الحلوة وحنية قلبك.","❀"],
+    ["ساعة هدوء","لحظة هدوء دافية لملكة قلبي.","✦"],
+    ["ذكرى من بكرا","ذكرى من بكرا .. انا وانتي بنحكي عن اول رمضان النا.","♡"],
+    ["جوهرة النص","جوهرة صغيرة لاغلى انسانة بعمري.","◇"],
+    ["نور بعد العتمة","نور حلو بيلبق بعيونك يا حبي.","✧"],
+    ["تاج صغير","تاج الك .. لانك بعيني ملكة بكل تفاصيلك.","❀"],
+    ["مرآة الحنية","مرآة تعكس قديش قلبك حلو وحنون.","✦"],
+    ["وردة الامنيات","يا رب امنيات هالقلب الجميل تتفتح مثل الورد.","♡"],
+    ["باب للامل","باب لحكايتنا الحلوة وايامنا القادمة سوا.","◇"],
+    ["لؤلؤة الليالي","لؤلؤة لروح بتشبه نور الليالي الهادية.","✧"],
+    ["رسالة بلا عنوان","رسالة قصيرة لقلب له مكان كبير بقلبي.","❀"],
+    ["بيت المودة","بيت محبة ومودة ورحمة .. نفسي نعيشه سوا.","✦"],
+    ["عطر الوفاء","عطر للوفاء والحنية اللي بحبها فيكي.","♡"],
+    ["دفتر لحظاتنا","كل صفحة بحكايتنا الها مكان غالي بقلبي.","◇"],
+    ["نجمة نوم هادي","نجمة صغيرة لعيونك .. ونومة مليانة راحة.","✧"],
+    ["صندوق الدعوات","صندوق فيه دعواتي الحلوة الك طول العمر.","❀"],
+    ["فانوس الفرح","فانوس لفرحتنا اللي بتخيلها ببيتنا.","✦"],
+    ["تذكار الليالي الحلوة","تذكار لدفا رمضان اللي حليتيه بوجودك.","♡"],
+    ["آخر فانوس من القلب","كل فانوس بهالشهر الك .. يا رب يديم نورك بعمري.","◇"]
   ];
   function giftFor(d){const g=GIFTS[d-1];return d===state.length?['تذكار ختام رمضان',g[1],g[2]]:g}
   function giftReveal(d,source){
@@ -335,7 +335,7 @@
     const glow=make('div','rn-court-glow');glow.setAttribute('aria-hidden','true');s.append(glow);
     const time=make('div','rn-court-clock');s.append(time);
     const lights=make('div','rn-court-lamps');lights.setAttribute('aria-hidden','true');for(let i=0;i<2;i++){const l=decorativeFanous();l.classList.add('rn-court-lamp-'+i);lights.append(l)}s.append(lights);
-    const body=make('div','rn-palace-content');body.append(make('span','rn-seal','☾'),make('p','rn-eyebrow','رمضان ١٤٤٨ هـ  •  اليوم '+arabic(state.day)),make('h1','','قصر ليالي رمضان'),make('p','','يا حبي العظيم .. هون بيتك الدافي. يا رب يكون هالشهر سكينة لقلبك وخير لحكايتنا.'));
+    const body=make('div','rn-palace-content');body.append(make('span','rn-seal','☾'),make('p','rn-eyebrow','رمضان ١٤٤٨ هـ  •  اليوم '+arabic(state.day)),make('h1','','قصر ليالي رمضان'),make('p','','يا حبي العظيم .. نورتي قصرك. هون كل شي معمول عشان قلبك الحلو .. انتي ملكتي واحلى نعمة بعمري.'));
     const actions=make('div','rn-palace-actions');const a=make('button','rn-button rn-enter-palace','ادخلي قصرك');a.type='button';a.addEventListener('click',()=>{if(!qs('#rn-menu'))return;homeFocus=a;animateDoor({scene:'courtyard',title:'نورتي قصرك يا حبي العظيم'},a,()=>showRoom(HALL.key,{push:true}))});actions.append(a);
     const loc=make('button','rn-button secondary rn-quick-location','اطمني علي');loc.type='button';loc.addEventListener('click',()=>{const room=roomByKey('location');homeFocus=loc;animateDoor(room,loc,()=>showRoom('location',{push:true}))});actions.append(loc);
     const future=make('button','rn-button secondary rn-quick-future','رسائل المستقبل');future.type='button';future.addEventListener('click',()=>{const room=roomByKey('future');homeFocus=future;animateDoor(room,future,()=>showRoom('future',{push:true}))});actions.append(future);
@@ -362,12 +362,12 @@
    ['بيتنا الدافي','يا رب ارزقنا بيتا يجمعنا بالحلال، عامرا بالمودة والرحمة والبركة، واجعلنا سكنا وسندا لبعض.'],
    ['اهلنا وحبايبنا','يا رب احفظ لنا اهلنا ومن نحب، وارزقهم الصحة والعافية والطمأنينة، واجمعنا دائما على الخير.'],
    ['التوفيق والرزق','يا رب يسّر امورنا، وبارك في ارزاقنا وخطواتنا، واهدنا لما فيه الخير والصلاح.'],
-   ['قبول رمضان','يا رب تقبل منا ما استطعنا من الخير في رمضان، واعنا على ذكرك وشكرك وحسن عبادتك، واغفر لنا تقصيرنا.'],
+   ['قبول رمضان','يا رب تقبل منا الخير في رمضان، وارزقنا رحمتك وسكينتك، واعنا على ذكرك وشكرك وحسن عبادتك.'],
    ['دعاء لبكرا','يا رب اجعل القادم من ايامنا اجمل مما نتمنى، وارزقنا رضاك ثم راحة البال والفرح.']
   ];
   function tasbeehRoom(){
     const s=make('section','rn-root rn-section rn-tasbeeh-room');s.id='rn-tasbeeh-room';
-    const header=make('div','rn-section-heading');header.append(make('h2','','لحظة ذكر'),make('span','','من غير عدّ اجباري'));s.append(header,make('p','','اختاري الذكر اللي بتحبيه .. اذا حبيتي استخدمي السبحة للعد، واذا ما بدك عادي. ما بنحفظ ولا بنشارك عدّك مع حدا.'));
+    const header=make('div','rn-section-heading');header.append(make('h2','','لحظة ذكر'),make('span','','ذكر وطمأنينة'));s.append(header,make('p','','هاي سبحة صغيرة الك يا حبي .. للذكر براحتك وبالطريقة اللي بتحبيها. ما بنحفظ ولا بنشارك عدك مع حدا.'));
     const list=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله'];const select=make('div','rn-dhikr-choices');const button=make('button','rn-bead-press');button.type='button';const count=make('strong','',arabic(0));count.setAttribute('aria-live','polite');const word=make('b','',list[0]);const beads=make('span','rn-tasbeeh-ring');beads.setAttribute('aria-hidden','true');for(let i=0;i<33;i++){const bead=make('i','rn-wood-bead');const rad=2*Math.PI*i/33-Math.PI/2;bead.style.left=(50+43*Math.cos(rad))+'%';bead.style.top=(50+43*Math.sin(rad))+'%';if(i%11===0)bead.classList.add('rn-bead-marker');beads.append(bead)}button.append(beads,word,count,make('small','','اضغطي على السبحة'));let current=0,n=0;
     const setCount=value=>{count.textContent=arabic(value);beads.style.transform='rotate('+value*360/33+'deg)';};
     for(let i=0;i<list.length;i++){const q=make('button','rn-dua-button',list[i]);q.type='button';q.setAttribute('aria-pressed',String(i===0));q.addEventListener('click',()=>{current=i;n=0;word.textContent=list[i];setCount(n);for(const el of select.children)el.setAttribute('aria-pressed',String(el===q))});select.append(q)}
@@ -375,15 +375,15 @@
   }
   const KINDNESS=[
     "يا حبي العظيم .. الله يجعل اول ايام رمضان نور وراحة لقلبك الحلو.",
-    "في ناس وجودهم لحاله بيدخل الفرح عالقلب .. وانتي بالنسبة الي احلى هالناس.",
+    "في حنية فيكي بتخلي كل اللي حواليكي يحسوا بالدفا .. والله قلبك واحد من اجمل الاشياء بالدنيا.",
     "اللهم في هالشهر الكريم احفظلي قلبها واشرح صدرها وارزقها من الخير اكثر مما بتتمنى.",
     "بحب بساطة اللحظات الحلوة برمضان .. وبتصير احلى بكثير لما اتخيلها معك.",
     "يا حبيبة قلبي .. الله يكتبلك من سكينة هالشهر نصيب يسعدك طول العمر.",
-    "من احلى النعم بحياتي اني عرفتك .. الله يديم وجودك الحلو بعمري.",
+    "يا حبي العظيم .. بحمد الله على طيبة قلبك ورقتك .. انتي بعيني اجمل نعمة.",
     "يا رب خلي ليالي رمضان على قلبك خفيفة ودافية .. مثل ضو فانوس بليلة هادية.",
     "الله يجعل كل دعوة حلوة بقلبك بداية لفرحة جديدة بحياتك.",
     "بتمنى تكون ايامك مليانة ضحكات صغيرة .. من النوع اللي بيخلي اليوم كله احلى.",
-    "في الخير جمال بشبه الورد .. اثره بيضل حتى بعد ما تمر اللحظة.",
+    "الخير اللي بشوفه بقلبك بخليني كل يوم احبك اكثر .. الله يبارك بروحك الحلوة.",
     "يا روحي .. الله يحفظلك اهلك واحبابك ويجمعكم دايما على المحبة والفرح.",
     "اجمل اشي باللمة برمضان هو الدفا والمحبة .. ويا رب تضل هالنعمة حواليكي.",
     "يا حبي العظيم .. بتمنى كل ليلة تخلص وانتي مرتاحة وبالك رايق وقلبك مطمن.",
@@ -391,14 +391,14 @@
     "الله يرزقك ايام فيها رزق طيب .. وصحة وستر وضحكة من القلب.",
     "من كل الخير اللي بتمنّاه بهالدنيا .. بتمنى الك نصيب كبير من السعادة.",
     "يا رب يجيكي الفرح من اماكن ما بتتوقعيها .. وتكون بشاير هالشهر من نصيبك.",
-    "الخير الحلو بيبدأ بالمحبة .. وقديش انا ممتن لكل المحبة اللي بتجمعنا.",
+    "يا رب الدنيا ترد لقلبها كل الحنية اللي فيه .. وتفرحها فرحة بتليق بعيونها.",
     "اللهم اكتب لها راحة القلب وطمأنينة الروح وجمال الايام.",
     "يا حبي .. حتى التفاصيل البسيطة مثل ضو القمر وصوت المطر بتذكرني فيكي.",
     "الله يجعل بيتكم مليان بركة .. وقلوبكم مليانة ود .. وايامكم كلها خير.",
     "بتمنى تكون الذكريات اللي بنعملها برمضان من احلى الاشياء اللي بنتذكرها بعد سنين.",
     "يا روحي .. في كل ليلة من هالشهر بدعيلك بالفرح اللي ما بفارق عيونك.",
     "يا رب تفرح عيونك بكل اشي حلو بتتمنيه .. وتلاقي الخير بكل خطوة بحياتك.",
-    "بحب فكرة انه بعد سنين رح نحكي عن رمضاننا هاد ونبتسم من قلبنا.",
+    "حنيتك يا روحي من النوع اللي بينحفظ بالذاكرة .. الله يديمها ويديمك بعمري.",
     "الله يخلي المحبة بيننا دافية .. ويكتب النا اجمل الايام بالحلال.",
     "يا حبي العظيم .. انتي من احلى اسباب ابتسامتي .. والله يديم الفرح بقلبك.",
     "يا رب تكون الليالي المباركة باب خير ورحمة الك ولكل حدا بتحبيه.",
@@ -412,8 +412,8 @@
   function dailyWrite(key,val){usefulMemory.set(key,val);if(preview)return true;try{localStorage.setItem(key,JSON.stringify(val));return true}catch(_){return false}}
   function usefulSection(id,title,subtitle){const s=make('section','rn-root rn-section rn-useful-room');s.id=id;const h=make('div','rn-section-heading');h.append(make('h2','',title),make('span','','اليوم '+arabic(state.day)));s.append(h,make('p','rn-useful-intro',subtitle));return s}
   function plannerRoom(){
-    const s=usefulSection('rn-planner-room','مفكرة يومك','خلي رمضانك على مهلك يا حبي .. اختاري اشي بسيط يناسب يومك، واضيفي اللي ببالك بدون ضغط.');
-    const defaults=[['سحور','جهزي اللي بتحبيه للسحور'],['الصباح','اختاري وقت هادي لنفسك'],['بعد الظهر','رتبي شغلة وحدة من يومك'],['قبل المغرب','جهزي حاجة بسيطة للافطار'],['المساء','خلي الك وقت للراحة وللعيلة']];
+    const s=usefulSection('rn-planner-room','مفكرة يومك','هاي مساحة الك يا حبي العظيم .. افكار حلوة لوقتك حسب ما بتحبي .. وممكن تضيفي اشي بخاطرك او تتركيها زي ما هي.');
+    const defaults=[['سحور','سحور على ذوقك'],['الصباح','لحظة هدوء الك'],['بعد الظهر','وقت لاشي بتحبيه'],['قبل المغرب','افطار دافي'],['المساء','لمة حلوة او راحة']];
     const key=dailyKey('planner'),seed=defaults.map(([time,text],i)=>({id:'default-'+i,time,text,done:false}));let items=dailyRead(key,seed);
     if(!Array.isArray(items)||items.length>20||items.some(x=>!x||typeof x.text!=='string'||typeof x.id!=='string'))items=seed;
     const list=make('div','rn-plan-list');s.append(list);
@@ -460,7 +460,7 @@
     ['مناقيش زعتر بيتية وخضار','عجين او خبز، زعتر، زيت، خضار']
   ];
   function tableRoom(){
-    const s=usefulSection('rn-table-room','مائدة رمضان','شو ممكن نعمل اليوم؟ هاي افكار بيتية بسيطة .. اختاري اللي بتحبيه واللي بناسب ظروفك.');
+    const s=usefulSection('rn-table-room','مائدة رمضان','هاي مائدة افكار الك يا روحي .. يمكن تلاقي فيها اشي بتحبيه للسحور او الافطار .. على ذوقك وبكل راحة.');
     const key=dailyKey('table');let offset=Number(dailyRead(key,0));if(!Number.isInteger(offset)||offset<0||offset>167)offset=0;
     const cards=make('div','rn-meal-cards'),iftar=make('article','rn-meal-card'),suhoor=make('article','rn-meal-card');cards.append(iftar,suhoor);s.append(cards);
     const actions=make('div','rn-meal-actions'),change=make('button','rn-button','غيري الاقتراح'),show=make('button','rn-button secondary','قائمة المشتريات');change.type=show.type='button';show.setAttribute('aria-expanded','false');actions.append(change,show);s.append(actions);
@@ -515,13 +515,45 @@
     textarea.addEventListener('input',()=>{save.disabled=!textarea.value.trim()});save.addEventListener('click',async()=>{if(!textarea.value.trim())return;save.disabled=true;try{await saveWishPNG(textarea.value.trim());msg.textContent='جهزت صورتك .. شوفي التنزيلات على تلفونك.'}catch(_){msg.textContent='ما قدرنا نحفظها من هالمتصفح .. جربي مرة ثانية.'}finally{save.disabled=!textarea.value.trim()}});
   }
   async function saveWishPNG(value){const c=make('canvas');c.width=1080;c.height=1430;const g=c.getContext('2d');if(!g)throw Error('canvas');const pic=new Image();pic.src=new URL('ramadan-palace-1448.webp',ROOT).href;await new Promise((ok,fail)=>{pic.onload=ok;pic.onerror=fail;if(pic.complete&&pic.naturalWidth)ok()});g.drawImage(pic,0,0,c.width,c.height);const grad=g.createLinearGradient(0,80,0,c.height);grad.addColorStop(0,'rgba(6,28,31,.25)');grad.addColorStop(1,'rgba(6,28,31,.95)');g.fillStyle=grad;g.fillRect(0,0,c.width,c.height);g.strokeStyle='#e7bd78';g.lineWidth=4;g.strokeRect(40,40,1000,1350);g.fillStyle='#ffe2ae';g.textAlign='center';g.direction='rtl';g.font='bold 72px Georgia, serif';g.fillText('امنيتي في رمضان',540,300);g.fillStyle='#fff4d9';g.font='bold 44px Arial, sans-serif';const lines=[];for(const paragraph of value.split(/\n/)){let line='';for(const word of paragraph.split(/\s+/)){const fresh=line?line+' '+word:word;if(g.measureText(fresh).width>850&&line){lines.push(line);line=word}else line=fresh}lines.push(line)}const size=Math.min(60,Math.floor(720/Math.max(1,lines.length)));g.font=''+Math.min(44,size-7)+'px Arial, sans-serif';for(let i=0;i<lines.length;i++)g.fillText(lines[i],540,485+i*size,850);g.font='38px Georgia, serif';g.fillStyle='#f4ce8e';g.fillText('يا رب اكتب لي الخير',540,1320);const blob=await new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error('png')),'image/png'));const url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download='امنيتي-في-رمضان.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
-  function clean(){clearWelcome();pictureToken++;delete document.documentElement.dataset.rnLight;document.documentElement.style.removeProperty('--rn-courtyard-url');teardownRoutes();if(dialog?.open)dialog.close();roots.forEach(x=>x.remove());roots=[];dialog=null;document.documentElement.classList.remove('ramadan-season');style?.remove();style=null;previewObserver?.disconnect();previewObserver=null;prayerObserver?.disconnect();prayerObserver=null;legacyStyleObserver?.disconnect();legacyStyleObserver=null;if(sparkHandler)document.removeEventListener('pointerup',sparkHandler);sparkHandler=null;lastDay=-1}
+  // The Ramadan presentation softens selected older notes only in the seasonal view.
+  // The live authored messages and Quran text remain unchanged in storage.
+  const SOFTENED_NOTES={
+  "b19b7d2d": "يا حبي العظيم .. ذكر الله طمأنينة للقلوب .. الله ينزل على قلبك سكينة تليق بطيبتك. انا بحبك بكل حالاتك ودايما بتمنى اشوفك بخير.",
+  "02520c75": "يا روحي .. ربنا ارحم فينا من كل شي .. وانا بتمنى تكون حياتك مليانة راحة. وجودك عندي نعمة وقلبك غالي علي بكل تفاصيله.",
+  "f3b06832": "الصلاة والدعاء فيهم سكينة حلوة للقلب يا حبيبتي .. الله يشرح صدرك ويرزقك الطمأنينة. يا رب كل لحظة بحياتك تكون محاطة برحمته.",
+  "52ddce4f": "رحمة ربنا اوسع من كل زعل يا حبي .. وبشوف فيكي قلب كله رحمة وحنية. يا رب تكون الدنيا بنفس اللطف اللي بيلبق فيكي.",
+  "f5d852ce": "ربنا بعلم اللي بقلوبنا حتى قبل ما نحكيه .. يا رب يرزق قلبك الحلو من الطمأنينة والفرح اضعاف اللي بتتمناه .. انا دايما بدعيلك.",
+  "c33b35fb": "يا عيوني .. ما في كلمة بالدنيا بتغير قيمة قلبك عندي .. الله يجعل ايامك كلها هادية ويرزقك راحة بال تليق فيكي.",
+  "1c749308": "يا حبي العظيم .. ربنا بيده كل الامور وانا بدعي يكتبلك من كل قدر احلى ما فيه .. انتي غالية علي بكل لحظة من حياتك.",
+  "fb47cef8": "يا روحي .. الله يرزقك صبر وسكينة من عنده .. بحبك انتي بكل حالاتك، وبفتخر بقلبك الحنون مثل ما هو.",
+  "f4872d11": "ربنا رحيم بعباده وبيحب اليسر الهم .. وانتي يا حبيبتي قلبك كله رحمة .. يا رب تلاقي من الدنيا دفا وحنان بقدر قلبك الجميل.",
+  "39fc13b2": "يا حبي العظيم .. يا رب ينور طريقك ويكتبلك الخير بكل خطوة .. انتي بقلبي غالية وانا بحترم كل تفصيلة فيكي.",
+  "3343519d": "ذكر ربنا نور وطمأنينة .. يا رب يملأ قلبك الحلو بالسكينة .. انتي حبيبتي ومكانك بقلبي ثابت بكل حالاتك.",
+  "36f5782c": "رحمة ربنا واسعة وبابه دايما مفتوح .. يا رب يكتبلك مستقبل مليان خير وطمأنينة يا روحي .. انا بحبك بكل حكايتك.",
+  "d38cce29": "يا رب يهيئ لحبيبة قلبي من امرها رشدا ويكتب الها الاحسن .. انتي غالية وانا معك بمحبة وهدوء.",
+  "23fc37a3": "حسبنا الله ونعم الوكيل .. يا رب يحفظلي هالقلب الطيب من كل خوف ويرزقه الامان والفرح .. انتي اغلى اشي عندي.",
+  "01a4a8f4": "يا حبي العظيم .. الله ينور طريقك ويبارك بكل خطوة .. انا فخور فيكي وبقلبك الحلو وبحبك من غير اي شروط.",
+  "b0c2a8e6": "آية الكرسي بتذكرنا بعظمة ربنا وحفظه .. يا رب يحفظك يا حبيبتي ويخلي لياليكي مليانة سكينة ونوم هادي.",
+  "497a7e08": "ربنا بيرزق كل المخلوقات من فضله .. يا رب يرزقك فرحة وراحة بال وخير اكثر مما بتتخيلي .. انتي بتستاهلي كل خير يا روحي.",
+  "ad0ddc00": "اليوم جهزتلك مشروبك المفضل وحطيته جنبك عند الشباك .. كنتي بتحكيلي عن يومنا وانا بسرح بتفاصيل صوتك .. يا حبي العظيم البيت اللي كنت اتخيله زمان صار موجود في ضحكتك وانتي قاعدة فيه.",
+  "ae87d87f": "الحمد لله على كل فرحة بتوصلك يا حبي .. يا رب يديم الضحكة بعيونك .. كل خبر حلو منك بيفرحني من قلبي.",
+  "5577608d": "الشكر والفرح من احلى الاشياء بالحياة .. والحمد لله على قلبك اللي بشوف فيه الحنية والخير يا ملكتي.",
+  "45d970f9": "يا حبي العظيم .. الحمد لله على كل اشي حلو بيمر بيومك .. بحب اسمع حكيك وضحكتك لما تشاركيني لحظاتك اللي بتحبيها.",
+  "3df97a12": "الحمد لله على النعم الصغيرة والكبيرة .. وانتي من اجمل النعم اللي بحمد ربنا عليها يا ملكة قلبي.",
+  "fef8d55c": "يا حبي العظيم .. نفسي كل مشروب بتحبيه او اكلة زاكية بنشاركها سوا تذكرنا انه ابسط لحظاتنا نعمة من الله .. الحمد لله على الحلال."
+};
+  let seasonalNoteObserver=null,seasonalNoteNode=null,seasonalNoteOriginal=null,seasonalNoteRendered=null;
+  function noteKey(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')}
+  function applySeasonalNote(){const n=seasonalNoteNode;if(!n)return;const raw=n.textContent||'';if(raw===seasonalNoteRendered)return;const revised=SOFTENED_NOTES[noteKey(raw.trim())];seasonalNoteOriginal=null;seasonalNoteRendered=null;if(revised){seasonalNoteOriginal=raw;seasonalNoteRendered=revised;n.textContent=revised}}
+  function startSeasonalNotes(){seasonalNoteNode=qs('#personalMessage');if(!seasonalNoteNode)return;applySeasonalNote();seasonalNoteObserver=new MutationObserver(applySeasonalNote);seasonalNoteObserver.observe(seasonalNoteNode,{childList:true,characterData:true,subtree:true})}
+  function restoreSeasonalNotes(){seasonalNoteObserver?.disconnect();seasonalNoteObserver=null;if(seasonalNoteNode&&seasonalNoteOriginal!==null&&seasonalNoteNode.textContent===seasonalNoteRendered)seasonalNoteNode.textContent=seasonalNoteOriginal;seasonalNoteNode=null;seasonalNoteOriginal=null;seasonalNoteRendered=null}
+  function clean(){restoreSeasonalNotes();clearWelcome();pictureToken++;delete document.documentElement.dataset.rnLight;document.documentElement.style.removeProperty('--rn-courtyard-url');teardownRoutes();if(dialog?.open)dialog.close();roots.forEach(x=>x.remove());roots=[];dialog=null;document.documentElement.classList.remove('ramadan-season');style?.remove();style=null;previewObserver?.disconnect();previewObserver=null;prayerObserver?.disconnect();prayerObserver=null;legacyStyleObserver?.disconnect();legacyStyleObserver=null;if(sparkHandler)document.removeEventListener('pointerup',sparkHandler);sparkHandler=null;lastDay=-1}
   async function paint(next){if(!next){if(lastDay!==-1)clean();state=null;return;}if(lastDay===next.day&&state?.length===next.length&&state?.start===next.start){updateAmbience();requestWelcome();return;}if(lastDay!==-1)clean();state=next;lastDay=next.day;
     style=qs('link[data-rn-preloaded]')||make('link');style.rel='stylesheet';style.href=new URL('ramadan-1448.css?v=9',ROOT).href;if(!style.isConnected)document.head.append(style);document.documentElement.classList.add('ramadan-season');document.documentElement.classList.remove('ny27-active','ny27-inner');legacyStyleObserver=new MutationObserver(()=>{const root=document.documentElement;if(root.classList.contains('ramadan-season')&&(root.classList.contains('ny27-active')||root.classList.contains('ny27-inner')))root.classList.remove('ny27-active','ny27-inner')});legacyStyleObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});atmosphere();
     const host=qs('main.shell,main.wrap,main,.shell,.wrap')||document.body;
     if(preview){const ribbon=make('div','rn-root rn-preview-ribbon','معاينة رمضان لعاصم فقط · لا تُفعّل المفاجأة لديما');host.prepend(ribbon);roots.push(ribbon);keepPreviewLinks();previewObserver=new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length||m.type==='attributes'))keepPreviewLinks()});previewObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}
     if(home){const anchor=qs('.royal-hero,.hero');const p=palace(),m=menu(),garden=lanternGarden(),prayers=prayerStrip(),duas=prayerCorner(),wish=wishCorner(),envelope=make('section','rn-root rn-section rn-envelope-room');envelope.id='rn-envelope-room';const quran=make('section','rn-root rn-section rn-worship-room'),adhkar=make('section','rn-root rn-section rn-worship-room'),tasbeeh=tasbeehRoom(),kindness=kindnessRoom(),planner=plannerRoom(),table=tableRoom(),stories=storiesRoom();quran.id='rn-quran-room';adhkar.id='rn-adhkar-room';const futureStatus=statusCard('rn-future-status','رسائل المستقبل'),locationStatus=statusCard('rn-location-status','اطمني علي');const timeline=qs('[data-love-timeline]');if(timeline&&!timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}else if(timeline&&timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}
-      const nodes=prayers?[p,prayers,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness,planner,table,stories,futureStatus,locationStatus]:[p,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness,planner,table,stories,futureStatus,locationStatus];if(anchor){anchor.before(...nodes)}else host.prepend(...nodes);roots.push(...nodes);seasonalPrayer();setupRoutes(host);
+      const nodes=prayers?[p,prayers,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness,planner,table,stories,futureStatus,locationStatus]:[p,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness,planner,table,stories,futureStatus,locationStatus];if(anchor){anchor.before(...nodes)}else host.prepend(...nodes);roots.push(...nodes);seasonalPrayer();setupRoutes(host);startSeasonalNotes();
       requestWelcome();
     }else{const match=ROOM_DEFS.find(r=>r.url===PAGE);const b=make('header','rn-root rn-room-header rn-external-room');b.dataset.scene=match?.scene||'courtyard';const a=make('a','rn-room-back','‹  ارجعي للقصر');a.href=pageURL('index.html');b.append(a);const copy=make('div','rn-room-heading');copy.append(make('small','','قصر ليالي رمضان • اليوم '+arabic(state.day)),make('h1','',match?.title||'ليالي رمضان'),make('p','',match?.detail||'مساحتك الدافية'));b.append(copy);host.prepend(b);roots.push(b)}
     updateAmbience();sparkHandler=touch;document.addEventListener('pointerup',sparkHandler,{passive:true});
