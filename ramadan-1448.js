@@ -120,9 +120,10 @@
     {key:'lanterns',icon:'moon',title:'فوانيس الحب',detail:'رسالة كل يوم',scene:'lantern',targets:['#rn-lanterns']},
     {key:'wish',icon:'lantern',title:'فانوس امنيتك',detail:'امنية الك وحدك',scene:'wish',targets:['#rn-wish-room']}
   ];
-  const roomByKey=k=>ROOM_DEFS.find(r=>r.key===k);
+  const HALL={key:'hall',title:'بهو قصرنا',detail:'كل باب اله حكاية .. اختاري اللي بتحبيه',scene:'courtyard',targets:['#rn-menu']};
+  const roomByKey=k=>k===HALL.key?HALL:ROOM_DEFS.find(r=>r.key===k);
   const routeStamp=Date.now().toString(36)+Math.random().toString(36).slice(2);
-  let routeHost=null,roomHeader=null,roomToolbar=null,routeObserver=null,routeKey=null,homeFocus=null,portal=null,routeTimer=0,routeBackHandler=null,envelopeCleanup=null,envelopeLoading=null,worshipLoading=null,worshipCleanups=new Map(),futureObserver=null,futureLaunched=false,futureTimer=0,locationTimer=0;
+  let routeHost=null,roomHeader=null,roomToolbar=null,routeObserver=null,routeKey=null,routeParent=null,homeFocus=null,portal=null,routeTimer=0,routeBackHandler=null,envelopeCleanup=null,envelopeLoading=null,worshipLoading=null,worshipCleanups=new Map(),futureObserver=null,futureLaunched=false,futureTimer=0,locationTimer=0;
   function roomNodes(room){
     const n=[];
     for(const selector of room?.targets||[]){let target=qs(selector);if(!target)continue;
@@ -136,11 +137,11 @@
   function resetReading(){if(document.body.classList.contains('royal-reading')){const back=qs('#backBtn');if(back)back.click();}}
   function routeVisibility(){if(!routeHost||!state)return;clearRouteFlags();let keep=[];
     if(routeKey){const room=roomByKey(routeKey);keep=[roomToolbar,roomHeader,...roomNodes(room)];}
-    else{keep=Array.from(routeHost.querySelectorAll(':scope > .rn-palace,:scope > .rn-prayer-strip,:scope > #rn-menu,:scope > .rn-preview-ribbon,:scope > .masthead,:scope > .account-entry,:scope > #visitSharingOffer,:scope > #visitSharingBadge,:scope > #shareVisit,:scope > #installDimaPanel'));}
+    else{keep=Array.from(routeHost.querySelectorAll(':scope > .rn-palace,:scope > .rn-prayer-strip,:scope > .rn-preview-ribbon,:scope > .masthead,:scope > .account-entry,:scope > #visitSharingOffer,:scope > #visitSharingBadge,:scope > #shareVisit,:scope > #installDimaPanel'));}
     revealBranches(routeHost,new Set(keep.filter(Boolean)));document.documentElement.classList.toggle('rn-inside-room',!!routeKey);if(routeKey)document.documentElement.dataset.rnRoom=routeKey;else delete document.documentElement.dataset.rnRoom;
   }
   function roomHead(room){const h=make('header','rn-root rn-room-header');h.dataset.scene=room.scene;const copy=make('div','rn-room-heading');copy.append(make('small','','قصر ليالي رمضان'),make('h1','',room.title),make('p','',room.detail));h.append(copy);h.tabIndex=-1;return h;}
-  function roomBar(room){const b=make('nav','rn-root rn-room-toolbar');b.setAttribute('aria-label','تنقل الغرفة');const back=make('button','rn-room-back','‹  ارجعي للقصر');back.type='button';back.addEventListener('click',()=>exitRoom());b.append(back,make('span','',room.title));return b}
+  function roomBar(room){const b=make('nav','rn-root rn-room-toolbar');b.setAttribute('aria-label','تنقل الغرفة');const back=make('button','rn-room-back',room.key==='hall'?'‹  ارجعي للرئيسية':routeParent==='hall'?'‹  ارجعي لابواب قصرنا':'‹  ارجعي للرئيسية');back.type='button';back.addEventListener('click',()=>exitRoom());b.append(back,make('span','',room.title));return b}
   function stopFuture(){clearTimeout(futureTimer);futureObserver?.disconnect();futureObserver=null;futureLaunched=false;}
   function statusCard(id,title){const s=make('section','rn-root rn-section rn-room-status');s.id=id;s.hidden=true;s.append(make('strong','',title),make('p','rn-status-text','لحظة .. بنجهزلك الغرفة'));return s}
   function startFuture(){
@@ -184,21 +185,23 @@
     if(!routeHost)return;const room=roomByKey(key);if(!room||room.url)return;
     if(!roomNodes(room).length){modal('هاي الغرفة لسا بتجهز','ارجعي للقصر وجربي كمان شوي.',homeFocus);return;}
     if(routeKey&&routeKey!==key)resetReading();stopFuture();clearTimeout(locationTimer);
-    routeKey=key;roomHeader?.remove();roomToolbar?.remove();roomHeader=roomHead(room);roomToolbar=roomBar(room);routeHost.prepend(roomToolbar,roomHeader);
-    if(push&&typeof history!=='undefined'){try{history.pushState({...((history.state&&typeof history.state==='object')?history.state:{}),rnRoom:key,rnStamp:routeStamp},'',location.href)}catch(_){}}
+    const parent=key!=='hall'&&(push?routeKey==='hall':history.state?.rnRoom===key&&history.state?.rnParent==='hall')?'hall':null;
+    routeKey=key;routeParent=parent;roomHeader?.remove();roomToolbar?.remove();roomHeader=roomHead(room);roomToolbar=roomBar(room);routeHost.prepend(roomToolbar,roomHeader);
+    if(push&&typeof history!=='undefined'){try{history.pushState({...((history.state&&typeof history.state==='object')?history.state:{}),rnRoom:key,rnParent:routeParent,rnStamp:routeStamp},'',location.href)}catch(_){}}
     routeVisibility();
     if(key==='envelope')showEnvelope();if(key==='quran'||key==='adhkar')showWorship(key);
     if(key==='future')startFuture();if(key==='location')showLocation();
     if(focus){try{window.scrollTo({top:0,behavior:'instant'});roomHeader.focus({preventScroll:true})}catch(_){}}
   }
   function showHome(restoreFocus=true){
-    if(!routeHost)return;stopFuture();clearTimeout(locationTimer);resetReading();routeKey=null;roomHeader?.remove();roomHeader=null;roomToolbar?.remove();roomToolbar=null;routeVisibility();
-    if(restoreFocus&&homeFocus?.isConnected){try{homeFocus.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}catch(_){}}
+    if(!routeHost)return;const target=routeKey==='hall'?qs('.rn-enter-palace'):homeFocus;stopFuture();clearTimeout(locationTimer);resetReading();routeKey=null;routeParent=null;roomHeader?.remove();roomHeader=null;roomToolbar?.remove();roomToolbar=null;routeVisibility();
+    if(restoreFocus){try{if(target?.isConnected&&target.getClientRects().length)target.focus({preventScroll:true});else qs('.rn-enter-palace')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}catch(_){}}
   }
   function exitRoom(){
     if(typeof history!=='undefined'&&history.state?.rnRoom===routeKey&&history.state?.rnStamp===routeStamp){try{history.back();return}catch(_){}}
-    if(typeof history!=='undefined'&&history.state?.rnRoom){try{const copy={...history.state};delete copy.rnRoom;delete copy.rnStamp;history.replaceState(copy,'',location.href)}catch(_){}}
-    showHome();
+    const destination=routeParent==='hall'?'hall':null;
+    if(typeof history!=='undefined'&&history.state?.rnRoom){try{const copy={...history.state};delete copy.rnRoom;delete copy.rnStamp;delete copy.rnParent;if(destination)copy.rnRoom=destination;history.replaceState(copy,'',location.href)}catch(_){}}
+    if(destination)showRoom(destination,{focus:true});else showHome();
   }
   function setupRoutes(host){
     routeHost=host;routeObserver=new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length))routeVisibility()});routeObserver.observe(host,{childList:true});
@@ -209,7 +212,7 @@
   }
   function teardownRoutes(){
     clearTimeout(routeTimer);clearTimeout(locationTimer);stopFuture();portal?.remove();portal=null;routeObserver?.disconnect();routeObserver=null;if(routeBackHandler)window.removeEventListener('popstate',routeBackHandler);routeBackHandler=null;
-    if(envelopeCleanup){try{envelopeCleanup()}catch(_){}envelopeCleanup=null;}for(const f of worshipCleanups.values())try{f()}catch(_){}worshipCleanups.clear();roomHeader?.remove();roomHeader=null;roomToolbar?.remove();roomToolbar=null;clearRouteFlags();document.documentElement.classList.remove('rn-inside-room');delete document.documentElement.dataset.rnRoom;routeHost=null;routeKey=null;homeFocus=null;
+    if(envelopeCleanup){try{envelopeCleanup()}catch(_){}envelopeCleanup=null;}for(const f of worshipCleanups.values())try{f()}catch(_){}worshipCleanups.clear();roomHeader?.remove();roomHeader=null;roomToolbar?.remove();roomToolbar=null;clearRouteFlags();document.documentElement.classList.remove('rn-inside-room');delete document.documentElement.dataset.rnRoom;routeHost=null;routeKey=null;routeParent=null;homeFocus=null;
   }
   function animateDoor(room,source,complete){
     if(portal)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){complete();return;}
@@ -320,7 +323,7 @@
     const time=make('div','rn-court-clock');s.append(time);
     const lights=make('div','rn-court-lamps');lights.setAttribute('aria-hidden','true');for(let i=0;i<2;i++){const l=decorativeFanous();l.classList.add('rn-court-lamp-'+i);lights.append(l)}s.append(lights);
     const body=make('div','rn-palace-content');body.append(make('span','rn-seal','☾'),make('p','rn-eyebrow','رمضان ١٤٤٨ هـ  •  اليوم '+arabic(state.day)),make('h1','','قصر ليالي رمضان'),make('p','','يا حبي العظيم .. هون بيتك الدافي. يا رب يكون هالشهر سكينة لقلبك وخير لحكايتنا.'));
-    const actions=make('div','rn-palace-actions');const a=make('button','rn-button rn-enter-palace','ادخلي قصرك');a.type='button';a.addEventListener('click',()=>{const target=qs('#rn-menu');if(!target)return;animateDoor({scene:'courtyard',title:'نورتي قصرك يا حبي العظيم'},a,()=>{target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({behavior:'instant',block:'start'})})});actions.append(a);
+    const actions=make('div','rn-palace-actions');const a=make('button','rn-button rn-enter-palace','ادخلي قصرك');a.type='button';a.addEventListener('click',()=>{if(!qs('#rn-menu'))return;homeFocus=a;animateDoor({scene:'courtyard',title:'نورتي قصرك يا حبي العظيم'},a,()=>showRoom(HALL.key,{push:true}))});actions.append(a);
     const loc=make('button','rn-button secondary rn-quick-location','اطمني علي');loc.type='button';loc.addEventListener('click',()=>{const room=roomByKey('location');homeFocus=loc;animateDoor(room,loc,()=>showRoom('location',{push:true}))});actions.append(loc);
     const gift=make('button','rn-button secondary rn-quick-gift','هدية اليوم ✦');gift.type='button';gift.addEventListener('click',()=>{const room=roomByKey('lanterns');homeFocus=gift;animateDoor(room,gift,()=>{showRoom('lanterns',{push:true});qs('.rn-today-gift')?.focus({preventScroll:true})})});actions.append(gift);
     if(state.day===1){const g=make('button','rn-button secondary rn-first-greeting','رسالة اول رمضان');g.type='button';g.addEventListener('click',()=>opening(g));actions.append(g)}body.append(actions);s.append(body);
@@ -397,7 +400,7 @@
   async function saveWishPNG(value){const c=make('canvas');c.width=1080;c.height=1430;const g=c.getContext('2d');if(!g)throw Error('canvas');const pic=new Image();pic.src=new URL('ramadan-palace-1448.webp',ROOT).href;await new Promise((ok,fail)=>{pic.onload=ok;pic.onerror=fail;if(pic.complete&&pic.naturalWidth)ok()});g.drawImage(pic,0,0,c.width,c.height);const grad=g.createLinearGradient(0,80,0,c.height);grad.addColorStop(0,'rgba(6,28,31,.25)');grad.addColorStop(1,'rgba(6,28,31,.95)');g.fillStyle=grad;g.fillRect(0,0,c.width,c.height);g.strokeStyle='#e7bd78';g.lineWidth=4;g.strokeRect(40,40,1000,1350);g.fillStyle='#ffe2ae';g.textAlign='center';g.direction='rtl';g.font='bold 72px Georgia, serif';g.fillText('امنيتي في رمضان',540,300);g.fillStyle='#fff4d9';g.font='bold 44px Arial, sans-serif';const lines=[];for(const paragraph of value.split(/\n/)){let line='';for(const word of paragraph.split(/\s+/)){const fresh=line?line+' '+word:word;if(g.measureText(fresh).width>850&&line){lines.push(line);line=word}else line=fresh}lines.push(line)}const size=Math.min(60,Math.floor(720/Math.max(1,lines.length)));g.font=''+Math.min(44,size-7)+'px Arial, sans-serif';for(let i=0;i<lines.length;i++)g.fillText(lines[i],540,485+i*size,850);g.font='38px Georgia, serif';g.fillStyle='#f4ce8e';g.fillText('يا رب اكتب لي الخير',540,1320);const blob=await new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error('png')),'image/png'));const url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download='امنيتي-في-رمضان.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
   function clean(){clearWelcome();pictureToken++;delete document.documentElement.dataset.rnLight;document.documentElement.style.removeProperty('--rn-courtyard-url');teardownRoutes();if(dialog?.open)dialog.close();roots.forEach(x=>x.remove());roots=[];dialog=null;document.documentElement.classList.remove('ramadan-season');style?.remove();style=null;previewObserver?.disconnect();previewObserver=null;prayerObserver?.disconnect();prayerObserver=null;legacyStyleObserver?.disconnect();legacyStyleObserver=null;if(sparkHandler)document.removeEventListener('pointerup',sparkHandler);sparkHandler=null;lastDay=-1}
   async function paint(next){if(!next){if(lastDay!==-1)clean();state=null;return;}if(lastDay===next.day&&state?.length===next.length&&state?.start===next.start){updateAmbience();requestWelcome();return;}if(lastDay!==-1)clean();state=next;lastDay=next.day;
-    style=qs('link[data-rn-preloaded]')||make('link');style.rel='stylesheet';style.href=new URL('ramadan-1448.css?v=7',ROOT).href;if(!style.isConnected)document.head.append(style);document.documentElement.classList.add('ramadan-season');document.documentElement.classList.remove('ny27-active','ny27-inner');legacyStyleObserver=new MutationObserver(()=>{const root=document.documentElement;if(root.classList.contains('ramadan-season')&&(root.classList.contains('ny27-active')||root.classList.contains('ny27-inner')))root.classList.remove('ny27-active','ny27-inner')});legacyStyleObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});atmosphere();
+    style=qs('link[data-rn-preloaded]')||make('link');style.rel='stylesheet';style.href=new URL('ramadan-1448.css?v=8',ROOT).href;if(!style.isConnected)document.head.append(style);document.documentElement.classList.add('ramadan-season');document.documentElement.classList.remove('ny27-active','ny27-inner');legacyStyleObserver=new MutationObserver(()=>{const root=document.documentElement;if(root.classList.contains('ramadan-season')&&(root.classList.contains('ny27-active')||root.classList.contains('ny27-inner')))root.classList.remove('ny27-active','ny27-inner')});legacyStyleObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});atmosphere();
     const host=qs('main.shell,main.wrap,main,.shell,.wrap')||document.body;
     if(preview){const ribbon=make('div','rn-root rn-preview-ribbon','معاينة رمضان لعاصم فقط · لا تُفعّل المفاجأة لديما');host.prepend(ribbon);roots.push(ribbon);keepPreviewLinks();previewObserver=new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length||m.type==='attributes'))keepPreviewLinks()});previewObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}
     if(home){const anchor=qs('.royal-hero,.hero');const p=palace(),m=menu(),garden=lanternGarden(),prayers=prayerStrip(),duas=prayerCorner(),wish=wishCorner(),envelope=make('section','rn-root rn-section rn-envelope-room');envelope.id='rn-envelope-room';const quran=make('section','rn-root rn-section rn-worship-room'),adhkar=make('section','rn-root rn-section rn-worship-room'),tasbeeh=tasbeehRoom(),kindness=kindnessRoom();quran.id='rn-quran-room';adhkar.id='rn-adhkar-room';const futureStatus=statusCard('rn-future-status','رسائل المستقبل'),locationStatus=statusCard('rn-location-status','اطمني علي');const timeline=qs('[data-love-timeline]');if(timeline&&!timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}else if(timeline&&timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}

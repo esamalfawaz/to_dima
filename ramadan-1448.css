@@ -348,3 +348,13 @@ html.ramadan-season[data-rn-light="dusk"] .rn-court-photo{filter:none}
 .rn-court-lamp-0{left:5%;width:clamp(38px,12vw,78px)}
 .rn-court-lamp-1{right:5%;width:clamp(36px,11vw,73px)}
 @media(min-width:700px){.rn-court-lamps .rn-real-fanous{width:80px}}
+
+/* Reception and interior hall are separate views. All room controls remain in their original DOM. */
+html.ramadan-season:not([data-rn-room="hall"]) #rn-menu{display:none!important}
+html.ramadan-season[data-rn-room="hall"] .rn-room-header{
+  --scene:var(--rn-courtyard-url);min-height:clamp(185px,48vw,310px);
+  background:linear-gradient(180deg,#101c251a,#142a2d38 38%,#1b1a2beb 100%),var(--scene) center 38%/cover no-repeat;
+}
+html.ramadan-season[data-rn-room="hall"] #rn-menu{margin-top:12px}
+html.ramadan-season .rn-room-toolbar .rn-room-back{white-space:normal;text-align:center}
+@media(max-width:360px){html.ramadan-season .rn-room-toolbar .rn-room-back{padding-inline:7px;font-size:12px}}
