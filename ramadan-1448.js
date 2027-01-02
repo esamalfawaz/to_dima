@@ -112,6 +112,9 @@
     {key:'prayers',icon:'arch',title:'موعد مع الطمأنينة',detail:'مواقيت الصلاة',scene:'prayer',targets:['.amman-prayer','#ammanPrayerTitle']},
     {key:'dua',icon:'arch',title:'مجلس الدعاء',detail:'دعوات طيبة من القلب',scene:'dua',targets:['#rn-dua-room']},
     {key:'tasbeeh',icon:'lantern',title:'سبحة من نور',detail:'ذِكر هادي وبراحتك',scene:'tasbeeh',targets:['#rn-tasbeeh-room']},
+    {key:'stories',icon:'book',title:'مجلس قصص القرآن',detail:'حكايات وعبر من كتاب الله',scene:'stories',targets:['#rn-stories-room']},
+    {key:'planner',icon:'calendar',title:'مفكرة يومك',detail:'رتبي يومك الرمضاني براحتك',scene:'planner',targets:['#rn-planner-room']},
+    {key:'table',icon:'cup',title:'مائدة رمضان',detail:'افكار للافطار والسحور',scene:'table',targets:['#rn-table-room']},
     {key:'kindness',icon:'heart',title:'خير صغير',detail:'فكرة لطيفة كل يوم',scene:'kindness',targets:['#rn-kindness-room']},
     {key:'feelings',icon:'heart',title:'نور لقلبك',detail:'مشاعرك وآيات تطمنك',scene:'rose',targets:['#feelingsView','#messageView']},
     {key:'future',icon:'heart',title:'رسالة من المستقبل',detail:'٢٠ رسالة من مستقبلنا',scene:'future',targets:['#rn-future-status','#futureTile','#messageView']},
@@ -218,7 +221,7 @@
     if(portal)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){complete();return;}
     const cover=make('div','rn-root rn-door-portal');cover.dataset.scene=room.scene;cover.setAttribute('aria-hidden','true');
     const stage=make('div','rn-portal-stage'),l=make('div','rn-door-leaf rn-door-left'),r=make('div','rn-door-leaf rn-door-right');
-    const scene=room.scene==='courtyard'?'var(--rn-courtyard-url)':getComputedStyle(source).getPropertyValue('--scene').trim();
+    const scene=room.scene==='courtyard'?'var(--rn-courtyard-url)':getComputedStyle(source).getPropertyValue('--scene').trim()||({future:'url("ramadan-tile-future.webp")',compass:'url("ramadan-tile-compass.webp")',lantern:'url("ramadan-tile-lantern.webp")'}[room.scene]||'');
     if(scene)stage.style.setProperty('--rn-portal-view',scene);
     const caption=make('span','rn-portal-caption',room.title||'اهلا بملكتنا');stage.append(caption,l,r);cover.append(stage);
     document.body.append(cover);portal=cover;homeFocus=source;
@@ -231,9 +234,19 @@
     const label=make('span','rn-door-label');label.append(make('strong','',room.title),make('small','',room.detail));a.append(frame,ornament,crest,label);
     a.addEventListener('click',e=>{if(link&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button===1))return;e.preventDefault();homeFocus=a;animateDoor(room,a,()=>{if(link)location.assign(a.href);else showRoom(room.key,{push:true})})});return a;
   }
-  function menu(){const s=make('section','rn-root rn-section');s.id='rn-menu';const head=make('div','rn-section-heading');head.append(make('h2','','ابواب قصرنا'),make('span','','كل باب اله عالمه'));s.append(head);const g=make('div','rn-menu');
-    for(const room of ROOM_DEFS){g.append(menuEntry(room))}
-    s.append(g);return s;
+  function menu(){
+    const s=make('section','rn-root rn-section');s.id='rn-menu';
+    const head=make('div','rn-section-heading rn-hall-title');head.append(make('h2','','ابواب قصرنا'),make('span','','اختاري عالمك'));s.append(head);
+    const welcome=make('div','rn-hall-welcome');const lamp=decorativeFanous();lamp.classList.add('rn-hall-welcome-lamp');const copy=make('div');copy.append(make('strong','','نورتي القصر يا حبي العظيم'),make('p','','هون كل شي الك .. وقت للقرآن والذكر، ووقت لراحتك، ووقت لحكايتنا الدافية.'));welcome.append(lamp,copy);s.append(welcome);
+    const groups=[
+      ['نور وعبادة','☾','اوقات هادية لقلبك',['quran','adhkar','prayers','dua','tasbeeh','stories']],
+      ['يومك برمضان','✦','اشياء تخلي يومك اسهل',['planner','table','kindness']],
+      ['من قلبي الك','♡','ذكريات وامنيات ورسائل',['feelings','envelope','lanterns','wish']]
+    ];
+    for(const [title,symbol,detail,keys] of groups){const block=make('section','rn-hall-group');block.dataset.group=keys[0];
+      const h=make('header','rn-hall-group-title');h.append(make('span','rn-hall-medal',symbol));const label=make('div');label.append(make('h3','',title),make('small','',detail));h.append(label);block.append(h);
+      const g=make('div','rn-menu');for(const key of keys)g.append(menuEntry(roomByKey(key)));block.append(g);s.append(block);}
+    return s;
   }
   // Thirty distinct virtual keepsakes, paired with the existing daily love notes.
   const GIFTS=[
@@ -325,6 +338,7 @@
     const body=make('div','rn-palace-content');body.append(make('span','rn-seal','☾'),make('p','rn-eyebrow','رمضان ١٤٤٨ هـ  •  اليوم '+arabic(state.day)),make('h1','','قصر ليالي رمضان'),make('p','','يا حبي العظيم .. هون بيتك الدافي. يا رب يكون هالشهر سكينة لقلبك وخير لحكايتنا.'));
     const actions=make('div','rn-palace-actions');const a=make('button','rn-button rn-enter-palace','ادخلي قصرك');a.type='button';a.addEventListener('click',()=>{if(!qs('#rn-menu'))return;homeFocus=a;animateDoor({scene:'courtyard',title:'نورتي قصرك يا حبي العظيم'},a,()=>showRoom(HALL.key,{push:true}))});actions.append(a);
     const loc=make('button','rn-button secondary rn-quick-location','اطمني علي');loc.type='button';loc.addEventListener('click',()=>{const room=roomByKey('location');homeFocus=loc;animateDoor(room,loc,()=>showRoom('location',{push:true}))});actions.append(loc);
+    const future=make('button','rn-button secondary rn-quick-future','رسائل المستقبل');future.type='button';future.addEventListener('click',()=>{const room=roomByKey('future');homeFocus=future;animateDoor(room,future,()=>showRoom('future',{push:true}))});actions.append(future);
     const gift=make('button','rn-button secondary rn-quick-gift','هدية اليوم ✦');gift.type='button';gift.addEventListener('click',()=>{const room=roomByKey('lanterns');homeFocus=gift;animateDoor(room,gift,()=>{showRoom('lanterns',{push:true});qs('.rn-today-gift')?.focus({preventScroll:true})})});actions.append(gift);
     if(state.day===1){const g=make('button','rn-button secondary rn-first-greeting','رسالة اول رمضان');g.type='button';g.addEventListener('click',()=>opening(g));actions.append(g)}body.append(actions);s.append(body);
     if(preview){const controls=make('div','rn-phase-controls');controls.setAttribute('aria-label','معاينة الاضاءة لعاصم');controls.append(make('small','','جرب اجواء القصر'));for(const [key,label] of [['','تلقائي'],['dawn','فجر'],['day','نهار'],['dusk','غروب'],['night','ليل']]){const b=make('button','rn-phase-choice',label);b.type='button';b.dataset.phase=key;b.addEventListener('click',()=>{lightOverride=key||null;updateAmbience()});controls.append(b)}s.append(controls)}
@@ -392,6 +406,109 @@
     'استقبلي اخر ليلة من الشهر بدعوة طيبة لنفسك ولأهلك وللي بتحبيهم.'
   ];
   function kindnessRoom(){const s=make('section','rn-root rn-section rn-kindness-room');s.id='rn-kindness-room';const h=make('div','rn-section-heading');h.append(make('h2','','خير صغير لقلبك'),make('span','','فكرة اليوم'));s.append(h,make('p','','مش واجب ولا تحدي .. بس فكرة حلوة اذا بتحبي تعمليها وبحسب ظروفك.'));const card=make('div','rn-kindness-note',KINDNESS[(state.day-1)%KINDNESS.length]);s.append(card,make('p','rn-note','الله يبارك بكل خير بتقدري عليه يا حبي العظيم.'));return s}
+  const usefulMemory=new Map();
+  function dailyKey(room){return 'ramadan1448-private-'+room+'-'+state.start+'-'+state.day}
+  function dailyRead(key,fallback){if(usefulMemory.has(key))return usefulMemory.get(key);if(!preview)try{const raw=localStorage.getItem(key);if(raw!==null){const val=JSON.parse(raw);usefulMemory.set(key,val);return val}}catch(_){}return fallback}
+  function dailyWrite(key,val){usefulMemory.set(key,val);if(preview)return true;try{localStorage.setItem(key,JSON.stringify(val));return true}catch(_){return false}}
+  function usefulSection(id,title,subtitle){const s=make('section','rn-root rn-section rn-useful-room');s.id=id;const h=make('div','rn-section-heading');h.append(make('h2','',title),make('span','','اليوم '+arabic(state.day)));s.append(h,make('p','rn-useful-intro',subtitle));return s}
+  function plannerRoom(){
+    const s=usefulSection('rn-planner-room','مفكرة يومك','خلي رمضانك على مهلك يا حبي .. اختاري اشي بسيط يناسب يومك، واضيفي اللي ببالك بدون ضغط.');
+    const defaults=[['سحور','جهزي اللي بتحبيه للسحور'],['الصباح','اختاري وقت هادي لنفسك'],['بعد الظهر','رتبي شغلة وحدة من يومك'],['قبل المغرب','جهزي حاجة بسيطة للافطار'],['المساء','خلي الك وقت للراحة وللعيلة']];
+    const key=dailyKey('planner'),seed=defaults.map(([time,text],i)=>({id:'default-'+i,time,text,done:false}));let items=dailyRead(key,seed);
+    if(!Array.isArray(items)||items.length>20||items.some(x=>!x||typeof x.text!=='string'||typeof x.id!=='string'))items=seed;
+    const list=make('div','rn-plan-list');s.append(list);
+    const footer=make('div','rn-plan-add'),input=make('input','');input.type='text';input.maxLength=120;input.placeholder='اضيفي شغلة بدك تعمليها ..';input.setAttribute('aria-label','مهمة جديدة لمفكرتك');
+    const add=make('button','rn-button','اضافة');add.type='button';footer.append(input,add);s.append(footer);
+    const status=make('p','rn-useful-status','خطة اليوم محفوظة بهالمتصفح فقط .. ما بتنرسل لحدا.');status.setAttribute('role','status');s.append(status);
+    const reset=make('button','rn-button secondary rn-plan-reset','ابدئي من جديد');reset.type='button';s.append(reset);
+    function commit(){const ok=dailyWrite(key,items);status.textContent=ok?'انحفظت خطتك بهالمتصفح فقط.':'خطتك موجودة بهالجلسة .. المتصفح ما سمح بالحفظ الدائم.';render()}
+    function render(){list.replaceChildren();for(const item of items){const row=make('div','rn-plan-row');row.classList.toggle('rn-plan-done',!!item.done);const check=make('input');check.type='checkbox';check.checked=!!item.done;check.setAttribute('aria-label',item.text);check.addEventListener('change',()=>{item.done=check.checked;commit()});
+      const text=make('div','rn-plan-text');text.append(make('small','',item.time||'وقتك الخاص'),make('strong','',item.text));const remove=make('button','rn-plan-delete','×');remove.type='button';remove.setAttribute('aria-label','احذفي '+item.text);remove.addEventListener('click',()=>{items=items.filter(x=>x.id!==item.id);commit()});row.append(check,text,remove);list.append(row)}if(!items.length)list.append(make('p','rn-note','ضيفي اللي بناسب يومك .. ما في اشي اجباري.'));add.disabled=items.length>=20;}
+    const append=()=>{const value=input.value.trim();if(!value||items.length>=20)return;items.push({id:'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2),time:'وقتك الخاص',text:value,done:false});input.value='';commit()};
+    add.addEventListener('click',append);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();append()}});
+    let armed=false;reset.addEventListener('click',()=>{if(!armed){armed=true;reset.textContent='تأكيد مسح خطة اليوم';setTimeout(()=>{armed=false;reset.textContent='ابدئي من جديد'},5000);return;}armed=false;reset.textContent='ابدئي من جديد';items=defaults.map(([time,text],i)=>({id:'default-'+i,time,text,done:false}));commit()});
+    render();return s;
+  }
+  const IFTARS=[
+    ['شوربة عدس وفريكة بالدجاج','عدس، جزر، بصل، فريكة، دجاج، سلطة'],
+    ['مقلوبة باذنجان وسلطة لبن','باذنجان، رز، دجاج، لبن، خيار'],
+    ['فتة حمص مع صينية خضار','حمص، خبز، لبن، طحينية، بطاطا، خضار'],
+    ['مسخن رول وشوربة خضار','خبز، دجاج، سماق، بصل، خضار للشوربة'],
+    ['كفتة بالطحينية وفتوش','لحم مفروم، طحينية، بطاطا، بندورة، خيار، خبز'],
+    ['مجدرة وسلطة خضراء','عدس، رز، بصل، بندورة، خيار، لبن'],
+    ['صينية دجاج بالبطاطا والليمون','دجاج، بطاطا، ليمون، ثوم، خضار'],
+    ['معكرونة بالخضار وشوربة','معكرونة، بندورة، فليفلة، كوسا، بصل'],
+    ['فاصوليا بيضا ورز','فاصوليا، بندورة، رز، بصل، خيار'],
+    ['يخنة بامية ورز','بامية، بندورة، ثوم، رز، لحم حسب الرغبة'],
+    ['صينية سمك مع رز وسلطة','سمك، رز، ليمون، بقدونس، خضار'],
+    ['شاورما بيتية وفتوش','دجاج، خبز، لبن، مخلل، خضار'],
+    ['ورق عنب وكوسا محشي','ورق عنب، كوسا، رز، بندورة، ليمون'],
+    ['رشوف وعدس حسب طريقتكم','عدس، جريشة او رز، لبن، بصل']
+  ];
+  const SUHOORS=[
+    ['لبنة وزيت زيتون وخيار','لبنة، زيت زيتون، خيار، خبز'],
+    ['بيض وجبنة وبندورة','بيض، جبنة، بندورة، خبز'],
+    ['شوفان مع لبن وفاكهة','شوفان، لبن، فاكهة'],
+    ['فول بالليمون وخضار','فول، ليمون، زيت زيتون، خضار'],
+    ['حمص مع خبز وخيار','حمص، خبز، خيار، طحينية'],
+    ['ساندويش جبنة وخضار','خبز، جبنة، خيار، خس'],
+    ['لبن وموز وساندويش لبنة','لبن، موز، لبنة، خبز'],
+    ['بطاطا مسلوقة وبيض','بطاطا، بيض، بقدونس، خبز'],
+    ['مهلبية وساندويش صغير','حليب، نشا، خبز، جبنة'],
+    ['فتة لبن خفيفة حسب رغبتك','لبن، خبز، حمص، زيت زيتون'],
+    ['شوفان بحليب وتمر','شوفان، حليب، تمر'],
+    ['مناقيش زعتر بيتية وخضار','عجين او خبز، زعتر، زيت، خضار']
+  ];
+  function tableRoom(){
+    const s=usefulSection('rn-table-room','مائدة رمضان','شو ممكن نعمل اليوم؟ هاي افكار بيتية بسيطة .. اختاري اللي بتحبيه واللي بناسب ظروفك.');
+    const key=dailyKey('table');let offset=Number(dailyRead(key,0));if(!Number.isInteger(offset)||offset<0||offset>167)offset=0;
+    const cards=make('div','rn-meal-cards'),iftar=make('article','rn-meal-card'),suhoor=make('article','rn-meal-card');cards.append(iftar,suhoor);s.append(cards);
+    const actions=make('div','rn-meal-actions'),change=make('button','rn-button','غيري الاقتراح'),show=make('button','rn-button secondary','قائمة المشتريات');change.type=show.type='button';show.setAttribute('aria-expanded','false');actions.append(change,show);s.append(actions);
+    const panel=make('div','rn-shopping-panel');panel.hidden=true;const area=make('textarea');area.readOnly=true;area.rows=5;area.setAttribute('aria-label','قائمة مشترياتك');const copy=make('button','rn-button','انسخي القائمة');copy.type='button';const status=make('small','rn-useful-status','');status.setAttribute('role','status');panel.append(make('h3','','مشتريات سفرتك'),area,copy,status);s.append(panel,make('p','rn-note','الاقتراحات اختياريّة .. والكمية والانواع حسب اللي بناسبك وحسب الموجود بالبيت.'));
+    function render(){const i=IFTARS[(state.day-1+offset)%IFTARS.length],u=SUHOORS[((state.day-1)*3+Math.floor((state.day-1)/IFTARS.length)+offset)%SUHOORS.length];
+      iftar.replaceChildren(make('span','rn-meal-tag','سفرة الافطار'),make('h3','',i[0]),make('p','',i[1]));suhoor.replaceChildren(make('span','rn-meal-tag','سفرة السحور'),make('h3','',u[0]),make('p','',u[1]));area.value='الافطار: '+i[1]+'\nالسحور: '+u[1];status.textContent='';}
+    change.addEventListener('click',()=>{offset=(offset+1)%168;dailyWrite(key,offset);render()});
+    show.addEventListener('click',()=>{panel.hidden=!panel.hidden;show.setAttribute('aria-expanded',String(!panel.hidden))});
+    copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(area.value);status.textContent='اننسخت القائمة.'}catch(_){area.focus();area.select();status.textContent='حددي النص وانسخيه يدويا اذا ما سمح المتصفح.'}});
+    render();return s;
+  }
+  // The explanations below are short summaries and suggested reflections, not Quran quotations.
+  // Exact verses are read without alteration from the already deployed Tanzil Uthmani 1.1 files.
+  const STORIES=[
+    [2,31,31,1,'آدم .. قيمة العلم','الله علّم آدم الاسماء كلها وعرضها على الملائكة.','نتأمل نعمة العلم، ونضل نتعلم بتواضع.'],
+    [11,37,37,2,'نوح .. العمل مع التوكل','الله امر نوحا ان يصنع الفلك بوحيه.','الرجاء بالله ما بمنع اننا ناخذ بالاسباب.'],
+    [12,92,92,2,'يوسف .. العفو بعد الاذى','يوسف عفا عن اخوته ودعا لهم بالمغفرة.','العفو اختيار جميل لما يكون الانسان قادر ومستعد، مش اجبار على تحمل الاذى.'],
+    [28,24,24,3,'موسى .. الخير والدعاء','موسى سقى للمرأتين، ثم توجه للظل ودعا ربه.','ممكن نعمل الخير ونسأل ربنا العون بنفس الوقت.'],
+    [21,87,88,3,'يونس .. دعاء في الظلمات','ذو النون، يونس، نادى ربه في الظلمات، فاستجاب الله له ونجاه من الغم.','حتى باللحظات الصعبة بنقدر نرجع للدعاء ونطلب الفرج.'],
+    [21,68,69,3,'ابراهيم .. بردا وسلاما','قوم ابراهيم ارادوا حرقه، فامر الله النار ان تكون بردا وسلاما عليه.','نتأمل في قدرة الله ونسأله السلامة.'],
+    [3,37,37,1,'مريم .. الرزق من الله','زكريا وجد عند مريم رزقا، فأخبرته انه من عند الله.','نشكر ربنا على النعم الصغيرة والكبيرة.'],
+    [21,83,84,3,'ايوب .. الصبر والدعاء','ايوب نادى ربه لما مسّه الضر، فاستجاب الله له وكشف عنه الضر.','الصبر ما يعني نكتم وجعنا؛ من حقنا ندعي ونطلب العون.'],
+    [27,18,19,3,'سليمان .. شكر النعمة','سليمان سمع قول النملة فتبسم ودعا ربه ان يعينه على شكر نعمته والعمل الصالح.','نتذكر الشكر والرحمة حتى مع اصغر المخلوقات.'],
+    [21,89,90,3,'زكريا .. حسن الرجاء','زكريا دعا ربه، فاستجاب الله له ووهب له يحيى.','ندعو الله ونرجو الخير من غير استعجال.'],
+    [18,10,10,3,'اصحاب الكهف .. دعوة للرشد','الفتية اووا الى الكهف ودعوا ربهم بالرحمة والرشد.','نسأل الله الهدى وحسن الاختيار وقت الحيرة.'],
+    [28,7,7,3,'ام موسى .. الطمأنينة','الله اوحى لام موسى ووعدها ان يرد اليها طفلها ويجعله من المرسلين.','نتأمل رحمة الله ونسأله ان يحفظ احبابنا.']
+  ];
+  const CHAPTERS={2:'البقرة',3:'آل عمران',11:'هود',12:'يوسف',18:'الكهف',21:'الأنبياء',27:'النمل',28:'القصص'};
+  const storyCache=new Map();
+  function storiesRoom(){
+    const s=usefulSection('rn-stories-room','مجلس قصص القرآن','لحظة حلوة نتعلم فيها مع بعض من كتاب الله .. الموجز والتأمل من صياغتنا، والنص القرآني من المصحف كما هو.');
+    let index=(state.day-1)%STORIES.length,token=0;
+    const nav=make('div','rn-story-nav'),prev=make('button','rn-button secondary','السابق'),next=make('button','rn-button secondary','التالي'),progress=make('span','rn-story-progress');prev.type=next.type='button';nav.append(prev,progress,next);s.append(nav);
+    const card=make('article','rn-story-card'),title=make('h3'),summary=make('p','rn-story-summary'),reflection=make('div','rn-story-reflection'),ref=make('div','rn-story-ref');card.append(title,summary,reflection,ref);s.append(card);
+    const read=make('button','rn-button','اقرئي الايات');read.type='button';read.setAttribute('aria-expanded','false');s.append(read);
+    const verses=make('div','rn-story-verses');verses.hidden=true;s.append(verses);
+    const credit=make('p','rn-note','النص القرآني: Tanzil Quran Text (Uthmani 1.1) · '),link=make('a','','Tanzil');link.href='https://tanzil.net/';link.target='_blank';link.rel='noopener noreferrer';credit.append(link);s.append(credit);
+    function render(){token++;const [n,a,b,f,t,desc,thought]=STORIES[index];title.textContent=t;summary.textContent=desc;reflection.replaceChildren(make('strong','','تأمل صغير'),make('p','',thought));ref.textContent='سورة '+CHAPTERS[n]+' · الآية '+arabic(a)+(a===b?'':'–'+arabic(b));progress.textContent=arabic(index+1)+' من '+arabic(STORIES.length);verses.hidden=true;verses.replaceChildren();read.textContent='اقرئي الايات';read.setAttribute('aria-expanded','false');}
+    function move(d){index=(index+d+STORIES.length)%STORIES.length;render()}
+    prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+    read.addEventListener('click',async()=>{if(!verses.hidden){token++;verses.hidden=true;read.setAttribute('aria-expanded','false');read.textContent='اقرئي الايات';return;}
+      const req=++token,[n,a,b,f]=STORIES[index];verses.hidden=false;read.setAttribute('aria-expanded','true');read.textContent='اغلقي الايات';verses.replaceChildren(make('p','rn-note','لحظة بنفتح الايات ..'));
+      try{let data=storyCache.get(f);if(!data){const res=await fetch(new URL('ramadan-quran-v1-'+f+'.json',ROOT),{credentials:'omit'});if(!res.ok)throw Error('quran');data=await res.json();if(data.source!=='Tanzil Project'||data.version!=='Uthmani 1.1'||!Array.isArray(data.surahs))throw Error('source');storyCache.set(f,data)}
+        if(!s.isConnected||req!==token)return;const chapter=data.surahs.find(x=>x.number===n);if(!chapter||!Array.isArray(chapter.verses)||chapter.verses.length<b||chapter.verses.slice(a-1,b).some(v=>typeof v!=='string'||!v.trim()))throw Error('verse');
+        verses.replaceChildren();for(let q=a;q<=b;q++){const line=make('p','rn-story-ayah',chapter.verses[q-1]);const number=make('span','rn-story-number',' ﴿'+arabic(q)+'﴾');line.append(number);verses.append(line);}
+      }catch(_){if(req!==token)return;verses.replaceChildren(make('p','rn-note','تعذر فتح النص هسا .. اغلقي الايات واضغطي مرة ثانية.'));}
+    });render();return s;
+  }
   function prayerCorner(){const s=make('section','rn-root rn-section rn-prayer-corner');s.id='rn-dua-room';const h=make('div','rn-section-heading');h.append(make('h2','','مجلس الدعاء'),make('span','','لحظة هدوء لقلبك'));s.append(h,make('p','','اختاري دعوة حلوة من قلبك قبل الافطار او بأي وقت بتحبيه .. هاي دعوات بصياغة عامة، مش نصوص منسوبة للسنة.'));const list=make('div','rn-dua-grid');for(const [title,dua] of PRAYERS){const b=make('button','rn-dua-button',title);b.type='button';b.addEventListener('click',()=>modal(title,dua,b));list.append(b)}s.append(list);return s}
   function wishCorner(){const s=make('section','rn-root rn-section rn-wish-corner');s.id='rn-wish-room';const h=make('div','rn-section-heading');h.append(make('h2','','فانوس امنيتك'),make('span','','خصوصيتك محفوظة'));s.append(h,make('p','','اكتبي امنية بتتمنيها بهالشهر واحفظيها بورقة من نور على تلفونك. ما بتنرسل ولا بتنرفع للموقع.'));const b=make('button','rn-button','اكتبي امنيتك');b.type='button';b.addEventListener('click',()=>wish(b));s.append(b);return s}
   function wish(source){modal('امنيتي في رمضان','اكتبيها لنفسك .. الله يكتبلك فيها الخير ❤️',source,null,'wish');const body=qs('.rn-dialog-inner',dialog), textarea=make('textarea','rn-wish-input');textarea.maxLength=400;textarea.rows=5;textarea.placeholder='يا رب ..';textarea.setAttribute('aria-label','امنيتك الخاصة');const save=make('button','rn-button','احفظي الورقة صورة');save.type='button';save.disabled=true;const msg=make('small','rn-note','');msg.setAttribute('role','status');body.insertBefore(textarea,body.lastChild);body.insertBefore(save,body.lastChild);body.insertBefore(msg,body.lastChild);
@@ -400,11 +517,11 @@
   async function saveWishPNG(value){const c=make('canvas');c.width=1080;c.height=1430;const g=c.getContext('2d');if(!g)throw Error('canvas');const pic=new Image();pic.src=new URL('ramadan-palace-1448.webp',ROOT).href;await new Promise((ok,fail)=>{pic.onload=ok;pic.onerror=fail;if(pic.complete&&pic.naturalWidth)ok()});g.drawImage(pic,0,0,c.width,c.height);const grad=g.createLinearGradient(0,80,0,c.height);grad.addColorStop(0,'rgba(6,28,31,.25)');grad.addColorStop(1,'rgba(6,28,31,.95)');g.fillStyle=grad;g.fillRect(0,0,c.width,c.height);g.strokeStyle='#e7bd78';g.lineWidth=4;g.strokeRect(40,40,1000,1350);g.fillStyle='#ffe2ae';g.textAlign='center';g.direction='rtl';g.font='bold 72px Georgia, serif';g.fillText('امنيتي في رمضان',540,300);g.fillStyle='#fff4d9';g.font='bold 44px Arial, sans-serif';const lines=[];for(const paragraph of value.split(/\n/)){let line='';for(const word of paragraph.split(/\s+/)){const fresh=line?line+' '+word:word;if(g.measureText(fresh).width>850&&line){lines.push(line);line=word}else line=fresh}lines.push(line)}const size=Math.min(60,Math.floor(720/Math.max(1,lines.length)));g.font=''+Math.min(44,size-7)+'px Arial, sans-serif';for(let i=0;i<lines.length;i++)g.fillText(lines[i],540,485+i*size,850);g.font='38px Georgia, serif';g.fillStyle='#f4ce8e';g.fillText('يا رب اكتب لي الخير',540,1320);const blob=await new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error('png')),'image/png'));const url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download='امنيتي-في-رمضان.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
   function clean(){clearWelcome();pictureToken++;delete document.documentElement.dataset.rnLight;document.documentElement.style.removeProperty('--rn-courtyard-url');teardownRoutes();if(dialog?.open)dialog.close();roots.forEach(x=>x.remove());roots=[];dialog=null;document.documentElement.classList.remove('ramadan-season');style?.remove();style=null;previewObserver?.disconnect();previewObserver=null;prayerObserver?.disconnect();prayerObserver=null;legacyStyleObserver?.disconnect();legacyStyleObserver=null;if(sparkHandler)document.removeEventListener('pointerup',sparkHandler);sparkHandler=null;lastDay=-1}
   async function paint(next){if(!next){if(lastDay!==-1)clean();state=null;return;}if(lastDay===next.day&&state?.length===next.length&&state?.start===next.start){updateAmbience();requestWelcome();return;}if(lastDay!==-1)clean();state=next;lastDay=next.day;
-    style=qs('link[data-rn-preloaded]')||make('link');style.rel='stylesheet';style.href=new URL('ramadan-1448.css?v=8',ROOT).href;if(!style.isConnected)document.head.append(style);document.documentElement.classList.add('ramadan-season');document.documentElement.classList.remove('ny27-active','ny27-inner');legacyStyleObserver=new MutationObserver(()=>{const root=document.documentElement;if(root.classList.contains('ramadan-season')&&(root.classList.contains('ny27-active')||root.classList.contains('ny27-inner')))root.classList.remove('ny27-active','ny27-inner')});legacyStyleObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});atmosphere();
+    style=qs('link[data-rn-preloaded]')||make('link');style.rel='stylesheet';style.href=new URL('ramadan-1448.css?v=9',ROOT).href;if(!style.isConnected)document.head.append(style);document.documentElement.classList.add('ramadan-season');document.documentElement.classList.remove('ny27-active','ny27-inner');legacyStyleObserver=new MutationObserver(()=>{const root=document.documentElement;if(root.classList.contains('ramadan-season')&&(root.classList.contains('ny27-active')||root.classList.contains('ny27-inner')))root.classList.remove('ny27-active','ny27-inner')});legacyStyleObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});atmosphere();
     const host=qs('main.shell,main.wrap,main,.shell,.wrap')||document.body;
     if(preview){const ribbon=make('div','rn-root rn-preview-ribbon','معاينة رمضان لعاصم فقط · لا تُفعّل المفاجأة لديما');host.prepend(ribbon);roots.push(ribbon);keepPreviewLinks();previewObserver=new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length||m.type==='attributes'))keepPreviewLinks()});previewObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}
-    if(home){const anchor=qs('.royal-hero,.hero');const p=palace(),m=menu(),garden=lanternGarden(),prayers=prayerStrip(),duas=prayerCorner(),wish=wishCorner(),envelope=make('section','rn-root rn-section rn-envelope-room');envelope.id='rn-envelope-room';const quran=make('section','rn-root rn-section rn-worship-room'),adhkar=make('section','rn-root rn-section rn-worship-room'),tasbeeh=tasbeehRoom(),kindness=kindnessRoom();quran.id='rn-quran-room';adhkar.id='rn-adhkar-room';const futureStatus=statusCard('rn-future-status','رسائل المستقبل'),locationStatus=statusCard('rn-location-status','اطمني علي');const timeline=qs('[data-love-timeline]');if(timeline&&!timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}else if(timeline&&timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}
-      const nodes=prayers?[p,prayers,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness,futureStatus,locationStatus]:[p,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness,futureStatus,locationStatus];if(anchor){anchor.before(...nodes)}else host.prepend(...nodes);roots.push(...nodes);seasonalPrayer();setupRoutes(host);
+    if(home){const anchor=qs('.royal-hero,.hero');const p=palace(),m=menu(),garden=lanternGarden(),prayers=prayerStrip(),duas=prayerCorner(),wish=wishCorner(),envelope=make('section','rn-root rn-section rn-envelope-room');envelope.id='rn-envelope-room';const quran=make('section','rn-root rn-section rn-worship-room'),adhkar=make('section','rn-root rn-section rn-worship-room'),tasbeeh=tasbeehRoom(),kindness=kindnessRoom(),planner=plannerRoom(),table=tableRoom(),stories=storiesRoom();quran.id='rn-quran-room';adhkar.id='rn-adhkar-room';const futureStatus=statusCard('rn-future-status','رسائل المستقبل'),locationStatus=statusCard('rn-location-status','اطمني علي');const timeline=qs('[data-love-timeline]');if(timeline&&!timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}else if(timeline&&timeline.id){const marker=make('i','rn-root');marker.id='rn-love-anchor';timeline.before(marker);roots.push(marker)}
+      const nodes=prayers?[p,prayers,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness,planner,table,stories,futureStatus,locationStatus]:[p,m,garden,duas,wish,envelope,quran,adhkar,tasbeeh,kindness,planner,table,stories,futureStatus,locationStatus];if(anchor){anchor.before(...nodes)}else host.prepend(...nodes);roots.push(...nodes);seasonalPrayer();setupRoutes(host);
       requestWelcome();
     }else{const match=ROOM_DEFS.find(r=>r.url===PAGE);const b=make('header','rn-root rn-room-header rn-external-room');b.dataset.scene=match?.scene||'courtyard';const a=make('a','rn-room-back','‹  ارجعي للقصر');a.href=pageURL('index.html');b.append(a);const copy=make('div','rn-room-heading');copy.append(make('small','','قصر ليالي رمضان • اليوم '+arabic(state.day)),make('h1','',match?.title||'ليالي رمضان'),make('p','',match?.detail||'مساحتك الدافية'));b.append(copy);host.prepend(b);roots.push(b)}
     updateAmbience();sparkHandler=touch;document.addEventListener('pointerup',sparkHandler,{passive:true});
@@ -430,4 +547,5 @@
   const run=()=>{tick();setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!preview&&lastConfig)applyClock(lastConfig);tick()}})};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();
+
 

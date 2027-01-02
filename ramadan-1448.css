@@ -358,3 +358,86 @@ html.ramadan-season[data-rn-room="hall"] .rn-room-header{
 html.ramadan-season[data-rn-room="hall"] #rn-menu{margin-top:12px}
 html.ramadan-season .rn-room-toolbar .rn-room-back{white-space:normal;text-align:center}
 @media(max-width:360px){html.ramadan-season .rn-room-toolbar .rn-room-back{padding-inline:7px;font-size:12px}}
+
+
+/* Ramadan palace interior: worship, daily life, and affection are clearly distinct. */
+html.ramadan-season .rn-cinematic-palace .rn-quick-location,
+html.ramadan-season .rn-cinematic-palace .rn-quick-future{background:linear-gradient(145deg,#6c2d43,#3b2235)!important;box-shadow:inset 0 0 0 1px #f5d6a644,0 5px 20px #0005;}
+.rn-cinematic-palace .rn-first-greeting{grid-column:auto}
+.rn-cinematic-palace .rn-quick-gift:last-child{grid-column:1/-1}
+html.ramadan-season .rn-cinematic-palace .rn-quick-gift,
+html.ramadan-season .rn-cinematic-palace .rn-first-greeting{background:linear-gradient(145deg,#284f48,#173935)!important}
+html.ramadan-season #rn-menu{padding:clamp(14px,3vw,25px);background:radial-gradient(ellipse at 50% 8%,#724d3650,transparent 30%),linear-gradient(155deg,#342131,#132c2c 48%,#322030)}
+.rn-hall-title{margin-bottom:14px}
+.rn-hall-welcome{position:relative;display:flex;align-items:center;gap:13px;padding:15px 16px;border:1px solid #cba56885;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 90% 5%,#b17a4355,transparent 50%),linear-gradient(130deg,#4a2638,#173636 75%);box-shadow:inset 0 0 0 4px #e4ba7d12,0 7px 20px #0005}
+.rn-hall-welcome .rn-hall-welcome-lamp{position:relative;top:auto;left:auto;right:auto;flex:0 0 32px;width:32px;margin:0;transform-origin:50% 0}
+.rn-hall-welcome strong{display:block;color:#ffe2a9!important;font-size:17px;font-weight:800;line-height:1.75}
+.rn-hall-welcome p{font-size:13px;line-height:1.8;margin:2px 0 0;color:#f4e1c6!important}
+.rn-hall-group{margin:24px 0 30px;border-top:1px solid #c7a16b55;padding-top:17px}
+.rn-hall-group:last-child{margin-bottom:5px}
+.rn-hall-group-title{display:flex;align-items:center;gap:10px;margin:0 0 15px;color:#ffe2a7!important}
+.rn-hall-medal{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #f3ca8e;background:radial-gradient(circle at 35% 25%,#b18a51aa,#29463d 57%,#172b2b);color:#ffe8b2!important;font-size:23px;box-shadow:0 0 0 3px #d7ac7044,0 0 13px #dcb27444}
+.rn-hall-group[data-group="planner"] .rn-hall-medal{background:radial-gradient(circle at 35% 25%,#dab07c,#93613b 56%,#3b2824)}
+.rn-hall-group[data-group="feelings"] .rn-hall-medal{background:radial-gradient(circle at 35% 25%,#ca8b7c,#793d4c 50%,#442335)}
+.rn-hall-group-title h3{margin:0;color:#ffe4b0!important;font-size:21px;line-height:1.4}
+.rn-hall-group-title small{color:#d7c3a8!important;font-size:12px;margin-top:3px}
+html.ramadan-season .rn-menu .rn-door-card[data-scene="planner"],html.ramadan-season .rn-room-header[data-scene="planner"]{--scene:url("ramadan-tile-planner-v9.webp")}
+html.ramadan-season .rn-menu .rn-door-card[data-scene="table"],html.ramadan-season .rn-room-header[data-scene="table"]{--scene:url("ramadan-tile-table-v9.webp")}
+html.ramadan-season .rn-menu .rn-door-card[data-scene="stories"],html.ramadan-season .rn-room-header[data-scene="stories"]{--scene:url("ramadan-tile-stories-v9.webp")}
+html.ramadan-season .rn-hall-group[data-group="planner"] .rn-door-label{background:linear-gradient(145deg,#4a372aea,#2a2f2ce8)}
+html.ramadan-season .rn-hall-group[data-group="feelings"] .rn-door-label{background:linear-gradient(145deg,#602e42,#362333f5)!important}
+html.ramadan-season #rn-menu .rn-door-card .rn-door-ornament{width:21px;height:21px;top:7px;border-radius:50%;background:radial-gradient(circle,#ffe5a7 0 10%,#c48c50 24%,#694326 55%,#fdda92 66%,#4b3220 82%);box-shadow:0 0 12px #facc7666}
+html.ramadan-season #rn-menu .rn-door-card:hover{box-shadow:0 0 0 2px #f0ca87,0 10px 25px #0008,0 0 25px #f6b66d66}
+.rn-door-portal .rn-portal-stage:after{content:"";position:absolute;inset:-4px;pointer-events:none;border-radius:30px;opacity:0;background:radial-gradient(ellipse at 50% 60%,#ffe1a52e 0%,transparent 67%);box-shadow:0 0 24px #fbd18b33;transition:opacity .3s .22s}
+.rn-portal-open .rn-portal-stage:after{opacity:1}
+.rn-room-header[data-scene="stories"]{background-position:center 54%}
+.rn-room-header[data-scene="planner"],.rn-room-header[data-scene="table"]{background-position:center 50%}
+@media(min-width:700px){html.ramadan-season .rn-hall-group .rn-menu{grid-template-columns:repeat(3,minmax(0,1fr))}html.ramadan-season .rn-hall-group[data-group="feelings"] .rn-menu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:699px){html.ramadan-season .rn-hall-group[data-group="planner"] .rn-door-card:last-child{grid-column:1/-1;min-height:170px;border-radius:35% 35% 12px 12px}html.ramadan-season .rn-hall-group[data-group="planner"] .rn-door-card:last-child:before{border-radius:34% 34% 8px 8px}}
+/* Useful rooms: readable physical-paper cards, safe private controls. */
+.rn-useful-room{background:radial-gradient(ellipse at top right,#5c344447,transparent 45%),linear-gradient(140deg,#193d38,#13262e 62%,#362430);border:1px solid #e0b98185}
+.rn-useful-intro{line-height:1.9;font-size:15px;color:#f2e4cf!important}
+.rn-plan-list{display:grid;gap:9px;margin-top:17px}
+.rn-plan-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:linear-gradient(140deg,#fff0d8,#e8cda6);color:#422721!important;border-radius:14px;border:1px solid #ccaa75;padding:10px 12px;box-shadow:0 5px 17px #0003}
+.rn-plan-row input[type=checkbox]{appearance:none;display:grid;place-items:center;width:25px;height:25px;border:2px solid #966139;border-radius:8px;background:#fff3de;cursor:pointer}
+.rn-plan-row input[type=checkbox]:checked{background:#355b45;border-color:#214733}
+.rn-plan-row input[type=checkbox]:checked:after{content:"✓";font-weight:900;color:#fff2cc}
+.rn-plan-text small{display:block;font-size:11px;color:#80512f!important;font-weight:700;line-height:1.35}
+.rn-plan-text strong{display:block;font-size:15px;line-height:1.7;color:#462b26!important;overflow-wrap:anywhere}
+.rn-plan-done .rn-plan-text strong{color:#31563d!important;text-decoration:line-through;text-decoration-color:#8f7656}
+.rn-plan-delete{border:1px solid #bc9769;background:#f7ddba;color:#754435!important;min-width:34px;min-height:34px;border-radius:10px;font:700 20px/1 Arial;cursor:pointer}
+.rn-plan-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:20px}
+.rn-plan-add input{min-width:0;min-height:44px;border-radius:11px;padding:9px 11px;font:inherit;font-size:14px}
+.rn-plan-add .rn-button,.rn-meal-actions .rn-button{padding:10px 15px;min-height:44px}
+.rn-useful-status{color:#e2d1b5!important;font-size:12px;line-height:1.8}
+.rn-plan-reset{font-size:13px;padding:9px 12px}
+.rn-meal-cards{display:grid;gap:13px;margin:17px 0}
+.rn-meal-card{color:#40291e!important;background:linear-gradient(155deg,#fff0d4,#e8cda1);border:1px solid #dfb47d;border-radius:18px;padding:18px;text-align:right;box-shadow:inset 0 0 0 4px #c69e6d2b,0 7px 22px #0005}
+.rn-meal-card:nth-child(2){background:linear-gradient(145deg,#f6e7d0,#e7c4b5)}
+.rn-meal-tag{display:inline-block;font-size:12px;font-weight:700;color:#fff1cb!important;background:#5b3040;border-radius:30px;padding:4px 10px}
+.rn-meal-card h3{color:#502325!important;margin:11px 0 7px;font-size:21px;line-height:1.5}
+.rn-meal-card p{color:#543c2b!important;font-size:15px;line-height:1.9;margin:0}
+.rn-meal-actions{display:flex;gap:9px;flex-wrap:wrap}
+.rn-shopping-panel{margin:13px 0;padding:12px;background:#173536;border:1px solid #d7b17166;border-radius:14px}
+.rn-shopping-panel h3{font-size:17px;color:#ffe5ab!important;margin:0 0 9px}
+.rn-shopping-panel textarea{width:100%;border:1px solid #b59061;border-radius:12px;padding:11px;resize:vertical;line-height:1.75;font:inherit;font-size:15px}
+.rn-shopping-panel .rn-button{margin-top:9px}.rn-shopping-panel .rn-useful-status{display:block;margin-top:5px}
+.rn-story-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:center;margin:16px 0}
+.rn-story-nav button{min-height:43px;padding:8px 10px}
+.rn-story-progress{color:#ffe2ab!important;font-weight:bold;font-size:15px}
+.rn-story-card{border-radius:19px;background:linear-gradient(145deg,#fff1da,#e5c4a0);color:#442c20!important;padding:19px 16px;margin-bottom:13px;border:1px solid #dcb278;box-shadow:inset 0 0 0 4px #b78a5b28,0 8px 25px #0005}
+.rn-story-card h3{color:#6f2934!important;font-size:24px;line-height:1.5;margin:0 0 10px}
+.rn-story-summary{font-size:17px;line-height:1.9;color:#462d21!important;margin:0 0 16px}
+.rn-story-reflection{background:#f2dcbe;border:1px solid #bc9456;border-radius:14px;padding:13px 12px;color:#513321!important}
+.rn-story-reflection strong{color:#744a30!important;font-size:13px}
+.rn-story-reflection p{margin:5px 0 0;color:#442d23!important;font-size:15px;line-height:1.8}
+.rn-story-ref{margin-top:14px;font-size:12px;font-weight:700;color:#73432e!important}
+.rn-story-verses{margin-top:13px;background:#fff1da;color:#31271f!important;border:1px solid #ddba7d;border-radius:16px;padding:15px 13px;box-shadow:inset 0 0 0 4px #d7af7627}
+.rn-story-ayah{font-family:'Amiri Quran','Noto Naskh Arabic',Amiri,Georgia,serif;font-size:clamp(21px,5.6vw,27px);line-height:2.2;margin:0 0 13px;color:#382a1d!important;white-space:pre-wrap}
+.rn-story-number{font-size:17px;color:#8d5936!important}
+.rn-useful-room .rn-note a{color:#ffdc9f!important}
+@media(min-width:700px){.rn-meal-cards{grid-template-columns:1fr 1fr}.rn-story-card,.rn-story-verses{padding:22px}.rn-plan-row{padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){.rn-hall-welcome-lamp,.rn-door-portal .rn-portal-stage:after{animation:none!important;transition:none!important}}
+html.ramadan-season[data-rn-room="hall"] .rn-room-header{background:linear-gradient(180deg,#141b2920,#14252d75 42%,#1b1a2bef 100%),var(--scene) center 38%/cover no-repeat}
+html.ramadan-season #rn-menu .rn-door-card:active .rn-door-ornament{box-shadow:0 0 0 3px #f5bc6255,0 0 19px #fbd18bbd}
+.rn-story-progress{white-space:nowrap}
